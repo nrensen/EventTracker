@@ -1,12 +1,15 @@
 import { useEffect, useMemo, useState } from 'react';
-import type { ClubConfig, EventDefinition } from '../types/config';
+import type { ClubConfig, EventDefinition, ProgrammeLayoutEntry } from '../types/config';
 import {
   clearPendingOrder,
   deferEventPastTopN,
+  loadAssignedOfficials,
   loadPendingOrder,
+  saveAssignedOfficials,
   savePendingOrder,
   sortPendingEvents,
 } from '../config/meetState';
+import { loadSelectedProgrammeId, saveSelectedProgrammeId } from '../config/storage';
 
 type EventStatus = 'pending' | 'first_call' | 'active' | 'complete';
 type GridFilter = 'all' | 'remaining' | 'pending' | 'first_call' | 'active';
@@ -16,12 +19,16 @@ interface ScheduledState {
   firstCallAt?: number;
   activatedAt?: number;
   completedAt?: number;
+  siteId?: string;
+  row?: number;
+  officialName?: string;
 }
 
 type MeetStateMap = Record<string, ScheduledState>;
 
 interface GridModeProps {
   config: ClubConfig;
+  onSaveConfig: (next: ClubConfig) => Promise<'folder' | 'localStorage'>;
 }
 
 const STATUS_LABELS: Record<EventStatus, string> = {
@@ -76,18 +83,42 @@ function formatClock(timestamp?: number): string {
   });
 }
 
-export function GridMode({ config }: GridModeProps) {
-  const [selectedProgrammeId, setSelectedProgrammeId] = useState<string>(
-    () => config.programmes[0]?.id ?? '',
-  );
+export function GridMode({ config, onSaveConfig }: GridModeProps) {
+  const [selectedProgrammeId, setSelectedProgrammeId] = useState<string>(() => {
+    const saved = loadSelectedProgrammeId();
+    if (saved && config.programmes.some((p) => p.id === saved)) return saved;
+    return config.programmes[0]?.id ?? '';
+  });
+  const [layoutSavedMessage, setLayoutSavedMessage] = useState<string | null>(null);
   const [filter, setFilter] = useState<GridFilter>('all');
   const [showHints, setShowHints] = useState(false);
   const [meetState, setMeetState] = useState<MeetStateMap>(() =>
-    selectedProgrammeId ? loadMeetState(config.club.shortCode, selectedProgrammeId) : {},
+    selectedProgrammeId ? loadMeetState(config.club.code, selectedProgrammeId) : {},
   );
   const [pendingOrder, setPendingOrder] = useState<string[]>(() =>
-    selectedProgrammeId ? loadPendingOrder(config.club.shortCode, selectedProgrammeId) : [],
+    selectedProgrammeId ? loadPendingOrder(config.club.code, selectedProgrammeId) : [],
   );
+  const [assignedOfficials, setAssignedOfficials] = useState<Record<string, string>>(() =>
+    selectedProgrammeId ? loadAssignedOfficials(config.club.code, selectedProgrammeId) : {},
+  );
+  const [showResetMeetConfirm, setShowResetMeetConfirm] = useState(false);
+  const [showAddRowModal, setShowAddRowModal] = useState(false);
+  const [editingOfficialSiteId, setEditingOfficialSiteId] = useState<string | null>(null);
+  const [addEventSlot, setAddEventSlot] = useState<{
+    siteId: string;
+    row: number;
+    ageGroupId: string;
+  } | null>(null);
+  const [draggedEventId, setDraggedEventId] = useState<string | null>(null);
+  const [draggedRowKey, setDraggedRowKey] = useState<string | null>(null);
+  const [dragOverRowKey, setDragOverRowKey] = useState<string | null>(null);
+  const [rowOrder, setRowOrder] = useState<string[]>(
+    () =>
+      config.programmes.find((p) => p.id === selectedProgrammeId)?.defaultRowOrder ??
+      config.programmes[0]?.defaultRowOrder ??
+      [],
+  );
+  const [extraSiteRows, setExtraSiteRows] = useState<Record<string, number>>({});
   const [now, setNow] = useState(() => Date.now());
   const [inspectedEventId, setInspectedEventId] = useState<string | null>(null);
 
@@ -102,9 +133,11 @@ export function GridMode({ config }: GridModeProps) {
 
   useEffect(() => {
     if (!activeProgramme) return;
-    setMeetState(loadMeetState(config.club.shortCode, activeProgramme.id));
-    setPendingOrder(loadPendingOrder(config.club.shortCode, activeProgramme.id));
-  }, [config.club.shortCode, activeProgramme]);
+    setMeetState(loadMeetState(config.club.code, activeProgramme.id));
+    setPendingOrder(loadPendingOrder(config.club.code, activeProgramme.id));
+    setAssignedOfficials(loadAssignedOfficials(config.club.code, activeProgramme.id));
+    setRowOrder(activeProgramme.defaultRowOrder ?? []);
+  }, [config.club.code, activeProgramme]);
 
   useEffect(() => {
     const timer = window.setInterval(() => setNow(Date.now()), 1000);
@@ -123,10 +156,7 @@ export function GridMode({ config }: GridModeProps) {
     return map;
   }, [activeProgramme, config.events]);
 
-  const sortedAgeGroups = useMemo(
-    () => config.ageGroups.slice().sort((a, b) => a.sortOrder - b.sortOrder),
-    [config.ageGroups],
-  );
+  const sortedAgeGroups = config.ageGroups;
 
   const sortedCategories = useMemo(
     () =>
@@ -145,25 +175,197 @@ export function GridMode({ config }: GridModeProps) {
     return status === filter;
   };
 
-  const visibleAgeGroups = useMemo(() => {
-    if (filter === 'all') return sortedAgeGroups;
-    return sortedAgeGroups.filter((ag) =>
-      sortedCategories.some((cat) => {
-        const ev = programmeEventMap.get(`${ag.id}::${cat.id}`);
-        return ev && matchesFilter(ev);
-      }),
-    );
-  }, [filter, sortedAgeGroups, sortedCategories, programmeEventMap, meetState]);
+  const getAllowedSiteIds = (ev: EventDefinition): string[] => {
+    const cat = config.eventCategories.find((c) => c.id === ev.eventCategoryId);
+    const catSiteIds = cat?.siteIds ?? [];
+    if (ev.siteIds && ev.siteIds.length > 0) {
+      const restricted = ev.siteIds.filter((sid) => catSiteIds.includes(sid));
+      if (restricted.length > 0) return restricted;
+    }
+    return catSiteIds;
+  };
 
-  const visibleCategories = useMemo(() => {
-    if (filter === 'all') return sortedCategories;
-    return sortedCategories.filter((cat) =>
-      sortedAgeGroups.some((ag) => {
-        const ev = programmeEventMap.get(`${ag.id}::${cat.id}`);
+  const getEventSiteId = (ev: EventDefinition): string | undefined => {
+    const allowed = getAllowedSiteIds(ev);
+    const saved = meetState[ev.id]?.siteId;
+    if (saved && config.sites.some((s) => s.id === saved) && allowed.includes(saved)) {
+      return saved;
+    }
+    const layoutSite = activeProgramme?.defaultLayout?.[ev.id]?.siteId;
+    if (
+      layoutSite &&
+      config.sites.some((s) => s.id === layoutSite) &&
+      allowed.includes(layoutSite)
+    ) {
+      return layoutSite;
+    }
+    return allowed[0];
+  };
+
+  const siteSubRows = useMemo(() => {
+    // Pack events per site into uniform single-event sub-rows (row 0, 1, 2, ...)
+    const rows: { key: string; siteId: string; row: number; cells: Map<string, EventDefinition> }[] =
+      [];
+    const perSite = new Map<string, { row: number; cells: Map<string, EventDefinition> }[]>();
+
+    for (const site of config.sites) {
+      const hasAnyEvent = Array.from(programmeEventMap.values()).some(
+        (ev) => getEventSiteId(ev) === site.id,
+      );
+      const extraCount = extraSiteRows[site.id] ?? 0;
+      const initialCount = hasAnyEvent ? Math.max(1, extraCount) : extraCount;
+      const list: { row: number; cells: Map<string, EventDefinition> }[] = [];
+      for (let i = 0; i < initialCount; i++) {
+        list.push({ row: i, cells: new Map() });
+      }
+      perSite.set(site.id, list);
+    }
+
+    const ensureRow = (siteId: string, rowIdx: number) => {
+      const list = perSite.get(siteId);
+      if (!list) return undefined;
+      while (list.length <= rowIdx) {
+        list.push({ row: list.length, cells: new Map() });
+      }
+      return list[rowIdx];
+    };
+
+    const eventsList = Array.from(programmeEventMap.values());
+    // Place events with explicit row preferences first
+    for (const ev of eventsList) {
+      const siteId = getEventSiteId(ev);
+      if (!siteId) continue;
+      const desiredRow =
+        meetState[ev.id]?.row ?? activeProgramme?.defaultLayout?.[ev.id]?.row;
+      if (desiredRow !== undefined) {
+        const target = ensureRow(siteId, desiredRow);
+        if (target && !target.cells.has(ev.ageGroupId)) {
+          target.cells.set(ev.ageGroupId, ev);
+          continue;
+        }
+      }
+      // Auto-pack into first free sub-row for this site & age group
+      const list = perSite.get(siteId);
+      if (!list) continue;
+      let placed = false;
+      for (const r of list) {
+        if (!r.cells.has(ev.ageGroupId)) {
+          r.cells.set(ev.ageGroupId, ev);
+          placed = true;
+          break;
+        }
+      }
+      if (!placed) {
+        const nextRow = ensureRow(siteId, list.length);
+        nextRow?.cells.set(ev.ageGroupId, ev);
+      }
+    }
+
+    for (const site of config.sites) {
+      const list = perSite.get(site.id) ?? [];
+      for (const r of list) {
+        rows.push({
+          key: `${site.id}::${r.row}`,
+          siteId: site.id,
+          row: r.row,
+          cells: r.cells,
+        });
+      }
+    }
+    if (rowOrder.length > 0) {
+      const rank = new Map<string, number>();
+      rowOrder.forEach((k, i) => rank.set(k, i));
+      rows.sort((a, b) => {
+        const ra = rank.get(a.key);
+        const rb = rank.get(b.key);
+        if (ra !== undefined && rb !== undefined) return ra - rb;
+        if (ra !== undefined) return -1;
+        if (rb !== undefined) return 1;
+        return 0;
+      });
+    }
+    return rows;
+  }, [
+    programmeEventMap,
+    meetState,
+    activeProgramme,
+    config.sites,
+    config.eventCategories,
+    rowOrder,
+    extraSiteRows,
+  ]);
+
+  const visibleAgeGroups = useMemo(() => {
+    return sortedAgeGroups.filter((ag) =>
+      siteSubRows.some((r) => {
+        const ev = r.cells.get(ag.id);
         return ev && matchesFilter(ev);
       }),
     );
-  }, [filter, sortedAgeGroups, sortedCategories, programmeEventMap, meetState]);
+  }, [filter, sortedAgeGroups, siteSubRows, meetState]);
+
+  const visibleSubRows = useMemo(() => {
+    return siteSubRows.filter((r) => {
+      if (filter === 'all' && r.cells.size === 0 && (extraSiteRows[r.siteId] ?? 0) > 0) {
+        return true;
+      }
+      return sortedAgeGroups.some((ag) => {
+        const ev = r.cells.get(ag.id);
+        return ev && matchesFilter(ev);
+      });
+    });
+  }, [filter, sortedAgeGroups, siteSubRows, meetState, extraSiteRows]);
+
+  function moveEventToSiteRow(ev: EventDefinition, targetSiteId: string, targetRow: number) {
+    if (!activeProgramme) return;
+    const allowed = getAllowedSiteIds(ev);
+    if (!allowed.includes(targetSiteId)) return;
+    const current = meetState[ev.id] ?? { status: 'pending' as EventStatus };
+    const nextState: MeetStateMap = {
+      ...meetState,
+      [ev.id]: {
+        ...current,
+        siteId: targetSiteId,
+        row: targetRow,
+        officialName:
+          current.status === 'active' || current.status === 'complete'
+            ? assignedOfficials[targetSiteId]?.trim() || current.officialName
+            : current.officialName,
+      },
+    };
+    setMeetState(nextState);
+    saveMeetState(config.club.code, activeProgramme.id, nextState);
+    setLayoutSavedMessage(null);
+  }
+
+  async function handleSaveDefaultLayout() {
+    if (!activeProgramme) return;
+    const defaultLayout: Record<string, ProgrammeLayoutEntry> = {};
+    for (const r of siteSubRows) {
+      for (const ev of r.cells.values()) {
+        defaultLayout[ev.id] = { siteId: r.siteId, row: r.row };
+      }
+    }
+    const nextConfig: ClubConfig = {
+      ...config,
+      programmes: config.programmes.map((p) =>
+        p.id === activeProgramme.id
+          ? {
+              ...p,
+              defaultLayout,
+              defaultRowOrder: siteSubRows.map((r) => r.key),
+            }
+          : p,
+      ),
+    };
+    const target = await onSaveConfig(nextConfig);
+    setLayoutSavedMessage(
+      target === 'folder'
+        ? 'Default layout saved to config.json!'
+        : 'Default layout saved to localStorage!',
+    );
+    window.setTimeout(() => setLayoutSavedMessage(null), 3000);
+  }
 
   function transitionEvent(ev: EventDefinition, nextStatus: EventStatus) {
     if (!activeProgramme) return;
@@ -178,33 +380,151 @@ export function GridMode({ config }: GridModeProps) {
         firstCallAt: current.firstCallAt ?? timestamp,
       };
     } else if (nextStatus === 'active') {
+      const targetSiteId = current.siteId ?? getEventSiteId(ev);
+      const assignedOfficial = targetSiteId ? assignedOfficials[targetSiteId]?.trim() : undefined;
       nextEntry = {
         status: 'active',
         firstCallAt: current.firstCallAt,
         activatedAt: current.activatedAt ?? timestamp,
+        siteId: targetSiteId,
+        officialName: current.officialName ?? assignedOfficial,
       };
     } else {
+      const targetSiteId = current.siteId ?? getEventSiteId(ev);
+      const assignedOfficial = targetSiteId ? assignedOfficials[targetSiteId]?.trim() : undefined;
       nextEntry = {
         status: 'complete',
         firstCallAt: current.firstCallAt,
         activatedAt: current.activatedAt,
         completedAt: timestamp,
+        siteId: targetSiteId,
+        officialName: current.officialName ?? assignedOfficial,
       };
     }
     const nextState: MeetStateMap = { ...meetState, [ev.id]: nextEntry };
     setMeetState(nextState);
-    saveMeetState(config.club.shortCode, activeProgramme.id, nextState);
+    saveMeetState(config.club.code, activeProgramme.id, nextState);
     setInspectedEventId(null);
+  }
+
+  function splitSiteRow(siteId: string) {
+    const currentCount = siteSubRows.filter((r) => r.siteId === siteId).length;
+    setExtraSiteRows((prev) => ({ ...prev, [siteId]: currentCount + 1 }));
+    setLayoutSavedMessage(null);
+  }
+
+  function removeEmptySubRow(siteId: string, rowIdx: number) {
+    const currentCount = siteSubRows.filter((r) => r.siteId === siteId).length;
+    setExtraSiteRows((prev) => ({ ...prev, [siteId]: Math.max(0, currentCount - 1) }));
+    setRowOrder((prev) => prev.filter((k) => k !== `${siteId}::${rowIdx}`));
+    setLayoutSavedMessage(null);
+  }
+
+  function reorderRow(fromKey: string, toKey: string) {
+    if (fromKey === toKey) return;
+    const currentKeys = siteSubRows.map((r) => r.key);
+    const fromIdx = currentKeys.indexOf(fromKey);
+    const toIdx = currentKeys.indexOf(toKey);
+    if (fromIdx === -1 || toIdx === -1) return;
+    const nextKeys = currentKeys.slice();
+    const [moved] = nextKeys.splice(fromIdx, 1);
+    nextKeys.splice(toIdx, 0, moved);
+    setRowOrder(nextKeys);
+    setLayoutSavedMessage(null);
+  }
+
+  function removeEventFromProgramme(ev: EventDefinition) {
+    if (!activeProgramme) return;
+    const nextState = { ...meetState };
+    delete nextState[ev.id];
+    setMeetState(nextState);
+    saveMeetState(config.club.code, activeProgramme.id, nextState);
+
+    const nextConfig: ClubConfig = {
+      ...config,
+      programmes: config.programmes.map((p) => {
+        if (p.id !== activeProgramme.id) return p;
+        const nextLayout = p.defaultLayout ? { ...p.defaultLayout } : undefined;
+        if (nextLayout) delete nextLayout[ev.id];
+        return {
+          ...p,
+          eventIds: p.eventIds.filter((id) => id !== ev.id),
+          defaultLayout: nextLayout,
+        };
+      }),
+    };
+    void onSaveConfig(nextConfig);
+    setInspectedEventId(null);
+    setLayoutSavedMessage('Event removed from programme.');
+    window.setTimeout(() => setLayoutSavedMessage(null), 2500);
+  }
+
+  function addEventToSlot(ev: EventDefinition, siteId: string, row: number) {
+    if (!activeProgramme) return;
+    const nextState: MeetStateMap = {
+      ...meetState,
+      [ev.id]: {
+        status: 'pending',
+        siteId,
+        row,
+      },
+    };
+    setMeetState(nextState);
+    saveMeetState(config.club.shortCode, activeProgramme.id, nextState);
+
+    if (!activeProgramme.eventIds.includes(ev.id)) {
+      const nextConfig: ClubConfig = {
+        ...config,
+        programmes: config.programmes.map((p) =>
+          p.id === activeProgramme.id ? { ...p, eventIds: [...p.eventIds, ev.id] } : p,
+        ),
+      };
+      void onSaveConfig(nextConfig);
+    }
+    setAddEventSlot(null);
+    setLayoutSavedMessage('Event added to slot.');
+    window.setTimeout(() => setLayoutSavedMessage(null), 2500);
   }
 
   function handleResetMeet() {
     if (!activeProgramme) return;
-    if (!window.confirm(`Reset all event statuses for "${activeProgramme.name}"?`)) return;
+    setShowResetMeetConfirm(true);
+  }
+
+  function confirmResetMeet() {
+    if (!activeProgramme) return;
     setMeetState({});
     setPendingOrder([]);
-    saveMeetState(config.club.shortCode, activeProgramme.id, {});
-    clearPendingOrder(config.club.shortCode, activeProgramme.id);
+    saveMeetState(config.club.code, activeProgramme.id, {});
+    clearPendingOrder(config.club.code, activeProgramme.id);
+    setShowResetMeetConfirm(false);
   }
+
+  const unavailableSiteIds = useMemo(() => {
+    const set = new Set<string>();
+    for (const site of config.sites) {
+      if (site.keyOfficials && site.keyOfficials.length > 0) {
+        const assignedParts = (assignedOfficials[site.id] ?? '')
+          .split(',')
+          .map((s) => s.trim())
+          .filter(Boolean);
+        if (assignedParts.length < site.keyOfficials.length) {
+          set.add(site.id);
+        }
+      }
+    }
+    return set;
+  }, [config.sites, assignedOfficials]);
+
+  const unavailableCategoryIds = useMemo(() => {
+    const set = new Set<string>();
+    for (const cat of config.eventCategories) {
+      if (cat.siteIds.length === 0) continue;
+      const hasAnyAvailableSite = cat.siteIds.some((sid) => !unavailableSiteIds.has(sid));
+      if (!hasAnyAvailableSite) set.add(cat.id);
+    }
+    return set;
+  }, [config.eventCategories, unavailableSiteIds]);
 
   const orderedPending = useMemo(() => {
     const pendingList: EventDefinition[] = [];
@@ -218,22 +538,72 @@ export function GridMode({ config }: GridModeProps) {
       config.ageGroups,
       config.eventCategories,
       pendingOrder,
+      unavailableCategoryIds,
     );
-  }, [programmeEventMap, meetState, pendingOrder, config.ageGroups, config.eventCategories]);
+  }, [
+    programmeEventMap,
+    meetState,
+    pendingOrder,
+    unavailableCategoryIds,
+    config.ageGroups,
+    config.eventCategories,
+  ]);
+
+  function updateAssignedOfficial(categoryId: string, name: string) {
+    if (!activeProgramme) return;
+    const next = { ...assignedOfficials, [categoryId]: name };
+    setAssignedOfficials(next);
+    saveAssignedOfficials(config.club.code, activeProgramme.id, next);
+  }
+
+  function updateEventOfficial(evId: string, officialName: string) {
+    if (!activeProgramme) return;
+    const current = meetState[evId] ?? { status: 'pending' as EventStatus };
+    const nextState: MeetStateMap = {
+      ...meetState,
+      [evId]: { ...current, officialName: officialName || undefined },
+    };
+    setMeetState(nextState);
+    saveMeetState(config.club.code, activeProgramme.id, nextState);
+  }
+
+  const maxHints = Math.max(1, config.schedulingRules.maxHints ?? 3);
 
   const hintRankMap = useMemo(() => {
     const map = new Map<string, number>();
     if (!showHints) return map;
-    orderedPending.slice(0, 3).forEach((ev, idx) => map.set(ev.id, idx + 1));
+
+    const busySiteIds = new Set<string>();
+    const busyAgeGroupIds = new Set<string>();
+    for (const ev of programmeEventMap.values()) {
+      const st = getStatus(ev.id);
+      if (st === 'first_call' || st === 'active') {
+        const sid = getEventSiteId(ev);
+        if (sid) busySiteIds.add(sid);
+        busyAgeGroupIds.add(ev.ageGroupId);
+      }
+    }
+
+    let rank = 1;
+    for (const ev of orderedPending) {
+      if (rank > maxHints) break;
+      const sid = getEventSiteId(ev);
+      if (sid && busySiteIds.has(sid)) continue;
+      if (busyAgeGroupIds.has(ev.ageGroupId)) continue;
+      map.set(ev.id, rank);
+      if (sid) busySiteIds.add(sid);
+      busyAgeGroupIds.add(ev.ageGroupId);
+      rank += 1;
+    }
     return map;
-  }, [showHints, orderedPending]);
+  }, [showHints, orderedPending, maxHints, programmeEventMap, meetState]);
 
   function skipHint(eventId: string) {
     if (!activeProgramme) return;
     const currentIds = orderedPending.map((ev) => ev.id);
-    const nextOrder = deferEventPastTopN(currentIds, eventId, 3);
+    const nextOrder = deferEventPastTopN(currentIds, eventId, maxHints);
     setPendingOrder(nextOrder);
-    savePendingOrder(config.club.shortCode, activeProgramme.id, nextOrder);
+    savePendingOrder(config.club.code, activeProgramme.id, nextOrder);
   }
 
   const counts = useMemo(() => {
@@ -266,19 +636,31 @@ export function GridMode({ config }: GridModeProps) {
     <section className="grid-mode">
       <div className="grid-toolbar">
         <div className="grid-toolbar-group">
-          <label className="inline-label">
-            <span>Programme</span>
-            <select
-              value={activeProgramme.id}
-              onChange={(e) => setSelectedProgrammeId(e.target.value)}
-            >
-              {config.programmes.map((p) => (
-                <option key={p.id} value={p.id}>
-                  {p.name}
-                </option>
-              ))}
-            </select>
-          </label>
+          <select
+            aria-label="Programme"
+            value={activeProgramme.id}
+            onChange={(e) => {
+              setSelectedProgrammeId(e.target.value);
+              saveSelectedProgrammeId(e.target.value);
+            }}
+            className="programme-select"
+          >
+            {config.programmes.map((p) => (
+              <option key={p.id} value={p.id}>
+                {p.name}
+              </option>
+            ))}
+          </select>
+          <button type="button" className="danger" onClick={handleResetMeet}>
+            Reset
+          </button>
+          <button
+            type="button"
+            onClick={() => setShowAddRowModal(true)}
+            title="Add a row for any site (including sites not yet in this programme)"
+          >
+            + Add Row
+          </button>
           <span className="grid-progress">
             {counts.complete}/{counts.total} complete
           </span>
@@ -323,19 +705,25 @@ export function GridMode({ config }: GridModeProps) {
           <button
             type="button"
             className={showHints ? 'toolbar-active amber' : ''}
-            title="Highlight the top 3 suggested pending events"
+            title={`Highlight the top ${maxHints} suggested pending events`}
             onClick={() => setShowHints((v) => !v)}
           >
             Hints: {showHints ? 'On' : 'Off'}
           </button>
-          <button type="button" className="danger small" onClick={handleResetMeet}>
-            Reset Meet
+          <button
+            type="button"
+            onClick={handleSaveDefaultLayout}
+            title="Save the current event-to-site row arrangement as this programme's default layout"
+          >
+            Save Layout
           </button>
         </div>
       </div>
 
+      {layoutSavedMessage && <div className="status-banner">{layoutSavedMessage}</div>}
+
       <div className="grid-scroll">
-        {visibleAgeGroups.length === 0 || visibleCategories.length === 0 ? (
+        {visibleAgeGroups.length === 0 || visibleSubRows.length === 0 ? (
           <div className="placeholder-view">
             <h2>
               {filter === 'remaining'
@@ -353,99 +741,208 @@ export function GridMode({ config }: GridModeProps) {
           <table className="programme-grid">
             <thead>
               <tr>
-                <th className="corner-cell">Event</th>
+                <th
+                  className="corner-cell"
+                  style={
+                    activeProgramme.headerColor
+                      ? { background: activeProgramme.headerColor }
+                      : undefined
+                  }
+                >
+                  Site
+                </th>
                 {visibleAgeGroups.map((ag) => (
-                  <th key={ag.id}>{ag.label}</th>
+                  <th
+                    key={ag.id}
+                    style={
+                      activeProgramme.headerColor
+                        ? { background: activeProgramme.headerColor }
+                        : undefined
+                    }
+                  >
+                    {ag.label}
+                  </th>
                 ))}
               </tr>
             </thead>
             <tbody>
-              {visibleCategories.map((cat) => (
-                <tr key={cat.id}>
-                  <th className="row-header" title={cat.name}>
-                    {cat.abbreviation}
-                    <div className="th-sub">{cat.name}</div>
-                  </th>
-                  {visibleAgeGroups.map((ag) => {
-                    const ev = programmeEventMap.get(`${ag.id}::${cat.id}`);
-                    if (!ev) {
-                      return <td key={ag.id} className="grid-cell empty" />;
+              {visibleSubRows.map((subRow) => {
+                const site = config.sites.find((s) => s.id === subRow.siteId);
+                if (!site) return null;
+                const siteMissingKo = unavailableSiteIds.has(site.id);
+                const draggedEv = draggedEventId
+                  ? config.events.find((e) => e.id === draggedEventId)
+                  : undefined;
+                const canAcceptDrop = Boolean(
+                  draggedEv && getAllowedSiteIds(draggedEv).includes(site.id),
+                );
+                return (
+                  <tr
+                    key={subRow.key}
+                    className={
+                      draggedRowKey && dragOverRowKey === subRow.key && draggedRowKey !== subRow.key
+                        ? 'row-drop-target'
+                        : undefined
                     }
-                    const state = meetState[ev.id] ?? { status: 'pending' as EventStatus };
-                    const isDimmed =
-                      (filter === 'pending' || filter === 'first_call' || filter === 'active') &&
-                      state.status !== filter;
-                    const timerRef =
-                      state.status === 'first_call'
-                        ? state.firstCallAt
-                        : state.status === 'active'
-                          ? state.activatedAt
-                          : undefined;
-                    const firstCallRemainingMs =
-                      state.status === 'first_call' && state.firstCallAt !== undefined
-                        ? config.schedulingRules.firstToSecondCallSeconds * 1000 -
-                          (now - state.firstCallAt)
-                        : undefined;
-                    const isOverdue =
-                      firstCallRemainingMs !== undefined && firstCallRemainingMs < 0;
-                    const hintRank = state.status === 'pending' ? hintRankMap.get(ev.id) : undefined;
-                    return (
-                      <td
-                        key={ag.id}
-                        className={`grid-cell status-${state.status}${isDimmed ? ' dimmed' : ''}${isOverdue ? ' overdue' : ''}${hintRank ? ' hinted' : ''}`}
-                      >
-                        <button
-                          type="button"
-                          className="cell-btn"
-                          title={`${ag.label} ${cat.name} — ${STATUS_LABELS[state.status]}${
-                            hintRank
-                              ? ` (Suggested #${hintRank} — click to issue 1st call)`
-                              : state.status === 'pending'
-                                ? ' (click to issue 1st call)'
-                                : state.status === 'first_call'
-                                  ? ' (click to activate)'
-                                  : ' (click for details & actions)'
-                          }`}
-                          onClick={() => {
-                            if (state.status === 'pending') {
-                              transitionEvent(ev, 'first_call');
-                            } else if (state.status === 'first_call') {
-                              transitionEvent(ev, 'active');
-                            } else {
-                              setInspectedEventId(ev.id);
-                            }
-                          }}
-                        >
-                          {hintRank && (
-                            <span className="hint-badge" aria-label={`Suggested number ${hintRank}`}>
-                              {hintRank}
-                            </span>
-                          )}
-                          <span className="cell-abbr">{cat.abbreviation}</span>
-                          {timerRef && (
-                            <span className="cell-timer">{formatElapsed(now - timerRef)}</span>
-                          )}
-                          {state.status === 'complete' && <span className="cell-x" aria-hidden="true" />}
-                        </button>
-                        {hintRank && (
+                    onDragOver={(e) => {
+                      if (canAcceptDrop || (draggedRowKey && draggedRowKey !== subRow.key)) {
+                        e.preventDefault();
+                      }
+                    }}
+                    onDragEnter={() => {
+                      if (draggedRowKey && draggedRowKey !== subRow.key) {
+                        reorderRow(draggedRowKey, subRow.key);
+                      }
+                    }}
+                    onDrop={() => {
+                      if (draggedEv && canAcceptDrop && !draggedRowKey) {
+                        moveEventToSiteRow(draggedEv, site.id, subRow.row);
+                      }
+                      setDragOverRowKey(null);
+                      setDraggedRowKey(null);
+                      setDraggedEventId(null);
+                    }}
+                  >
+                    <th
+                      className={`row-header draggable-row${draggedRowKey === subRow.key ? ' dragging' : ''}${
+                        siteMissingKo ? ' site-missing-ko' : ''
+                      }`}
+                      title={`${site.description || site.name}${
+                        siteMissingKo ? ' — NO KO assigned (click to assign)' : ' — click to set KO, drag to reorder'
+                      }`}
+                      draggable
+                      onClick={() => setEditingOfficialSiteId(site.id)}
+                      onDragStart={(e) => {
+                        e.stopPropagation();
+                        setDragOverRowKey(null);
+                        setDraggedRowKey(subRow.key);
+                        setDraggedEventId(null);
+                      }}
+                      onDragEnd={() => {
+                        setDragOverRowKey(null);
+                        setDraggedRowKey(null);
+                      }}
+                    >
+                      <span style={{ opacity: 0.45, marginRight: '0.25rem' }}>⋮⋮</span>
+                      {site.name}
+                      {subRow.cells.size === 0 && (
+                        <span className="row-header-actions">
                           <button
                             type="button"
-                            className="hint-skip-btn"
-                            title="Skip this suggestion (moves to #4)"
-                            aria-label={`Skip ${ag.label} ${cat.name} suggestion`}
+                            className="row-mini-btn"
+                            title={`Remove empty ${site.name} row`}
+                            aria-label={`Remove empty ${site.name} row`}
                             onClick={(e) => {
                               e.stopPropagation();
-                              skipHint(ev.id);
+                              removeEmptySubRow(site.id, subRow.row);
                             }}
                           >
-                            ↓
+                            ×
                           </button>
-                        )}
-                      </td>
-                    );
-                  })}
-                </tr>
-              ))}
+                        </span>
+                      )}
+                    </th>
+                    {visibleAgeGroups.map((ag) => {
+                      const ev = subRow.cells.get(ag.id);
+                      if (!ev) {
+                        return (
+                          <td
+                            key={ag.id}
+                            className={`grid-cell empty${canAcceptDrop ? ' drop-target' : ''}`}
+                            title={`Click to add an event for ${ag.label} at ${site.name}`}
+                            onClick={() =>
+                              setAddEventSlot({ siteId: site.id, row: subRow.row, ageGroupId: ag.id })
+                            }
+                            style={{ cursor: 'pointer' }}
+                          />
+                        );
+                      }
+                      const cat = config.eventCategories.find((c) => c.id === ev.eventCategoryId);
+                      const state = meetState[ev.id] ?? { status: 'pending' as EventStatus };
+                      const isDimmed =
+                        (filter === 'pending' || filter === 'first_call' || filter === 'active') &&
+                        state.status !== filter;
+                      const timerRef =
+                        state.status === 'first_call'
+                          ? state.firstCallAt
+                          : state.status === 'active'
+                            ? state.activatedAt
+                            : undefined;
+                      const firstCallRemainingMs =
+                        state.status === 'first_call' && state.firstCallAt !== undefined
+                          ? config.schedulingRules.firstToSecondCallSeconds * 1000 -
+                            (now - state.firstCallAt)
+                          : undefined;
+                      const isOverdue =
+                        firstCallRemainingMs !== undefined && firstCallRemainingMs < 0;
+                      const hintRank =
+                        state.status === 'pending' ? hintRankMap.get(ev.id) : undefined;
+                      return (
+                        <td
+                          key={ag.id}
+                          draggable
+                          onDragStart={() => setDraggedEventId(ev.id)}
+                          onDragEnd={() => setDraggedEventId(null)}
+                          className={`grid-cell status-${state.status}${isDimmed ? ' dimmed' : ''}${isOverdue ? ' overdue' : ''}${hintRank ? ' hinted' : ''}`}
+                        >
+                          <button
+                            type="button"
+                            className="cell-btn"
+                            title={`${ag.label} ${cat?.name ?? ev.eventCategoryId} at ${site.name} — ${STATUS_LABELS[state.status]}${
+                              hintRank
+                                ? ` (Suggested #${hintRank} — click to issue 1st call)`
+                                : state.status === 'pending'
+                                  ? ' (click to issue 1st call, drag to move site/row)'
+                                  : state.status === 'first_call'
+                                    ? ' (click to activate)'
+                                    : ' (click for details & actions)'
+                            }`}
+                            onClick={() => {
+                              if (state.status === 'pending') {
+                                transitionEvent(ev, 'first_call');
+                              } else if (state.status === 'first_call') {
+                                transitionEvent(ev, 'active');
+                              } else {
+                                setInspectedEventId(ev.id);
+                              }
+                            }}
+                          >
+                            {hintRank && (
+                              <span
+                                className="hint-badge"
+                                aria-label={`Suggested number ${hintRank}`}
+                              >
+                                {hintRank}
+                              </span>
+                            )}
+                            <span className="cell-abbr">{cat?.abbreviation ?? '?'}</span>
+                            {timerRef && (
+                              <span className="cell-timer">{formatElapsed(now - timerRef)}</span>
+                            )}
+                            {state.status === 'complete' && (
+                              <span className="cell-x" aria-hidden="true" />
+                            )}
+                          </button>
+                          {hintRank && (
+                            <button
+                              type="button"
+                              className="hint-skip-btn"
+                              title="Skip this suggestion (moves to #4)"
+                              aria-label={`Skip ${ag.label} ${cat?.name ?? ev.eventCategoryId} suggestion`}
+                              onClick={(e) => {
+                                e.stopPropagation();
+                                skipHint(ev.id);
+                              }}
+                            >
+                              ↓
+                            </button>
+                          )}
+                        </td>
+                      );
+                    })}
+                  </tr>
+                );
+              })}
             </tbody>
           </table>
         )}
@@ -504,6 +1001,26 @@ export function GridMode({ config }: GridModeProps) {
                   </div>
                 </dl>
               </div>
+              <div className="form-grid" style={{ gridTemplateColumns: '1fr' }}>
+                <label>
+                  <span>Key Official (pick or type ad-hoc name)</span>
+                  <input
+                    type="text"
+                    list={`officials-list-${ev.id}`}
+                    placeholder="e.g. Jacob, Bob, or Erin"
+                    value={state.officialName ?? ''}
+                    onChange={(e) => updateEventOfficial(ev.id, e.target.value)}
+                  />
+                  <datalist id={`officials-list-${ev.id}`}>
+                    {(ev.siteIds ?? cat?.siteIds ?? [])
+                      .flatMap((sid) => config.sites.find((s) => s.id === sid)?.keyOfficials ?? [])
+                      .map((o, i) => {
+                        const val = o.personName || o.role;
+                        return <option key={i} value={val} />;
+                      })}
+                  </datalist>
+                </label>
+              </div>
               {ev.technicalNotes && (
                 <p className="field-hint">
                   <strong>Notes:</strong> {ev.technicalNotes}
@@ -516,6 +1033,13 @@ export function GridMode({ config }: GridModeProps) {
                 </p>
               )}
               <div className="modal-actions">
+                <button
+                  type="button"
+                  className="danger"
+                  onClick={() => removeEventFromProgramme(ev)}
+                >
+                  Remove from Programme
+                </button>
                 {state.status === 'pending' && (
                   <button
                     type="button"
@@ -548,6 +1072,12 @@ export function GridMode({ config }: GridModeProps) {
                     <button
                       type="button"
                       className="danger"
+                      onClick={() => transitionEvent(ev, 'pending')}
+                    >
+                      Reset to Pending
+                    </button>
+                    <button
+                      type="button"
                       onClick={() => transitionEvent(ev, 'first_call')}
                     >
                       Back to 1st Call
@@ -583,6 +1113,224 @@ export function GridMode({ config }: GridModeProps) {
                   onClick={() => setInspectedEventId(null)}
                 >
                   Close
+                </button>
+              </div>
+            </div>
+          </div>
+        );
+      })()}
+
+      {addEventSlot && (() => {
+        const slotSite = config.sites.find((s) => s.id === addEventSlot.siteId);
+        const slotAg = config.ageGroups.find((a) => a.id === addEventSlot.ageGroupId);
+        const candidates = config.events.filter(
+          (ev) =>
+            ev.ageGroupId === addEventSlot.ageGroupId &&
+            getAllowedSiteIds(ev).includes(addEventSlot.siteId),
+        );
+        return (
+          <div
+            className="modal-backdrop"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="add-event-slot-title"
+            onClick={() => setAddEventSlot(null)}
+          >
+            <div className="modal-card" onClick={(e) => e.stopPropagation()}>
+              <h2 id="add-event-slot-title">
+                Add Event — {slotAg?.label ?? addEventSlot.ageGroupId}
+              </h2>
+              <p className="muted">
+                Compatible events for <strong>{slotSite?.name ?? addEventSlot.siteId}</strong>:
+              </p>
+              {candidates.length === 0 ? (
+                <p className="field-hint">
+                  No configured events for this age group are allowed at this site.
+                </p>
+              ) : (
+                <div className="checklist-grid">
+                  {candidates.map((ev) => {
+                    const cat = config.eventCategories.find((c) => c.id === ev.eventCategoryId);
+                    const alreadyInProg = activeProgramme.eventIds.includes(ev.id);
+                    return (
+                      <button
+                        key={ev.id}
+                        type="button"
+                        onClick={() =>
+                          addEventToSlot(ev, addEventSlot.siteId, addEventSlot.row)
+                        }
+                      >
+                        {cat?.name ?? ev.eventCategoryId}
+                        {alreadyInProg ? ' (move here)' : ''}
+                      </button>
+                    );
+                  })}
+                </div>
+              )}
+              <div className="modal-actions">
+                <button type="button" onClick={() => setAddEventSlot(null)}>
+                  Cancel
+                </button>
+              </div>
+            </div>
+          </div>
+        );
+      })()}
+
+      {showAddRowModal && (
+        <div
+          className="modal-backdrop"
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="add-row-modal-title"
+          onClick={() => setShowAddRowModal(false)}
+        >
+          <div className="modal-card" onClick={(e) => e.stopPropagation()}>
+            <h2 id="add-row-modal-title">Add Site Row</h2>
+            <p className="muted">
+              Pick any site to add a blank row—including sites not currently in this programme.
+            </p>
+            <div className="checklist-grid">
+              {config.sites.map((site) => (
+                <button
+                  key={site.id}
+                  type="button"
+                  onClick={() => {
+                    splitSiteRow(site.id);
+                    setShowAddRowModal(false);
+                  }}
+                >
+                  {site.name}
+                </button>
+              ))}
+            </div>
+            <div className="modal-actions">
+              <button type="button" onClick={() => setShowAddRowModal(false)}>
+                Cancel
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {showResetMeetConfirm && (
+        <div
+          className="modal-backdrop"
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="reset-meet-title"
+          onClick={() => setShowResetMeetConfirm(false)}
+        >
+          <div className="modal-card" onClick={(e) => e.stopPropagation()}>
+            <h2 id="reset-meet-title">Reset meet?</h2>
+            <p className="muted">
+              This will clear all event statuses, timers, and queue overrides for{' '}
+              <strong>{activeProgramme.name}</strong>.
+            </p>
+            <div className="modal-actions">
+              <button type="button" onClick={() => setShowResetMeetConfirm(false)}>
+                Cancel
+              </button>
+              <button type="button" className="danger-solid" onClick={confirmResetMeet}>
+                Reset Meet
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {editingOfficialSiteId && (() => {
+        const site = config.sites.find((s) => s.id === editingOfficialSiteId);
+        if (!site) return null;
+        const configuredOfficials = site.keyOfficials ?? [];
+        const currentRaw = assignedOfficials[site.id] ?? '';
+        const currentParts = currentRaw
+          .split(',')
+          .map((s) => s.trim());
+        const isMissing = unavailableSiteIds.has(site.id);
+        return (
+          <div
+            className="modal-backdrop"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="site-ko-modal-title"
+            onClick={() => setEditingOfficialSiteId(null)}
+          >
+            <div className="modal-card" onClick={(e) => e.stopPropagation()}>
+              <h2 id="site-ko-modal-title">Key Officials — {site.name}</h2>
+              <p className="muted">
+                Pick a configured official or type any ad-hoc name. Leaving a site with configured
+                officials blank deprioritises its events.
+              </p>
+              <div className="form-grid" style={{ gridTemplateColumns: '1fr' }}>
+                {configuredOfficials.length > 0 ? (
+                  configuredOfficials.map((official, idx) => {
+                    const listId = `site-officials-${site.id}-${idx}`;
+                    const slotValue = currentParts[idx] ?? '';
+                    const slotMissing = isMissing && !slotValue.trim();
+                    const pool =
+                      official.candidates && official.candidates.length > 0
+                        ? official.candidates
+                        : official.personName
+                          ? [official.personName]
+                          : [];
+                    return (
+                      <label key={idx} className={slotMissing ? 'has-error' : ''}>
+                        <span>
+                          {official.role}
+                          {official.notes ? ` — ${official.notes}` : ''}
+                        </span>
+                        <input
+                          type="text"
+                          autoFocus={idx === 0}
+                          list={listId}
+                          placeholder={
+                            pool.length > 0
+                              ? `e.g. ${pool[0]}`
+                              : 'Pick or type name (blank = unavailable)'
+                          }
+                          value={slotValue}
+                          onChange={(e) => {
+                            const nextParts = configuredOfficials.map((_, i) =>
+                              i === idx ? e.target.value : (currentParts[i] ?? ''),
+                            );
+                            const joined = nextParts
+                              .map((s) => s.trim())
+                              .filter(Boolean)
+                              .join(', ');
+                            updateAssignedOfficial(site.id, joined);
+                          }}
+                        />
+                        {pool.length > 0 && (
+                          <datalist id={listId}>
+                            {pool.map((name) => (
+                              <option key={name} value={name} />
+                            ))}
+                          </datalist>
+                        )}
+                      </label>
+                    );
+                  })
+                ) : (
+                  <label>
+                    <span>Official (optional ad-hoc)</span>
+                    <input
+                      type="text"
+                      autoFocus
+                      placeholder="Optional ad-hoc official"
+                      value={currentRaw}
+                      onChange={(e) => updateAssignedOfficial(site.id, e.target.value)}
+                    />
+                  </label>
+                )}
+              </div>
+              <div className="modal-actions">
+                <button
+                  type="button"
+                  className="primary"
+                  onClick={() => setEditingOfficialSiteId(null)}
+                >
+                  Done
                 </button>
               </div>
             </div>

@@ -71,7 +71,7 @@ export async function openClubFolder(fallbackConfig: ClubConfig): Promise<Opened
   if (validation.valid && validation.config) {
     try {
       const photosDir = await handle.getDirectoryHandle('photos');
-      for (const pos of validation.config.keyPositions) {
+      for (const pos of validation.config.roles) {
         if (!pos.photoFile) continue;
         const url = await tryReadFileAsObjectUrl(photosDir, pos.photoFile);
         if (url) {
@@ -121,5 +121,111 @@ export function revokeFolderAssetUrls(folder: OpenedClubFolder | null): void {
   }
   for (const url of Object.values(folder.photoUrls)) {
     URL.revokeObjectURL(url);
+  }
+}
+
+const HANDLE_DB_NAME = 'eventtracker:handles';
+const HANDLE_STORE_NAME = 'folders';
+const LAST_FOLDER_KEY = 'lastClubFolder';
+
+function openHandleDb(): Promise<IDBDatabase> {
+  return new Promise((resolve, reject) => {
+    const request = indexedDB.open(HANDLE_DB_NAME, 1);
+    request.onupgradeneeded = () => {
+      request.result.createObjectStore(HANDLE_STORE_NAME);
+    };
+    request.onsuccess = () => resolve(request.result);
+    request.onerror = () => reject(request.error);
+  });
+}
+
+export async function persistFolderHandle(handle: FileSystemDirectoryHandle): Promise<void> {
+  try {
+    const db = await openHandleDb();
+    await new Promise<void>((resolve, reject) => {
+      const tx = db.transaction(HANDLE_STORE_NAME, 'readwrite');
+      tx.objectStore(HANDLE_STORE_NAME).put(handle, LAST_FOLDER_KEY);
+      tx.oncomplete = () => resolve();
+      tx.onerror = () => reject(tx.error);
+    });
+    db.close();
+  } catch {
+    // ignore IndexedDB errors
+  }
+}
+
+export async function clearPersistedFolderHandle(): Promise<void> {
+  try {
+    const db = await openHandleDb();
+    await new Promise<void>((resolve, reject) => {
+      const tx = db.transaction(HANDLE_STORE_NAME, 'readwrite');
+      tx.objectStore(HANDLE_STORE_NAME).delete(LAST_FOLDER_KEY);
+      tx.oncomplete = () => resolve();
+      tx.onerror = () => reject(tx.error);
+    });
+    db.close();
+  } catch {
+    // ignore IndexedDB errors
+  }
+}
+
+export async function restorePersistedClubFolder(): Promise<OpenedClubFolder | null> {
+  if (!supportsDirectoryPicker()) return null;
+  try {
+    const db = await openHandleDb();
+    const handle = await new Promise<FileSystemDirectoryHandle | undefined>((resolve, reject) => {
+      const tx = db.transaction(HANDLE_STORE_NAME, 'readonly');
+      const req = tx.objectStore(HANDLE_STORE_NAME).get(LAST_FOLDER_KEY);
+      req.onsuccess = () => resolve(req.result as FileSystemDirectoryHandle | undefined);
+      req.onerror = () => reject(req.error);
+    });
+    db.close();
+    if (!handle) return null;
+
+    const permHandle = handle as FileSystemDirectoryHandle & {
+      queryPermission?: (opts?: { mode?: 'read' | 'readwrite' }) => Promise<PermissionState>;
+    };
+    if (typeof permHandle.queryPermission === 'function') {
+      const perm = await permHandle.queryPermission({ mode: 'readwrite' });
+      if (perm !== 'granted') return null;
+    }
+
+    const configHandle = await handle.getFileHandle('config.json');
+    const configFile = await configHandle.getFile();
+    const rawConfigJson = await configFile.text();
+    const validation = validateClubConfigJson(rawConfigJson);
+
+    let logoUrl: string | undefined;
+    for (const candidate of LOGO_CANDIDATES) {
+      logoUrl = await tryReadFileAsObjectUrl(handle, candidate);
+      if (logoUrl) break;
+    }
+
+    const photoUrls: Record<string, string> = {};
+    if (validation.valid && validation.config) {
+      try {
+        const photosDir = await handle.getDirectoryHandle('photos');
+        for (const pos of validation.config.roles) {
+          if (!pos.photoFile) continue;
+          const url = await tryReadFileAsObjectUrl(photosDir, pos.photoFile);
+          if (url) photoUrls[pos.photoFile] = url;
+        }
+      } catch {
+        // optional
+      }
+    }
+
+    return {
+      folderName: handle.name,
+      handle,
+      rawConfigJson,
+      config: validation.config,
+      validationErrorCount: validation.issues.length,
+      logoUrl,
+      photoUrls,
+      isNewFolder: false,
+    };
+  } catch {
+    return null;
   }
 }

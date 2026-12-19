@@ -1,0 +1,5248 @@
+{
+  "schemaVersion": 2,
+  "club": {
+    "name": "Eastern Hills Little Athletics Club",
+    "code": "EHLAC",
+    "dedication": "Built in honour of Gemma",
+    "theme": {
+      "primary": "#9c9c9c",
+      "secondary": "#ff0000",
+      "firstCallColor": "#fec87c",
+      "firstCallOverdueColor": "#feb4b4",
+      "activeColor": "#90e472"
+    }
+  },
+  "roles": [
+    {
+      "id": "president",
+      "title": "President",
+      "name": "Craig Harris",
+      "photoFile": "president.jpg",
+      "responsibilities": [
+        "Policy",
+        "Dispute Resolution"
+      ]
+    },
+    {
+      "id": "registrar",
+      "title": "Arena Manager",
+      "name": "Craig Harris",
+      "responsibilities": [
+        "Event day coordination",
+        "Event dispute resolution"
+      ],
+      "notes": "Wears a purple vest"
+    }
+  ],
+  "ageGroups": [
+    {
+      "id": "u7m",
+      "label": "TT-T",
+      "priority": 1
+    },
+    {
+      "id": "881848de-2ea4-4981-a7f9-60b38abbed90",
+      "label": "TT-I",
+      "priority": 2
+    },
+    {
+      "id": "9edc35af-2314-474f-9715-11a4b3d8fce0",
+      "label": "TT-N",
+      "priority": 3
+    },
+    {
+      "id": "e0a32741-f857-4129-8988-e9e3acd63121",
+      "label": "TT-Y",
+      "priority": 4
+    },
+    {
+      "id": "u7f",
+      "label": "U7G",
+      "priority": 5
+    },
+    {
+      "id": "5e9315c3-91fd-44e9-abb6-93fc7b123335",
+      "label": "U7B",
+      "priority": 6
+    },
+    {
+      "id": "u11m",
+      "label": "U8G",
+      "priority": 7
+    },
+    {
+      "id": "u11f",
+      "label": "U8B",
+      "priority": 8
+    },
+    {
+      "id": "a2878225-77f6-4605-9c17-e837aa459f8f",
+      "label": "U9G",
+      "priority": 9
+    },
+    {
+      "id": "da005798-7217-432d-8966-78f850f945cb",
+      "label": "U9B",
+      "priority": 10
+    },
+    {
+      "id": "b658b02c-5b17-484e-8ec4-3dc7c3255686",
+      "label": "U10G",
+      "priority": 11
+    },
+    {
+      "id": "7803333d-0b73-4754-9566-f281151372c5",
+      "label": "U10B",
+      "priority": 12
+    },
+    {
+      "id": "eda564a6-c536-4b2e-a565-c35fbc5ed848",
+      "label": "U11G",
+      "priority": 13
+    },
+    {
+      "id": "3762074d-ec84-495b-a7b4-3d1148a14a2e",
+      "label": "U11B",
+      "priority": 14
+    },
+    {
+      "id": "e7723cec-78f9-427f-9a81-7e2047843de2",
+      "label": "U12G",
+      "priority": 15
+    },
+    {
+      "id": "6e7fe65b-16fd-4d24-a452-299ff3080e93",
+      "label": "U12B",
+      "priority": 16
+    },
+    {
+      "id": "b2afd47a-61dc-439a-9108-bf10ce37bd90",
+      "label": "U13G",
+      "priority": 17
+    },
+    {
+      "id": "43bb5072-e6ed-423d-98f6-a49ba8d35e36",
+      "label": "U13B",
+      "priority": 18
+    },
+    {
+      "id": "f7b35975-15a1-4b53-ac9a-acce10ae4303",
+      "label": "U14G",
+      "priority": 19
+    },
+    {
+      "id": "c467640f-62ce-49de-818e-f749fb764484",
+      "label": "U14B",
+      "priority": 20
+    },
+    {
+      "id": "41c645c8-1b8d-4bae-842a-ccd82ceafc57",
+      "label": "U15G",
+      "priority": 21
+    },
+    {
+      "id": "47e5a992-782f-48b0-a0eb-6e2822f7409c",
+      "label": "U15B",
+      "priority": 22
+    },
+    {
+      "id": "577239bf-bce9-4cf5-97e6-3a1eb78f4c41",
+      "label": "U16G",
+      "priority": 23
+    },
+    {
+      "id": "b955fff0-aa02-48fb-834f-7ee51077ce63",
+      "label": "U16B",
+      "priority": 24
+    },
+    {
+      "id": "c500d8fe-468b-4d22-bf81-47554a7d1e83",
+      "label": "U17G",
+      "priority": 25
+    },
+    {
+      "id": "98b18666-e715-4338-9dd5-0424763583f4",
+      "label": "U17B",
+      "priority": 26
+    },
+    {
+      "id": "04f323b7-4aa0-400d-a990-a464ba04ac00",
+      "label": "U18G",
+      "priority": 27
+    },
+    {
+      "id": "9fc438ae-4a9f-42b9-a86d-4e0c7be7a45f",
+      "label": "U18B",
+      "priority": 28
+    }
+  ],
+  "sites": [
+    {
+      "id": "short_track",
+      "name": "Short Track",
+      "keyOfficials": [
+        {
+          "role": "Starter",
+          "notes": "",
+          "candidates": [
+            "Pete",
+            "Nathanael"
+          ]
+        },
+        {
+          "role": "Timing Desk",
+          "personName": "Tiff",
+          "notes": ""
+        },
+        {
+          "role": "Hand Timer",
+          "notes": "",
+          "candidates": [
+            "Someone"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "d73f5445-2bb9-4b60-8e6a-6c09b09f9e01",
+      "name": "Long Track",
+      "keyOfficials": [
+        {
+          "role": "Starter",
+          "notes": "",
+          "candidates": [
+            "Craig",
+            "Nathanael"
+          ]
+        },
+        {
+          "role": "Gate Operator",
+          "personName": "Christina",
+          "notes": ""
+        },
+        {
+          "role": "Hand Timer",
+          "notes": "",
+          "candidates": [
+            "Someone"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "lj_pit_1",
+      "name": "Long Jump Pit",
+      "description": "Near side (East)",
+      "keyOfficials": [
+        {
+          "role": "KO",
+          "candidates": [
+            "Aisha",
+            "Chris"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "e70e2d18-6134-48d7-99e5-3996e00208be",
+      "name": "Triple Jump Pit",
+      "keyOfficials": [
+        {
+          "role": "KO",
+          "candidates": [
+            "Aisha",
+            "Chris"
+          ]
+        }
+      ],
+      "description": "Far side (West)"
+    },
+    {
+      "id": "discus_ring",
+      "name": "Discus Open",
+      "description": "Middle of Oval",
+      "keyOfficials": [
+        {
+          "role": "KO",
+          "personName": "Erin",
+          "notes": ""
+        }
+      ]
+    },
+    {
+      "id": "discus_cage",
+      "name": "Discus Cage",
+      "description": "South East corner",
+      "keyOfficials": [
+        {
+          "role": "KO",
+          "notes": "Required for older groups.",
+          "personName": "Erin"
+        }
+      ]
+    },
+    {
+      "id": "7c117d82-f995-4458-b7c1-64baca091945",
+      "name": "Shot Put",
+      "description": "Near the shed",
+      "keyOfficials": [
+        {
+          "role": "KO",
+          "personName": "Jacob",
+          "notes": ""
+        }
+      ]
+    },
+    {
+      "id": "51c36219-099c-494e-b15c-12367de3b13c",
+      "name": "Javelin",
+      "description": "Middle of the oval",
+      "keyOfficials": [
+        {
+          "role": "KO",
+          "personName": "Jacob",
+          "notes": ""
+        }
+      ]
+    },
+    {
+      "id": "1639a2e8-aa35-49b8-bc28-d1d0ce39506f",
+      "name": "Vortex",
+      "description": "West of oval",
+      "keyOfficials": [
+        {
+          "role": "KO",
+          "notes": "",
+          "candidates": [
+            "Erin"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "41839de0-e64e-47bb-95d6-a35a179ed296",
+      "name": "High Jump Scissor",
+      "keyOfficials": [
+        {
+          "role": "KO",
+          "personName": "Erin",
+          "notes": ""
+        }
+      ]
+    },
+    {
+      "id": "faf6b24c-7842-4d1b-9ca9-85c3c92d5c42",
+      "name": "High Jump Flop",
+      "keyOfficials": [
+        {
+          "role": "KO",
+          "personName": "Chris",
+          "notes": ""
+        }
+      ]
+    }
+  ],
+  "eventCategories": [
+    {
+      "id": "763897c4-b1ae-495b-8685-97c581e052c9",
+      "name": "50m",
+      "abbreviation": "50",
+      "priority": 2,
+      "siteIds": [
+        "short_track",
+        "d73f5445-2bb9-4b60-8e6a-6c09b09f9e01"
+      ]
+    },
+    {
+      "id": "54ada6f4-4f23-40a1-bb74-b7094732b21b",
+      "name": "70m",
+      "abbreviation": "70",
+      "priority": 1,
+      "siteIds": [
+        "short_track",
+        "d73f5445-2bb9-4b60-8e6a-6c09b09f9e01"
+      ]
+    },
+    {
+      "id": "100m",
+      "name": "100m",
+      "abbreviation": "100",
+      "priority": 2,
+      "siteIds": [
+        "short_track",
+        "d73f5445-2bb9-4b60-8e6a-6c09b09f9e01"
+      ]
+    },
+    {
+      "id": "fd67bc2e-4f24-4a48-99a8-05d6902d6ad0",
+      "name": "150m Pack",
+      "abbreviation": "150 P",
+      "priority": 2,
+      "siteIds": [
+        "d73f5445-2bb9-4b60-8e6a-6c09b09f9e01"
+      ],
+      "isEndurance": true
+    },
+    {
+      "id": "03289892-f497-495f-b0d4-5fe1f638df3c",
+      "name": "200m Pack",
+      "abbreviation": "200 P",
+      "priority": 2,
+      "siteIds": [
+        "d73f5445-2bb9-4b60-8e6a-6c09b09f9e01"
+      ],
+      "isEndurance": true
+    },
+    {
+      "id": "3a94de89-87cd-4aca-85a2-7bd7ca3504d9",
+      "name": "200m",
+      "abbreviation": "200",
+      "priority": 2,
+      "siteIds": [
+        "d73f5445-2bb9-4b60-8e6a-6c09b09f9e01"
+      ],
+      "isEndurance": true
+    },
+    {
+      "id": "c2d92413-7b1d-4877-81bf-564306970952",
+      "name": "300m Pack",
+      "abbreviation": "300 P",
+      "priority": 1,
+      "siteIds": [
+        "d73f5445-2bb9-4b60-8e6a-6c09b09f9e01"
+      ],
+      "isEndurance": true
+    },
+    {
+      "id": "7eeeb583-a9a3-4d6b-aa27-92b7608b3a84",
+      "name": "400m",
+      "abbreviation": "400",
+      "priority": 1,
+      "siteIds": [
+        "d73f5445-2bb9-4b60-8e6a-6c09b09f9e01"
+      ],
+      "isEndurance": true
+    },
+    {
+      "id": "c2a37331-9eff-4dcc-9626-1482ab092731",
+      "name": "500m Pack",
+      "abbreviation": "500 P",
+      "priority": 2,
+      "siteIds": [
+        "d73f5445-2bb9-4b60-8e6a-6c09b09f9e01"
+      ],
+      "isEndurance": true
+    },
+    {
+      "id": "0ce3ff01-4c98-44dd-a9bb-b9140f6dbac5",
+      "name": "800m",
+      "abbreviation": "800",
+      "priority": 3,
+      "siteIds": [
+        "d73f5445-2bb9-4b60-8e6a-6c09b09f9e01"
+      ],
+      "isEndurance": true
+    },
+    {
+      "id": "45543a58-7e6d-4890-ae94-642a4fb11ca9",
+      "name": "1500m",
+      "abbreviation": "1500",
+      "priority": 1,
+      "siteIds": [
+        "d73f5445-2bb9-4b60-8e6a-6c09b09f9e01"
+      ],
+      "isEndurance": true,
+      "agePriorityDirection": "reverse"
+    },
+    {
+      "id": "efe2b127-ebb7-4833-b2b0-397c98243c94",
+      "name": "60m Hurdles",
+      "abbreviation": "60 H",
+      "priority": 1,
+      "siteIds": [
+        "short_track"
+      ]
+    },
+    {
+      "id": "e5d4f991-80ef-492d-b262-701ed9b433bd",
+      "name": "80m Hurdles",
+      "abbreviation": "80 H",
+      "priority": 1,
+      "siteIds": [
+        "short_track"
+      ]
+    },
+    {
+      "id": "d1ef615d-de71-4d36-a8dd-aa542b5ed2ee",
+      "name": "90m Hurdles",
+      "abbreviation": "90 H",
+      "priority": 1,
+      "siteIds": [
+        "short_track"
+      ]
+    },
+    {
+      "id": "1eaf0446-e1fb-4e1a-b94f-edc9cab048fe",
+      "name": "100m Hurdles",
+      "abbreviation": "100 H",
+      "priority": 1,
+      "siteIds": [
+        "short_track"
+      ]
+    },
+    {
+      "id": "cad5c5b5-ea2f-4695-bd0b-d330c9e110e4",
+      "name": "110m Hurdles",
+      "abbreviation": "110 H",
+      "priority": 1,
+      "siteIds": [
+        "short_track"
+      ]
+    },
+    {
+      "id": "9e91c008-b688-43d0-8c20-d063fadddf60",
+      "name": "200m Hurdles",
+      "abbreviation": "200 H",
+      "priority": 1,
+      "siteIds": [
+        "d73f5445-2bb9-4b60-8e6a-6c09b09f9e01"
+      ],
+      "agePriorityDirection": "reverse"
+    },
+    {
+      "id": "ab3d9548-1907-4e96-84a2-41452cf9ab1b",
+      "name": "300m Hurdles",
+      "abbreviation": "300 H",
+      "priority": 1,
+      "siteIds": [
+        "d73f5445-2bb9-4b60-8e6a-6c09b09f9e01"
+      ],
+      "agePriorityDirection": "reverse"
+    },
+    {
+      "id": "0b84ac0d-528c-4945-a895-65682ccf33ed",
+      "name": "700m Walk",
+      "abbreviation": "700 W",
+      "priority": 1,
+      "siteIds": [
+        "d73f5445-2bb9-4b60-8e6a-6c09b09f9e01"
+      ]
+    },
+    {
+      "id": "9a209f95-8f45-45ee-b437-36ea8f16dd45",
+      "name": "1100m Walk",
+      "abbreviation": "1100 W",
+      "priority": 1,
+      "siteIds": [
+        "d73f5445-2bb9-4b60-8e6a-6c09b09f9e01"
+      ]
+    },
+    {
+      "id": "754c84e4-eaf3-42ea-aa05-00f98351f6f3",
+      "name": "1500m Walk",
+      "abbreviation": "1500 W",
+      "priority": 1,
+      "siteIds": [
+        "d73f5445-2bb9-4b60-8e6a-6c09b09f9e01"
+      ]
+    },
+    {
+      "id": "long_jump",
+      "name": "Long Jump",
+      "abbreviation": "LJ",
+      "priority": 4,
+      "siteIds": [
+        "lj_pit_1",
+        "e70e2d18-6134-48d7-99e5-3996e00208be"
+      ]
+    },
+    {
+      "id": "a3c1718a-fe47-4031-99fe-4c054af6ed8b",
+      "name": "Triple Jump",
+      "abbreviation": "TJ",
+      "priority": 4,
+      "siteIds": [
+        "lj_pit_1",
+        "e70e2d18-6134-48d7-99e5-3996e00208be"
+      ]
+    },
+    {
+      "id": "20fdc5b1-6367-44af-bae3-8845c25a343a",
+      "name": "High Jump",
+      "abbreviation": "HJ",
+      "priority": 4,
+      "siteIds": [
+        "faf6b24c-7842-4d1b-9ca9-85c3c92d5c42",
+        "41839de0-e64e-47bb-95d6-a35a179ed296"
+      ]
+    },
+    {
+      "id": "20cc7a0a-2876-4969-982d-61f162621a6d",
+      "name": "Shot Put",
+      "abbreviation": "SP",
+      "priority": 5,
+      "siteIds": [
+        "7c117d82-f995-4458-b7c1-64baca091945"
+      ]
+    },
+    {
+      "id": "discus",
+      "name": "Discus",
+      "abbreviation": "D",
+      "priority": 5,
+      "siteIds": [
+        "discus_cage",
+        "discus_ring"
+      ]
+    },
+    {
+      "id": "72c779b6-ea18-4d5f-bc4a-26bfcf8df2c2",
+      "name": "Vortex",
+      "abbreviation": "V",
+      "priority": 5,
+      "siteIds": [
+        "1639a2e8-aa35-49b8-bc28-d1d0ce39506f",
+        "51c36219-099c-494e-b15c-12367de3b13c"
+      ]
+    },
+    {
+      "id": "f42e0144-e453-4d73-b84f-24f5958bad29",
+      "name": "Turbo",
+      "abbreviation": "T",
+      "priority": 5,
+      "siteIds": [
+        "1639a2e8-aa35-49b8-bc28-d1d0ce39506f",
+        "51c36219-099c-494e-b15c-12367de3b13c"
+      ]
+    },
+    {
+      "id": "baea5695-8700-409a-ae58-2b6a34a21454",
+      "name": "Javelin",
+      "abbreviation": "J",
+      "priority": 5,
+      "siteIds": [
+        "51c36219-099c-494e-b15c-12367de3b13c"
+      ]
+    }
+  ],
+  "events": [
+    {
+      "id": "u7m_100m",
+      "eventCategoryId": "54ada6f4-4f23-40a1-bb74-b7094732b21b",
+      "ageGroupId": "u7m",
+      "estimatedMinutes": 8,
+      "isEndurance": false,
+      "siteIds": [
+        "short_track",
+        "d73f5445-2bb9-4b60-8e6a-6c09b09f9e01"
+      ]
+    },
+    {
+      "id": "9bb3214f-d05f-4e44-bdd3-dcc37dc91cdf",
+      "eventCategoryId": "54ada6f4-4f23-40a1-bb74-b7094732b21b",
+      "ageGroupId": "881848de-2ea4-4981-a7f9-60b38abbed90",
+      "estimatedMinutes": 8,
+      "isEndurance": false,
+      "siteIds": [
+        "short_track",
+        "d73f5445-2bb9-4b60-8e6a-6c09b09f9e01"
+      ]
+    },
+    {
+      "id": "b392729d-b087-456d-beb8-d9db2d90e927",
+      "eventCategoryId": "54ada6f4-4f23-40a1-bb74-b7094732b21b",
+      "ageGroupId": "e0a32741-f857-4129-8988-e9e3acd63121",
+      "estimatedMinutes": 8,
+      "isEndurance": false,
+      "siteIds": [
+        "short_track",
+        "d73f5445-2bb9-4b60-8e6a-6c09b09f9e01"
+      ]
+    },
+    {
+      "id": "2c13cd72-b352-4fd3-8304-9183a1c44d80",
+      "eventCategoryId": "54ada6f4-4f23-40a1-bb74-b7094732b21b",
+      "ageGroupId": "9edc35af-2314-474f-9715-11a4b3d8fce0",
+      "estimatedMinutes": 8,
+      "isEndurance": false,
+      "siteIds": [
+        "short_track",
+        "d73f5445-2bb9-4b60-8e6a-6c09b09f9e01"
+      ]
+    },
+    {
+      "id": "4a5aad2d-ac63-41e8-a2e3-fd10e57c40bc",
+      "eventCategoryId": "54ada6f4-4f23-40a1-bb74-b7094732b21b",
+      "ageGroupId": "5e9315c3-91fd-44e9-abb6-93fc7b123335",
+      "estimatedMinutes": 8,
+      "isEndurance": false,
+      "siteIds": [
+        "short_track",
+        "d73f5445-2bb9-4b60-8e6a-6c09b09f9e01"
+      ]
+    },
+    {
+      "id": "0ae582f6-85e7-431c-8dfa-6ff98fb49439",
+      "eventCategoryId": "54ada6f4-4f23-40a1-bb74-b7094732b21b",
+      "ageGroupId": "u7f",
+      "estimatedMinutes": 8,
+      "isEndurance": false,
+      "siteIds": [
+        "short_track",
+        "d73f5445-2bb9-4b60-8e6a-6c09b09f9e01"
+      ]
+    },
+    {
+      "id": "4156dc02-2286-44d1-a462-f72f2c513f7b",
+      "eventCategoryId": "54ada6f4-4f23-40a1-bb74-b7094732b21b",
+      "ageGroupId": "u11f",
+      "estimatedMinutes": 8,
+      "isEndurance": false,
+      "siteIds": [
+        "short_track",
+        "d73f5445-2bb9-4b60-8e6a-6c09b09f9e01"
+      ]
+    },
+    {
+      "id": "b1ad8ec8-f3ad-4f39-b110-ae29a0b3c0d9",
+      "eventCategoryId": "54ada6f4-4f23-40a1-bb74-b7094732b21b",
+      "ageGroupId": "u11m",
+      "estimatedMinutes": 8,
+      "isEndurance": false,
+      "siteIds": [
+        "short_track",
+        "d73f5445-2bb9-4b60-8e6a-6c09b09f9e01"
+      ]
+    },
+    {
+      "id": "51eb1412-9c72-4ebd-ae3a-c613fd55ef01",
+      "eventCategoryId": "54ada6f4-4f23-40a1-bb74-b7094732b21b",
+      "ageGroupId": "da005798-7217-432d-8966-78f850f945cb",
+      "estimatedMinutes": 8,
+      "isEndurance": false,
+      "siteIds": [
+        "short_track",
+        "d73f5445-2bb9-4b60-8e6a-6c09b09f9e01"
+      ]
+    },
+    {
+      "id": "deb4c759-8c46-46cc-b05e-54c697d522e6",
+      "eventCategoryId": "54ada6f4-4f23-40a1-bb74-b7094732b21b",
+      "ageGroupId": "a2878225-77f6-4605-9c17-e837aa459f8f",
+      "estimatedMinutes": 8,
+      "isEndurance": false,
+      "siteIds": [
+        "short_track",
+        "d73f5445-2bb9-4b60-8e6a-6c09b09f9e01"
+      ]
+    },
+    {
+      "id": "62aebdfe-5f7f-4bbf-a633-500f93aa1435",
+      "eventCategoryId": "54ada6f4-4f23-40a1-bb74-b7094732b21b",
+      "ageGroupId": "7803333d-0b73-4754-9566-f281151372c5",
+      "estimatedMinutes": 8,
+      "isEndurance": false,
+      "siteIds": [
+        "short_track",
+        "d73f5445-2bb9-4b60-8e6a-6c09b09f9e01"
+      ]
+    },
+    {
+      "id": "ca842e86-3f23-4bbe-8961-34dc75507d72",
+      "eventCategoryId": "54ada6f4-4f23-40a1-bb74-b7094732b21b",
+      "ageGroupId": "b658b02c-5b17-484e-8ec4-3dc7c3255686",
+      "estimatedMinutes": 8,
+      "isEndurance": false,
+      "siteIds": [
+        "short_track",
+        "d73f5445-2bb9-4b60-8e6a-6c09b09f9e01"
+      ]
+    },
+    {
+      "id": "664a1b12-fcf2-4675-8575-321fab198af7",
+      "eventCategoryId": "54ada6f4-4f23-40a1-bb74-b7094732b21b",
+      "ageGroupId": "3762074d-ec84-495b-a7b4-3d1148a14a2e",
+      "estimatedMinutes": 8,
+      "isEndurance": false,
+      "siteIds": [
+        "short_track",
+        "d73f5445-2bb9-4b60-8e6a-6c09b09f9e01"
+      ]
+    },
+    {
+      "id": "d5643ade-ba3e-44c6-9624-9b466cf4043d",
+      "eventCategoryId": "54ada6f4-4f23-40a1-bb74-b7094732b21b",
+      "ageGroupId": "eda564a6-c536-4b2e-a565-c35fbc5ed848",
+      "estimatedMinutes": 8,
+      "isEndurance": false,
+      "siteIds": [
+        "short_track",
+        "d73f5445-2bb9-4b60-8e6a-6c09b09f9e01"
+      ]
+    },
+    {
+      "id": "0d9e2a7c-dcd8-41e0-ae11-098a89aa479a",
+      "eventCategoryId": "100m",
+      "ageGroupId": "u7m",
+      "estimatedMinutes": 15,
+      "isEndurance": false,
+      "siteIds": [
+        "short_track",
+        "d73f5445-2bb9-4b60-8e6a-6c09b09f9e01"
+      ]
+    },
+    {
+      "id": "e0c1290e-9f0a-4d64-8dd7-37a54960fbbc",
+      "eventCategoryId": "100m",
+      "ageGroupId": "881848de-2ea4-4981-a7f9-60b38abbed90",
+      "estimatedMinutes": 15,
+      "isEndurance": false,
+      "siteIds": [
+        "short_track",
+        "d73f5445-2bb9-4b60-8e6a-6c09b09f9e01"
+      ]
+    },
+    {
+      "id": "c4f2b2f9-2425-4c7a-a340-27b4258548d1",
+      "eventCategoryId": "100m",
+      "ageGroupId": "9edc35af-2314-474f-9715-11a4b3d8fce0",
+      "estimatedMinutes": 15,
+      "isEndurance": false,
+      "siteIds": [
+        "short_track",
+        "d73f5445-2bb9-4b60-8e6a-6c09b09f9e01"
+      ]
+    },
+    {
+      "id": "1052e2bd-b9cd-4e75-8b98-ce43ce95c49b",
+      "eventCategoryId": "100m",
+      "ageGroupId": "e0a32741-f857-4129-8988-e9e3acd63121",
+      "estimatedMinutes": 15,
+      "isEndurance": false,
+      "siteIds": [
+        "short_track",
+        "d73f5445-2bb9-4b60-8e6a-6c09b09f9e01"
+      ]
+    },
+    {
+      "id": "ad65e1b0-d537-484c-9487-312d58c67acc",
+      "eventCategoryId": "100m",
+      "ageGroupId": "u7f",
+      "estimatedMinutes": 15,
+      "isEndurance": false,
+      "siteIds": [
+        "short_track",
+        "d73f5445-2bb9-4b60-8e6a-6c09b09f9e01"
+      ]
+    },
+    {
+      "id": "5d2327c9-3ac0-4390-b830-72b2fac1a3a7",
+      "eventCategoryId": "100m",
+      "ageGroupId": "5e9315c3-91fd-44e9-abb6-93fc7b123335",
+      "estimatedMinutes": 15,
+      "isEndurance": false,
+      "siteIds": [
+        "short_track",
+        "d73f5445-2bb9-4b60-8e6a-6c09b09f9e01"
+      ]
+    },
+    {
+      "id": "4c9f7abc-384f-4dea-a2a9-9bf9544f0a26",
+      "eventCategoryId": "100m",
+      "ageGroupId": "u11m",
+      "estimatedMinutes": 15,
+      "isEndurance": false,
+      "siteIds": [
+        "short_track",
+        "d73f5445-2bb9-4b60-8e6a-6c09b09f9e01"
+      ]
+    },
+    {
+      "id": "a7e36fe8-e7ab-4b5d-a813-d8b6bce1e332",
+      "eventCategoryId": "100m",
+      "ageGroupId": "u11f",
+      "estimatedMinutes": 15,
+      "isEndurance": false,
+      "siteIds": [
+        "short_track",
+        "d73f5445-2bb9-4b60-8e6a-6c09b09f9e01"
+      ]
+    },
+    {
+      "id": "c71af3d1-9c32-4524-bc51-53fc584c75f7",
+      "eventCategoryId": "100m",
+      "ageGroupId": "a2878225-77f6-4605-9c17-e837aa459f8f",
+      "estimatedMinutes": 15,
+      "isEndurance": false,
+      "siteIds": [
+        "short_track",
+        "d73f5445-2bb9-4b60-8e6a-6c09b09f9e01"
+      ]
+    },
+    {
+      "id": "dccdb156-944d-4797-adbb-6631922ac46a",
+      "eventCategoryId": "100m",
+      "ageGroupId": "da005798-7217-432d-8966-78f850f945cb",
+      "estimatedMinutes": 15,
+      "isEndurance": false,
+      "siteIds": [
+        "short_track",
+        "d73f5445-2bb9-4b60-8e6a-6c09b09f9e01"
+      ]
+    },
+    {
+      "id": "19594b37-2bc8-4d84-a9aa-76be4197d47b",
+      "eventCategoryId": "100m",
+      "ageGroupId": "b658b02c-5b17-484e-8ec4-3dc7c3255686",
+      "estimatedMinutes": 15,
+      "isEndurance": false,
+      "siteIds": [
+        "short_track",
+        "d73f5445-2bb9-4b60-8e6a-6c09b09f9e01"
+      ]
+    },
+    {
+      "id": "1721d06a-0b94-47a7-89a2-afc1fb97b135",
+      "eventCategoryId": "100m",
+      "ageGroupId": "7803333d-0b73-4754-9566-f281151372c5",
+      "estimatedMinutes": 15,
+      "isEndurance": false,
+      "siteIds": [
+        "short_track",
+        "d73f5445-2bb9-4b60-8e6a-6c09b09f9e01"
+      ]
+    },
+    {
+      "id": "aeb8e990-6cd1-4a76-83a6-14e51c363ef0",
+      "eventCategoryId": "100m",
+      "ageGroupId": "eda564a6-c536-4b2e-a565-c35fbc5ed848",
+      "estimatedMinutes": 15,
+      "isEndurance": false,
+      "siteIds": [
+        "short_track",
+        "d73f5445-2bb9-4b60-8e6a-6c09b09f9e01"
+      ]
+    },
+    {
+      "id": "47b7fff6-1584-4f46-9648-36f9f8277604",
+      "eventCategoryId": "100m",
+      "ageGroupId": "3762074d-ec84-495b-a7b4-3d1148a14a2e",
+      "estimatedMinutes": 15,
+      "isEndurance": false,
+      "siteIds": [
+        "short_track",
+        "d73f5445-2bb9-4b60-8e6a-6c09b09f9e01"
+      ]
+    },
+    {
+      "id": "8fb93c13-7304-4388-8776-ae7f1c0d5e06",
+      "eventCategoryId": "100m",
+      "ageGroupId": "e7723cec-78f9-427f-9a81-7e2047843de2",
+      "estimatedMinutes": 15,
+      "isEndurance": false,
+      "siteIds": [
+        "short_track",
+        "d73f5445-2bb9-4b60-8e6a-6c09b09f9e01"
+      ]
+    },
+    {
+      "id": "78f803b7-5503-414f-b8ed-20eb2adad42b",
+      "eventCategoryId": "100m",
+      "ageGroupId": "6e7fe65b-16fd-4d24-a452-299ff3080e93",
+      "estimatedMinutes": 15,
+      "isEndurance": false,
+      "siteIds": [
+        "short_track",
+        "d73f5445-2bb9-4b60-8e6a-6c09b09f9e01"
+      ]
+    },
+    {
+      "id": "bb504d64-ca71-453e-b8d8-cd25992e336f",
+      "eventCategoryId": "100m",
+      "ageGroupId": "b2afd47a-61dc-439a-9108-bf10ce37bd90",
+      "estimatedMinutes": 15,
+      "isEndurance": false,
+      "siteIds": [
+        "short_track",
+        "d73f5445-2bb9-4b60-8e6a-6c09b09f9e01"
+      ]
+    },
+    {
+      "id": "abce62c4-4b34-4636-b5d8-5cad2affe441",
+      "eventCategoryId": "100m",
+      "ageGroupId": "43bb5072-e6ed-423d-98f6-a49ba8d35e36",
+      "estimatedMinutes": 15,
+      "isEndurance": false,
+      "siteIds": [
+        "short_track",
+        "d73f5445-2bb9-4b60-8e6a-6c09b09f9e01"
+      ]
+    },
+    {
+      "id": "3afcab1b-7831-43f6-a58c-3831c538733b",
+      "eventCategoryId": "100m",
+      "ageGroupId": "f7b35975-15a1-4b53-ac9a-acce10ae4303",
+      "estimatedMinutes": 15,
+      "isEndurance": false,
+      "siteIds": [
+        "short_track",
+        "d73f5445-2bb9-4b60-8e6a-6c09b09f9e01"
+      ]
+    },
+    {
+      "id": "d5f657cd-5407-4b9d-ae73-a6b387faabc0",
+      "eventCategoryId": "100m",
+      "ageGroupId": "c467640f-62ce-49de-818e-f749fb764484",
+      "estimatedMinutes": 15,
+      "isEndurance": false,
+      "siteIds": [
+        "short_track",
+        "d73f5445-2bb9-4b60-8e6a-6c09b09f9e01"
+      ]
+    },
+    {
+      "id": "dc6cafcc-20af-4a29-baf1-f86231dfe6c4",
+      "eventCategoryId": "100m",
+      "ageGroupId": "41c645c8-1b8d-4bae-842a-ccd82ceafc57",
+      "estimatedMinutes": 15,
+      "isEndurance": false,
+      "siteIds": [
+        "short_track",
+        "d73f5445-2bb9-4b60-8e6a-6c09b09f9e01"
+      ]
+    },
+    {
+      "id": "d93955c9-aa5e-43ed-923f-0534eae690b4",
+      "eventCategoryId": "100m",
+      "ageGroupId": "47e5a992-782f-48b0-a0eb-6e2822f7409c",
+      "estimatedMinutes": 15,
+      "isEndurance": false,
+      "siteIds": [
+        "short_track",
+        "d73f5445-2bb9-4b60-8e6a-6c09b09f9e01"
+      ]
+    },
+    {
+      "id": "757144a4-c84d-4fd7-87b0-6855eee756bf",
+      "eventCategoryId": "100m",
+      "ageGroupId": "577239bf-bce9-4cf5-97e6-3a1eb78f4c41",
+      "estimatedMinutes": 15,
+      "isEndurance": false,
+      "siteIds": [
+        "short_track",
+        "d73f5445-2bb9-4b60-8e6a-6c09b09f9e01"
+      ]
+    },
+    {
+      "id": "54f31af2-af0e-4b58-aea7-c4e777e3e068",
+      "eventCategoryId": "100m",
+      "ageGroupId": "b955fff0-aa02-48fb-834f-7ee51077ce63",
+      "estimatedMinutes": 15,
+      "isEndurance": false,
+      "siteIds": [
+        "short_track",
+        "d73f5445-2bb9-4b60-8e6a-6c09b09f9e01"
+      ]
+    },
+    {
+      "id": "f9c0367e-9fb5-4589-bed9-93ff63041883",
+      "eventCategoryId": "100m",
+      "ageGroupId": "c500d8fe-468b-4d22-bf81-47554a7d1e83",
+      "estimatedMinutes": 15,
+      "isEndurance": false,
+      "siteIds": [
+        "short_track",
+        "d73f5445-2bb9-4b60-8e6a-6c09b09f9e01"
+      ]
+    },
+    {
+      "id": "5aafeda7-0e20-4322-bf78-4343df0e217d",
+      "eventCategoryId": "100m",
+      "ageGroupId": "98b18666-e715-4338-9dd5-0424763583f4",
+      "estimatedMinutes": 15,
+      "isEndurance": false,
+      "siteIds": [
+        "short_track",
+        "d73f5445-2bb9-4b60-8e6a-6c09b09f9e01"
+      ]
+    },
+    {
+      "id": "be1726a0-d0b5-49b1-9a3c-ffd772de307a",
+      "eventCategoryId": "100m",
+      "ageGroupId": "04f323b7-4aa0-400d-a990-a464ba04ac00",
+      "estimatedMinutes": 15,
+      "isEndurance": false,
+      "siteIds": [
+        "short_track",
+        "d73f5445-2bb9-4b60-8e6a-6c09b09f9e01"
+      ]
+    },
+    {
+      "id": "3a8c2a7d-e6fc-4fa7-8d62-d19922428ccf",
+      "eventCategoryId": "100m",
+      "ageGroupId": "9fc438ae-4a9f-42b9-a86d-4e0c7be7a45f",
+      "estimatedMinutes": 15,
+      "isEndurance": false,
+      "siteIds": [
+        "short_track",
+        "d73f5445-2bb9-4b60-8e6a-6c09b09f9e01"
+      ]
+    },
+    {
+      "id": "618f8d6d-e037-4b63-a648-c5762f3559de",
+      "eventCategoryId": "45543a58-7e6d-4890-ae94-642a4fb11ca9",
+      "ageGroupId": "e7723cec-78f9-427f-9a81-7e2047843de2",
+      "estimatedMinutes": 15,
+      "isEndurance": false
+    },
+    {
+      "id": "ff595e2a-4e73-49aa-86ba-28caebb8fceb",
+      "eventCategoryId": "45543a58-7e6d-4890-ae94-642a4fb11ca9",
+      "ageGroupId": "6e7fe65b-16fd-4d24-a452-299ff3080e93",
+      "estimatedMinutes": 15,
+      "isEndurance": false
+    },
+    {
+      "id": "c2ab7eb7-af98-4954-9b8a-676f517bd2ad",
+      "eventCategoryId": "45543a58-7e6d-4890-ae94-642a4fb11ca9",
+      "ageGroupId": "43bb5072-e6ed-423d-98f6-a49ba8d35e36",
+      "estimatedMinutes": 15,
+      "isEndurance": false
+    },
+    {
+      "id": "e1b6d176-930e-4715-9834-641d009ca736",
+      "eventCategoryId": "45543a58-7e6d-4890-ae94-642a4fb11ca9",
+      "ageGroupId": "c467640f-62ce-49de-818e-f749fb764484",
+      "estimatedMinutes": 15,
+      "isEndurance": false
+    },
+    {
+      "id": "11e7554a-65c7-4deb-a66c-5e87cf9eb67a",
+      "eventCategoryId": "45543a58-7e6d-4890-ae94-642a4fb11ca9",
+      "ageGroupId": "47e5a992-782f-48b0-a0eb-6e2822f7409c",
+      "estimatedMinutes": 15,
+      "isEndurance": false
+    },
+    {
+      "id": "f2b9f888-0e77-4b90-acb4-200418cb0fee",
+      "eventCategoryId": "45543a58-7e6d-4890-ae94-642a4fb11ca9",
+      "ageGroupId": "b955fff0-aa02-48fb-834f-7ee51077ce63",
+      "estimatedMinutes": 15,
+      "isEndurance": false
+    },
+    {
+      "id": "f6a81942-0fc8-45e1-9e6e-6da0ff097cf3",
+      "eventCategoryId": "45543a58-7e6d-4890-ae94-642a4fb11ca9",
+      "ageGroupId": "9fc438ae-4a9f-42b9-a86d-4e0c7be7a45f",
+      "estimatedMinutes": 15,
+      "isEndurance": false
+    },
+    {
+      "id": "f77534f5-194a-4e94-96be-14a46afd11eb",
+      "eventCategoryId": "45543a58-7e6d-4890-ae94-642a4fb11ca9",
+      "ageGroupId": "98b18666-e715-4338-9dd5-0424763583f4",
+      "estimatedMinutes": 15,
+      "isEndurance": false
+    },
+    {
+      "id": "eb81d577-06d7-4ad2-93b1-9bd14acef495",
+      "eventCategoryId": "45543a58-7e6d-4890-ae94-642a4fb11ca9",
+      "ageGroupId": "b2afd47a-61dc-439a-9108-bf10ce37bd90",
+      "estimatedMinutes": 15,
+      "isEndurance": false
+    },
+    {
+      "id": "433508c6-09da-4402-92b5-94c1645d18c8",
+      "eventCategoryId": "45543a58-7e6d-4890-ae94-642a4fb11ca9",
+      "ageGroupId": "f7b35975-15a1-4b53-ac9a-acce10ae4303",
+      "estimatedMinutes": 15,
+      "isEndurance": false
+    },
+    {
+      "id": "61a49f93-bfdb-4a45-977a-a78d2cfb599f",
+      "eventCategoryId": "45543a58-7e6d-4890-ae94-642a4fb11ca9",
+      "ageGroupId": "41c645c8-1b8d-4bae-842a-ccd82ceafc57",
+      "estimatedMinutes": 15,
+      "isEndurance": false
+    },
+    {
+      "id": "8ffae9c5-c6e0-45c4-9164-3f03b1209f39",
+      "eventCategoryId": "45543a58-7e6d-4890-ae94-642a4fb11ca9",
+      "ageGroupId": "577239bf-bce9-4cf5-97e6-3a1eb78f4c41",
+      "estimatedMinutes": 15,
+      "isEndurance": false
+    },
+    {
+      "id": "1b73e150-183d-4856-a3fc-298384dfdb6c",
+      "eventCategoryId": "45543a58-7e6d-4890-ae94-642a4fb11ca9",
+      "ageGroupId": "c500d8fe-468b-4d22-bf81-47554a7d1e83",
+      "estimatedMinutes": 15,
+      "isEndurance": false
+    },
+    {
+      "id": "1bfe5298-a280-4520-b9f0-677061e2c6f0",
+      "eventCategoryId": "45543a58-7e6d-4890-ae94-642a4fb11ca9",
+      "ageGroupId": "04f323b7-4aa0-400d-a990-a464ba04ac00",
+      "estimatedMinutes": 15,
+      "isEndurance": false
+    },
+    {
+      "id": "43a80951-12cc-486e-a31c-1a29d191a69c",
+      "eventCategoryId": "long_jump",
+      "ageGroupId": "b658b02c-5b17-484e-8ec4-3dc7c3255686",
+      "estimatedMinutes": 15,
+      "isEndurance": false,
+      "siteIds": [
+        "lj_pit_1",
+        "e70e2d18-6134-48d7-99e5-3996e00208be"
+      ]
+    },
+    {
+      "id": "e866bab8-34cb-4e3f-810e-5c2f6af041d3",
+      "eventCategoryId": "long_jump",
+      "ageGroupId": "7803333d-0b73-4754-9566-f281151372c5",
+      "estimatedMinutes": 15,
+      "isEndurance": false,
+      "siteIds": [
+        "lj_pit_1",
+        "e70e2d18-6134-48d7-99e5-3996e00208be"
+      ]
+    },
+    {
+      "id": "27435a8d-96bc-4124-95ac-a23211853fe9",
+      "eventCategoryId": "long_jump",
+      "ageGroupId": "3762074d-ec84-495b-a7b4-3d1148a14a2e",
+      "estimatedMinutes": 15,
+      "isEndurance": false,
+      "siteIds": [
+        "lj_pit_1",
+        "e70e2d18-6134-48d7-99e5-3996e00208be"
+      ]
+    },
+    {
+      "id": "1600174d-0c85-4dc6-88cf-8c25ddda187f",
+      "eventCategoryId": "long_jump",
+      "ageGroupId": "6e7fe65b-16fd-4d24-a452-299ff3080e93",
+      "estimatedMinutes": 15,
+      "isEndurance": false,
+      "siteIds": [
+        "lj_pit_1",
+        "e70e2d18-6134-48d7-99e5-3996e00208be"
+      ]
+    },
+    {
+      "id": "186e1c51-b27e-494d-ae1f-91bdcca877b6",
+      "eventCategoryId": "long_jump",
+      "ageGroupId": "43bb5072-e6ed-423d-98f6-a49ba8d35e36",
+      "estimatedMinutes": 15,
+      "isEndurance": false,
+      "siteIds": [
+        "lj_pit_1",
+        "e70e2d18-6134-48d7-99e5-3996e00208be"
+      ]
+    },
+    {
+      "id": "dc3a386a-984e-44c5-8342-e392fc6d260b",
+      "eventCategoryId": "long_jump",
+      "ageGroupId": "c467640f-62ce-49de-818e-f749fb764484",
+      "estimatedMinutes": 15,
+      "isEndurance": false,
+      "siteIds": [
+        "lj_pit_1",
+        "e70e2d18-6134-48d7-99e5-3996e00208be"
+      ]
+    },
+    {
+      "id": "8692e2e6-bb01-4378-8de0-8e22a745262f",
+      "eventCategoryId": "long_jump",
+      "ageGroupId": "f7b35975-15a1-4b53-ac9a-acce10ae4303",
+      "estimatedMinutes": 15,
+      "isEndurance": false,
+      "siteIds": [
+        "lj_pit_1",
+        "e70e2d18-6134-48d7-99e5-3996e00208be"
+      ]
+    },
+    {
+      "id": "2127f9a6-a011-40e4-9ee4-41a7702cbae0",
+      "eventCategoryId": "long_jump",
+      "ageGroupId": "b2afd47a-61dc-439a-9108-bf10ce37bd90",
+      "estimatedMinutes": 15,
+      "isEndurance": false,
+      "siteIds": [
+        "lj_pit_1",
+        "e70e2d18-6134-48d7-99e5-3996e00208be"
+      ]
+    },
+    {
+      "id": "96c8d121-681c-4313-a122-1b2eda38f2d6",
+      "eventCategoryId": "long_jump",
+      "ageGroupId": "e7723cec-78f9-427f-9a81-7e2047843de2",
+      "estimatedMinutes": 15,
+      "isEndurance": false,
+      "siteIds": [
+        "lj_pit_1",
+        "e70e2d18-6134-48d7-99e5-3996e00208be"
+      ]
+    },
+    {
+      "id": "00f13f1d-68bc-4db7-b602-8b5f8ead869e",
+      "eventCategoryId": "long_jump",
+      "ageGroupId": "eda564a6-c536-4b2e-a565-c35fbc5ed848",
+      "estimatedMinutes": 15,
+      "isEndurance": false,
+      "siteIds": [
+        "lj_pit_1",
+        "e70e2d18-6134-48d7-99e5-3996e00208be"
+      ]
+    },
+    {
+      "id": "5f07b3d5-9ae6-4ba6-abeb-c40c18a3c9ff",
+      "eventCategoryId": "a3c1718a-fe47-4031-99fe-4c054af6ed8b",
+      "ageGroupId": "41c645c8-1b8d-4bae-842a-ccd82ceafc57",
+      "estimatedMinutes": 15,
+      "isEndurance": false,
+      "siteIds": [
+        "e70e2d18-6134-48d7-99e5-3996e00208be",
+        "lj_pit_1"
+      ]
+    },
+    {
+      "id": "a8b7c3f3-b266-4b91-9d58-19c857d8a5c3",
+      "eventCategoryId": "a3c1718a-fe47-4031-99fe-4c054af6ed8b",
+      "ageGroupId": "47e5a992-782f-48b0-a0eb-6e2822f7409c",
+      "estimatedMinutes": 15,
+      "isEndurance": false,
+      "siteIds": [
+        "e70e2d18-6134-48d7-99e5-3996e00208be",
+        "lj_pit_1"
+      ]
+    },
+    {
+      "id": "4aa1711b-5f9e-4a97-8741-8177a5d647c0",
+      "eventCategoryId": "a3c1718a-fe47-4031-99fe-4c054af6ed8b",
+      "ageGroupId": "b955fff0-aa02-48fb-834f-7ee51077ce63",
+      "estimatedMinutes": 15,
+      "isEndurance": false,
+      "siteIds": [
+        "e70e2d18-6134-48d7-99e5-3996e00208be",
+        "lj_pit_1"
+      ]
+    },
+    {
+      "id": "0f84f063-9ad2-45e1-a30d-994b81c562e1",
+      "eventCategoryId": "a3c1718a-fe47-4031-99fe-4c054af6ed8b",
+      "ageGroupId": "98b18666-e715-4338-9dd5-0424763583f4",
+      "estimatedMinutes": 15,
+      "isEndurance": false,
+      "siteIds": [
+        "e70e2d18-6134-48d7-99e5-3996e00208be",
+        "lj_pit_1"
+      ]
+    },
+    {
+      "id": "fbbaabcb-8f42-4c48-92f9-0893cdacce30",
+      "eventCategoryId": "a3c1718a-fe47-4031-99fe-4c054af6ed8b",
+      "ageGroupId": "9fc438ae-4a9f-42b9-a86d-4e0c7be7a45f",
+      "estimatedMinutes": 15,
+      "isEndurance": false,
+      "siteIds": [
+        "e70e2d18-6134-48d7-99e5-3996e00208be",
+        "lj_pit_1"
+      ]
+    },
+    {
+      "id": "5918d1fb-0f9f-4aaa-bda0-3ee2ca45ecb0",
+      "eventCategoryId": "a3c1718a-fe47-4031-99fe-4c054af6ed8b",
+      "ageGroupId": "577239bf-bce9-4cf5-97e6-3a1eb78f4c41",
+      "estimatedMinutes": 15,
+      "isEndurance": false,
+      "siteIds": [
+        "e70e2d18-6134-48d7-99e5-3996e00208be",
+        "lj_pit_1"
+      ]
+    },
+    {
+      "id": "5540e329-043d-4e31-9295-1483f4e3b64a",
+      "eventCategoryId": "a3c1718a-fe47-4031-99fe-4c054af6ed8b",
+      "ageGroupId": "c500d8fe-468b-4d22-bf81-47554a7d1e83",
+      "estimatedMinutes": 15,
+      "isEndurance": false,
+      "siteIds": [
+        "e70e2d18-6134-48d7-99e5-3996e00208be",
+        "lj_pit_1"
+      ]
+    },
+    {
+      "id": "ef96b299-3617-40ac-9a66-9bbf834a48b3",
+      "eventCategoryId": "a3c1718a-fe47-4031-99fe-4c054af6ed8b",
+      "ageGroupId": "04f323b7-4aa0-400d-a990-a464ba04ac00",
+      "estimatedMinutes": 15,
+      "isEndurance": false,
+      "siteIds": [
+        "e70e2d18-6134-48d7-99e5-3996e00208be",
+        "lj_pit_1"
+      ]
+    },
+    {
+      "id": "1ce81e7c-49ca-497f-8bd1-91a8d2c9c279",
+      "eventCategoryId": "03289892-f497-495f-b0d4-5fe1f638df3c",
+      "ageGroupId": "u7f",
+      "estimatedMinutes": 15,
+      "isEndurance": false
+    },
+    {
+      "id": "ef3e94b3-3d13-4627-aa1b-ba3a58e7545e",
+      "eventCategoryId": "03289892-f497-495f-b0d4-5fe1f638df3c",
+      "ageGroupId": "5e9315c3-91fd-44e9-abb6-93fc7b123335",
+      "estimatedMinutes": 15,
+      "isEndurance": false
+    },
+    {
+      "id": "1929de2b-f07d-40c6-9dc5-25b5167c1da2",
+      "eventCategoryId": "3a94de89-87cd-4aca-85a2-7bd7ca3504d9",
+      "ageGroupId": "u11m",
+      "estimatedMinutes": 15,
+      "isEndurance": false
+    },
+    {
+      "id": "f8f0d3c3-c32f-46e8-a454-0b1b465257ec",
+      "eventCategoryId": "3a94de89-87cd-4aca-85a2-7bd7ca3504d9",
+      "ageGroupId": "u11f",
+      "estimatedMinutes": 15,
+      "isEndurance": false
+    },
+    {
+      "id": "0a7031db-4283-47ce-915b-96acfbf7acb0",
+      "eventCategoryId": "3a94de89-87cd-4aca-85a2-7bd7ca3504d9",
+      "ageGroupId": "a2878225-77f6-4605-9c17-e837aa459f8f",
+      "estimatedMinutes": 15,
+      "isEndurance": false
+    },
+    {
+      "id": "7e8cb206-f7f8-4be6-9877-b4c83edd60d6",
+      "eventCategoryId": "3a94de89-87cd-4aca-85a2-7bd7ca3504d9",
+      "ageGroupId": "da005798-7217-432d-8966-78f850f945cb",
+      "estimatedMinutes": 15,
+      "isEndurance": false
+    },
+    {
+      "id": "d5952273-3827-4352-aedb-7a4e37dd7793",
+      "eventCategoryId": "3a94de89-87cd-4aca-85a2-7bd7ca3504d9",
+      "ageGroupId": "b658b02c-5b17-484e-8ec4-3dc7c3255686",
+      "estimatedMinutes": 15,
+      "isEndurance": false
+    },
+    {
+      "id": "fb5b2216-f094-4b1e-b5de-ead448abc6ac",
+      "eventCategoryId": "3a94de89-87cd-4aca-85a2-7bd7ca3504d9",
+      "ageGroupId": "7803333d-0b73-4754-9566-f281151372c5",
+      "estimatedMinutes": 15,
+      "isEndurance": false
+    },
+    {
+      "id": "0bee3942-2d58-4a27-b846-71845af5df9e",
+      "eventCategoryId": "3a94de89-87cd-4aca-85a2-7bd7ca3504d9",
+      "ageGroupId": "eda564a6-c536-4b2e-a565-c35fbc5ed848",
+      "estimatedMinutes": 15,
+      "isEndurance": false
+    },
+    {
+      "id": "77e68f32-49b8-4d71-8110-11f3594bce87",
+      "eventCategoryId": "3a94de89-87cd-4aca-85a2-7bd7ca3504d9",
+      "ageGroupId": "3762074d-ec84-495b-a7b4-3d1148a14a2e",
+      "estimatedMinutes": 15,
+      "isEndurance": false
+    },
+    {
+      "id": "5cb27c1f-30fb-4a1f-b289-fe893edb2408",
+      "eventCategoryId": "3a94de89-87cd-4aca-85a2-7bd7ca3504d9",
+      "ageGroupId": "e7723cec-78f9-427f-9a81-7e2047843de2",
+      "estimatedMinutes": 15,
+      "isEndurance": false
+    },
+    {
+      "id": "d1c14d2f-a91a-4ba3-aa43-3ed1a9c7f7e8",
+      "eventCategoryId": "3a94de89-87cd-4aca-85a2-7bd7ca3504d9",
+      "ageGroupId": "6e7fe65b-16fd-4d24-a452-299ff3080e93",
+      "estimatedMinutes": 15,
+      "isEndurance": false
+    },
+    {
+      "id": "6825aa6f-4a22-4fce-8451-3b867bf8b893",
+      "eventCategoryId": "3a94de89-87cd-4aca-85a2-7bd7ca3504d9",
+      "ageGroupId": "b2afd47a-61dc-439a-9108-bf10ce37bd90",
+      "estimatedMinutes": 15,
+      "isEndurance": false
+    },
+    {
+      "id": "387a88ca-9bad-49a8-9247-166b8edff283",
+      "eventCategoryId": "3a94de89-87cd-4aca-85a2-7bd7ca3504d9",
+      "ageGroupId": "43bb5072-e6ed-423d-98f6-a49ba8d35e36",
+      "estimatedMinutes": 15,
+      "isEndurance": false
+    },
+    {
+      "id": "93f70add-e68d-493f-a29e-97b435a427a7",
+      "eventCategoryId": "3a94de89-87cd-4aca-85a2-7bd7ca3504d9",
+      "ageGroupId": "f7b35975-15a1-4b53-ac9a-acce10ae4303",
+      "estimatedMinutes": 15,
+      "isEndurance": false
+    },
+    {
+      "id": "b36cdade-e688-49fc-bde8-baf6d6569bc2",
+      "eventCategoryId": "3a94de89-87cd-4aca-85a2-7bd7ca3504d9",
+      "ageGroupId": "c467640f-62ce-49de-818e-f749fb764484",
+      "estimatedMinutes": 15,
+      "isEndurance": false
+    },
+    {
+      "id": "e6af76e7-aeb6-4a64-bfea-54245ce05bd3",
+      "eventCategoryId": "3a94de89-87cd-4aca-85a2-7bd7ca3504d9",
+      "ageGroupId": "41c645c8-1b8d-4bae-842a-ccd82ceafc57",
+      "estimatedMinutes": 15,
+      "isEndurance": false
+    },
+    {
+      "id": "efaff252-b915-4fbf-ae2a-a1856cf80f73",
+      "eventCategoryId": "3a94de89-87cd-4aca-85a2-7bd7ca3504d9",
+      "ageGroupId": "47e5a992-782f-48b0-a0eb-6e2822f7409c",
+      "estimatedMinutes": 15,
+      "isEndurance": false
+    },
+    {
+      "id": "b60520db-8c5b-4ae9-a378-00961a0134e3",
+      "eventCategoryId": "3a94de89-87cd-4aca-85a2-7bd7ca3504d9",
+      "ageGroupId": "577239bf-bce9-4cf5-97e6-3a1eb78f4c41",
+      "estimatedMinutes": 15,
+      "isEndurance": false
+    },
+    {
+      "id": "3bd04fe6-14ba-404a-8bf4-b56264e507bd",
+      "eventCategoryId": "3a94de89-87cd-4aca-85a2-7bd7ca3504d9",
+      "ageGroupId": "b955fff0-aa02-48fb-834f-7ee51077ce63",
+      "estimatedMinutes": 15,
+      "isEndurance": false
+    },
+    {
+      "id": "b3c4cd69-4415-405b-90bf-ecd125d441cb",
+      "eventCategoryId": "3a94de89-87cd-4aca-85a2-7bd7ca3504d9",
+      "ageGroupId": "c500d8fe-468b-4d22-bf81-47554a7d1e83",
+      "estimatedMinutes": 15,
+      "isEndurance": false
+    },
+    {
+      "id": "f700df51-6f39-40f4-8249-1a08473dc789",
+      "eventCategoryId": "3a94de89-87cd-4aca-85a2-7bd7ca3504d9",
+      "ageGroupId": "98b18666-e715-4338-9dd5-0424763583f4",
+      "estimatedMinutes": 15,
+      "isEndurance": false
+    },
+    {
+      "id": "1501e6e6-9200-4683-9bd8-7c49eb0fae51",
+      "eventCategoryId": "3a94de89-87cd-4aca-85a2-7bd7ca3504d9",
+      "ageGroupId": "04f323b7-4aa0-400d-a990-a464ba04ac00",
+      "estimatedMinutes": 15,
+      "isEndurance": false
+    },
+    {
+      "id": "c1287211-a2f7-4875-9a37-cf7463355fa8",
+      "eventCategoryId": "3a94de89-87cd-4aca-85a2-7bd7ca3504d9",
+      "ageGroupId": "9fc438ae-4a9f-42b9-a86d-4e0c7be7a45f",
+      "estimatedMinutes": 15,
+      "isEndurance": false
+    },
+    {
+      "id": "31b39c5e-6894-44d4-a3de-c1ac50587668",
+      "eventCategoryId": "0ce3ff01-4c98-44dd-a9bb-b9140f6dbac5",
+      "ageGroupId": "e7723cec-78f9-427f-9a81-7e2047843de2",
+      "estimatedMinutes": 15,
+      "isEndurance": false
+    },
+    {
+      "id": "eab7eada-d5a0-47a2-8bb4-d71b93064891",
+      "eventCategoryId": "0ce3ff01-4c98-44dd-a9bb-b9140f6dbac5",
+      "ageGroupId": "6e7fe65b-16fd-4d24-a452-299ff3080e93",
+      "estimatedMinutes": 15,
+      "isEndurance": false
+    },
+    {
+      "id": "e5807e44-d398-4f3f-82b1-65ee343c1d75",
+      "eventCategoryId": "0ce3ff01-4c98-44dd-a9bb-b9140f6dbac5",
+      "ageGroupId": "b2afd47a-61dc-439a-9108-bf10ce37bd90",
+      "estimatedMinutes": 15,
+      "isEndurance": false
+    },
+    {
+      "id": "7af00441-13ba-4390-9537-ec7bfcf9b1e9",
+      "eventCategoryId": "0ce3ff01-4c98-44dd-a9bb-b9140f6dbac5",
+      "ageGroupId": "43bb5072-e6ed-423d-98f6-a49ba8d35e36",
+      "estimatedMinutes": 15,
+      "isEndurance": false
+    },
+    {
+      "id": "09f06030-55d0-4ea9-bd1d-4cf2f7f8bba2",
+      "eventCategoryId": "0ce3ff01-4c98-44dd-a9bb-b9140f6dbac5",
+      "ageGroupId": "f7b35975-15a1-4b53-ac9a-acce10ae4303",
+      "estimatedMinutes": 15,
+      "isEndurance": false
+    },
+    {
+      "id": "b29ac397-9b89-4122-be98-ab9919322f71",
+      "eventCategoryId": "0ce3ff01-4c98-44dd-a9bb-b9140f6dbac5",
+      "ageGroupId": "c467640f-62ce-49de-818e-f749fb764484",
+      "estimatedMinutes": 15,
+      "isEndurance": false
+    },
+    {
+      "id": "1da3b59e-a71c-4efc-824f-00683c2bb01c",
+      "eventCategoryId": "0ce3ff01-4c98-44dd-a9bb-b9140f6dbac5",
+      "ageGroupId": "41c645c8-1b8d-4bae-842a-ccd82ceafc57",
+      "estimatedMinutes": 15,
+      "isEndurance": false
+    },
+    {
+      "id": "23ae48cf-0e5c-46fa-8c15-9a609fc4724f",
+      "eventCategoryId": "0ce3ff01-4c98-44dd-a9bb-b9140f6dbac5",
+      "ageGroupId": "47e5a992-782f-48b0-a0eb-6e2822f7409c",
+      "estimatedMinutes": 15,
+      "isEndurance": false
+    },
+    {
+      "id": "b2ccdb56-494f-48ba-8c0f-ffeb596e74c1",
+      "eventCategoryId": "0ce3ff01-4c98-44dd-a9bb-b9140f6dbac5",
+      "ageGroupId": "577239bf-bce9-4cf5-97e6-3a1eb78f4c41",
+      "estimatedMinutes": 15,
+      "isEndurance": false
+    },
+    {
+      "id": "1a8712d3-a7a7-4f9e-9e84-2f183712ec50",
+      "eventCategoryId": "0ce3ff01-4c98-44dd-a9bb-b9140f6dbac5",
+      "ageGroupId": "b955fff0-aa02-48fb-834f-7ee51077ce63",
+      "estimatedMinutes": 15,
+      "isEndurance": false
+    },
+    {
+      "id": "1a37d005-bd63-49c8-88d3-cb7a904d7f61",
+      "eventCategoryId": "0ce3ff01-4c98-44dd-a9bb-b9140f6dbac5",
+      "ageGroupId": "c500d8fe-468b-4d22-bf81-47554a7d1e83",
+      "estimatedMinutes": 15,
+      "isEndurance": false
+    },
+    {
+      "id": "5506d0c4-3b52-4eec-93de-a48aa07ef987",
+      "eventCategoryId": "0ce3ff01-4c98-44dd-a9bb-b9140f6dbac5",
+      "ageGroupId": "98b18666-e715-4338-9dd5-0424763583f4",
+      "estimatedMinutes": 15,
+      "isEndurance": false
+    },
+    {
+      "id": "78fa2100-8b23-402b-99a4-3c5cf255a767",
+      "eventCategoryId": "0ce3ff01-4c98-44dd-a9bb-b9140f6dbac5",
+      "ageGroupId": "04f323b7-4aa0-400d-a990-a464ba04ac00",
+      "estimatedMinutes": 15,
+      "isEndurance": false
+    },
+    {
+      "id": "fcaa63ee-6c5e-4b91-8df8-d077d4163b19",
+      "eventCategoryId": "0ce3ff01-4c98-44dd-a9bb-b9140f6dbac5",
+      "ageGroupId": "9fc438ae-4a9f-42b9-a86d-4e0c7be7a45f",
+      "estimatedMinutes": 15,
+      "isEndurance": false
+    },
+    {
+      "id": "ce92421c-f47b-49de-9907-4172925ca06a",
+      "eventCategoryId": "fd67bc2e-4f24-4a48-99a8-05d6902d6ad0",
+      "ageGroupId": "u7m",
+      "estimatedMinutes": 15,
+      "isEndurance": false
+    },
+    {
+      "id": "5746459c-fba5-4538-ac49-3e44614aea61",
+      "eventCategoryId": "fd67bc2e-4f24-4a48-99a8-05d6902d6ad0",
+      "ageGroupId": "881848de-2ea4-4981-a7f9-60b38abbed90",
+      "estimatedMinutes": 15,
+      "isEndurance": false
+    },
+    {
+      "id": "e0df0447-a146-40c0-aaee-8469aef6ffea",
+      "eventCategoryId": "fd67bc2e-4f24-4a48-99a8-05d6902d6ad0",
+      "ageGroupId": "e0a32741-f857-4129-8988-e9e3acd63121",
+      "estimatedMinutes": 15,
+      "isEndurance": false
+    },
+    {
+      "id": "8eacac9a-fc17-4f6e-9ce8-d47cdc4c42c1",
+      "eventCategoryId": "fd67bc2e-4f24-4a48-99a8-05d6902d6ad0",
+      "ageGroupId": "5e9315c3-91fd-44e9-abb6-93fc7b123335",
+      "estimatedMinutes": 15,
+      "isEndurance": false
+    },
+    {
+      "id": "7081a385-09e4-4b86-892d-cabe60cc74a7",
+      "eventCategoryId": "fd67bc2e-4f24-4a48-99a8-05d6902d6ad0",
+      "ageGroupId": "u11f",
+      "estimatedMinutes": 15,
+      "isEndurance": false
+    },
+    {
+      "id": "c5e30787-5e61-4b18-bceb-105808b1ded0",
+      "eventCategoryId": "fd67bc2e-4f24-4a48-99a8-05d6902d6ad0",
+      "ageGroupId": "da005798-7217-432d-8966-78f850f945cb",
+      "estimatedMinutes": 15,
+      "isEndurance": false
+    },
+    {
+      "id": "d4836b3e-7b6d-4360-a73c-61f14a91006c",
+      "eventCategoryId": "fd67bc2e-4f24-4a48-99a8-05d6902d6ad0",
+      "ageGroupId": "a2878225-77f6-4605-9c17-e837aa459f8f",
+      "estimatedMinutes": 15,
+      "isEndurance": false
+    },
+    {
+      "id": "7337229c-db35-43f1-a7d3-09a7cc089e5b",
+      "eventCategoryId": "fd67bc2e-4f24-4a48-99a8-05d6902d6ad0",
+      "ageGroupId": "u11m",
+      "estimatedMinutes": 15,
+      "isEndurance": false
+    },
+    {
+      "id": "04b8a5d8-f801-4fdb-ac05-b46e6dd3662e",
+      "eventCategoryId": "fd67bc2e-4f24-4a48-99a8-05d6902d6ad0",
+      "ageGroupId": "u7f",
+      "estimatedMinutes": 15,
+      "isEndurance": false
+    },
+    {
+      "id": "16d35dca-37b7-45c5-9514-93f96dd63a7a",
+      "eventCategoryId": "fd67bc2e-4f24-4a48-99a8-05d6902d6ad0",
+      "ageGroupId": "9edc35af-2314-474f-9715-11a4b3d8fce0",
+      "estimatedMinutes": 15,
+      "isEndurance": false
+    },
+    {
+      "id": "653f33dc-1018-4b3e-9935-e154125f8149",
+      "eventCategoryId": "c2d92413-7b1d-4877-81bf-564306970952",
+      "ageGroupId": "u7f",
+      "estimatedMinutes": 15,
+      "isEndurance": false
+    },
+    {
+      "id": "49e644eb-64dc-44d1-8161-ddb760d2ab9a",
+      "eventCategoryId": "c2d92413-7b1d-4877-81bf-564306970952",
+      "ageGroupId": "5e9315c3-91fd-44e9-abb6-93fc7b123335",
+      "estimatedMinutes": 15,
+      "isEndurance": false
+    },
+    {
+      "id": "75463c0c-accb-4352-90b5-37629d42bcde",
+      "eventCategoryId": "c2d92413-7b1d-4877-81bf-564306970952",
+      "ageGroupId": "u11f",
+      "estimatedMinutes": 15,
+      "isEndurance": false
+    },
+    {
+      "id": "cd68e6ba-9a56-4f62-8b3b-df754dba7c39",
+      "eventCategoryId": "c2d92413-7b1d-4877-81bf-564306970952",
+      "ageGroupId": "u11m",
+      "estimatedMinutes": 15,
+      "isEndurance": false
+    },
+    {
+      "id": "edd6eb8c-b2aa-41ad-9ba7-1364e2ad0441",
+      "eventCategoryId": "c2a37331-9eff-4dcc-9626-1482ab092731",
+      "ageGroupId": "a2878225-77f6-4605-9c17-e837aa459f8f",
+      "estimatedMinutes": 15,
+      "isEndurance": false
+    },
+    {
+      "id": "0e5f7a43-997f-40fa-b761-f43522cae627",
+      "eventCategoryId": "c2a37331-9eff-4dcc-9626-1482ab092731",
+      "ageGroupId": "da005798-7217-432d-8966-78f850f945cb",
+      "estimatedMinutes": 15,
+      "isEndurance": false
+    },
+    {
+      "id": "09a6629a-cddb-4332-a600-0e5c3ade329d",
+      "eventCategoryId": "7eeeb583-a9a3-4d6b-aa27-92b7608b3a84",
+      "ageGroupId": "e7723cec-78f9-427f-9a81-7e2047843de2",
+      "estimatedMinutes": 15,
+      "isEndurance": false
+    },
+    {
+      "id": "06dbdae6-2bee-4869-ac8e-4cb5fc2e5b1b",
+      "eventCategoryId": "7eeeb583-a9a3-4d6b-aa27-92b7608b3a84",
+      "ageGroupId": "6e7fe65b-16fd-4d24-a452-299ff3080e93",
+      "estimatedMinutes": 15,
+      "isEndurance": false
+    },
+    {
+      "id": "3b9c61fe-6226-44f0-b211-89cce636b5ab",
+      "eventCategoryId": "7eeeb583-a9a3-4d6b-aa27-92b7608b3a84",
+      "ageGroupId": "43bb5072-e6ed-423d-98f6-a49ba8d35e36",
+      "estimatedMinutes": 15,
+      "isEndurance": false
+    },
+    {
+      "id": "43b98308-79fe-4e70-ad49-5dc0cbfd4dac",
+      "eventCategoryId": "7eeeb583-a9a3-4d6b-aa27-92b7608b3a84",
+      "ageGroupId": "c467640f-62ce-49de-818e-f749fb764484",
+      "estimatedMinutes": 15,
+      "isEndurance": false
+    },
+    {
+      "id": "18be2b26-3199-4525-94f5-9d42765c88ea",
+      "eventCategoryId": "7eeeb583-a9a3-4d6b-aa27-92b7608b3a84",
+      "ageGroupId": "47e5a992-782f-48b0-a0eb-6e2822f7409c",
+      "estimatedMinutes": 15,
+      "isEndurance": false
+    },
+    {
+      "id": "440d9bce-009c-4b3e-8062-3bd43c2a50b1",
+      "eventCategoryId": "7eeeb583-a9a3-4d6b-aa27-92b7608b3a84",
+      "ageGroupId": "b955fff0-aa02-48fb-834f-7ee51077ce63",
+      "estimatedMinutes": 15,
+      "isEndurance": false
+    },
+    {
+      "id": "4f52c275-6f55-472f-acfe-cf6758544191",
+      "eventCategoryId": "7eeeb583-a9a3-4d6b-aa27-92b7608b3a84",
+      "ageGroupId": "98b18666-e715-4338-9dd5-0424763583f4",
+      "estimatedMinutes": 15,
+      "isEndurance": false
+    },
+    {
+      "id": "7ad03c66-f167-49f0-bfc1-3a3073f29573",
+      "eventCategoryId": "7eeeb583-a9a3-4d6b-aa27-92b7608b3a84",
+      "ageGroupId": "9fc438ae-4a9f-42b9-a86d-4e0c7be7a45f",
+      "estimatedMinutes": 15,
+      "isEndurance": false
+    },
+    {
+      "id": "18a6804b-1e08-440e-af0e-18a68e9a893a",
+      "eventCategoryId": "7eeeb583-a9a3-4d6b-aa27-92b7608b3a84",
+      "ageGroupId": "b2afd47a-61dc-439a-9108-bf10ce37bd90",
+      "estimatedMinutes": 15,
+      "isEndurance": false
+    },
+    {
+      "id": "53f62870-f2d7-4323-ac48-8d168e3c101b",
+      "eventCategoryId": "7eeeb583-a9a3-4d6b-aa27-92b7608b3a84",
+      "ageGroupId": "f7b35975-15a1-4b53-ac9a-acce10ae4303",
+      "estimatedMinutes": 15,
+      "isEndurance": false
+    },
+    {
+      "id": "181cca40-866f-4d90-a05f-e49c470b9b84",
+      "eventCategoryId": "7eeeb583-a9a3-4d6b-aa27-92b7608b3a84",
+      "ageGroupId": "41c645c8-1b8d-4bae-842a-ccd82ceafc57",
+      "estimatedMinutes": 15,
+      "isEndurance": false
+    },
+    {
+      "id": "787d94c4-a22e-42a5-9556-53a5399b2cbd",
+      "eventCategoryId": "7eeeb583-a9a3-4d6b-aa27-92b7608b3a84",
+      "ageGroupId": "577239bf-bce9-4cf5-97e6-3a1eb78f4c41",
+      "estimatedMinutes": 15,
+      "isEndurance": false
+    },
+    {
+      "id": "2705cab5-f7ab-4da4-a591-b36eab8fe548",
+      "eventCategoryId": "7eeeb583-a9a3-4d6b-aa27-92b7608b3a84",
+      "ageGroupId": "c500d8fe-468b-4d22-bf81-47554a7d1e83",
+      "estimatedMinutes": 15,
+      "isEndurance": false
+    },
+    {
+      "id": "218a0759-c77f-4893-a678-6fd44af88b4e",
+      "eventCategoryId": "7eeeb583-a9a3-4d6b-aa27-92b7608b3a84",
+      "ageGroupId": "04f323b7-4aa0-400d-a990-a464ba04ac00",
+      "estimatedMinutes": 15,
+      "isEndurance": false
+    },
+    {
+      "id": "4b21bca7-4ce6-4130-bebf-9fe9f2799378",
+      "eventCategoryId": "0ce3ff01-4c98-44dd-a9bb-b9140f6dbac5",
+      "ageGroupId": "b658b02c-5b17-484e-8ec4-3dc7c3255686",
+      "estimatedMinutes": 15,
+      "isEndurance": false
+    },
+    {
+      "id": "07386096-f0b4-4372-841d-eff73349d952",
+      "eventCategoryId": "0ce3ff01-4c98-44dd-a9bb-b9140f6dbac5",
+      "ageGroupId": "eda564a6-c536-4b2e-a565-c35fbc5ed848",
+      "estimatedMinutes": 15,
+      "isEndurance": false
+    },
+    {
+      "id": "f39bdda5-5c7a-4c20-b17d-295e804894e2",
+      "eventCategoryId": "0ce3ff01-4c98-44dd-a9bb-b9140f6dbac5",
+      "ageGroupId": "7803333d-0b73-4754-9566-f281151372c5",
+      "estimatedMinutes": 15,
+      "isEndurance": false
+    },
+    {
+      "id": "3c7c115c-33b4-4381-8ae3-e582f9556f48",
+      "eventCategoryId": "0ce3ff01-4c98-44dd-a9bb-b9140f6dbac5",
+      "ageGroupId": "3762074d-ec84-495b-a7b4-3d1148a14a2e",
+      "estimatedMinutes": 15,
+      "isEndurance": false
+    },
+    {
+      "id": "4b533e44-4969-4bf8-b0a5-cbc0c8708991",
+      "eventCategoryId": "long_jump",
+      "ageGroupId": "u7m",
+      "estimatedMinutes": 15,
+      "isEndurance": false
+    },
+    {
+      "id": "498a85a8-7de4-4cf0-86a2-8cf6cfbcc400",
+      "eventCategoryId": "long_jump",
+      "ageGroupId": "881848de-2ea4-4981-a7f9-60b38abbed90",
+      "estimatedMinutes": 15,
+      "isEndurance": false
+    },
+    {
+      "id": "cde5a01d-76d8-43a1-ad57-7ea640005652",
+      "eventCategoryId": "long_jump",
+      "ageGroupId": "9edc35af-2314-474f-9715-11a4b3d8fce0",
+      "estimatedMinutes": 15,
+      "isEndurance": false
+    },
+    {
+      "id": "99001ba4-38b5-4729-b807-8c17d5230095",
+      "eventCategoryId": "long_jump",
+      "ageGroupId": "e0a32741-f857-4129-8988-e9e3acd63121",
+      "estimatedMinutes": 15,
+      "isEndurance": false
+    },
+    {
+      "id": "ca2191be-8b39-4731-a744-30bc829281cd",
+      "eventCategoryId": "long_jump",
+      "ageGroupId": "u7f",
+      "estimatedMinutes": 15,
+      "isEndurance": false
+    },
+    {
+      "id": "74ecfa48-68e7-471f-8f1d-40ee42914a65",
+      "eventCategoryId": "long_jump",
+      "ageGroupId": "5e9315c3-91fd-44e9-abb6-93fc7b123335",
+      "estimatedMinutes": 15,
+      "isEndurance": false
+    },
+    {
+      "id": "72040646-4392-46f2-8b5f-0693eb8b12c3",
+      "eventCategoryId": "long_jump",
+      "ageGroupId": "u11m",
+      "estimatedMinutes": 15,
+      "isEndurance": false
+    },
+    {
+      "id": "de433c62-83af-45d1-9d2f-3400751fcbf0",
+      "eventCategoryId": "long_jump",
+      "ageGroupId": "u11f",
+      "estimatedMinutes": 15,
+      "isEndurance": false
+    },
+    {
+      "id": "0bb45872-d21a-4c47-90f0-cf13fca75a3e",
+      "eventCategoryId": "long_jump",
+      "ageGroupId": "a2878225-77f6-4605-9c17-e837aa459f8f",
+      "estimatedMinutes": 15,
+      "isEndurance": false
+    },
+    {
+      "id": "09fdfb6e-0153-4b59-a215-ef1e77dfa264",
+      "eventCategoryId": "long_jump",
+      "ageGroupId": "da005798-7217-432d-8966-78f850f945cb",
+      "estimatedMinutes": 15,
+      "isEndurance": false
+    },
+    {
+      "id": "14b1f65d-37e0-4729-a09c-f468490f51f7",
+      "eventCategoryId": "long_jump",
+      "ageGroupId": "41c645c8-1b8d-4bae-842a-ccd82ceafc57",
+      "estimatedMinutes": 15,
+      "isEndurance": false
+    },
+    {
+      "id": "1b1d22d2-2860-4c1b-8cf0-5042d17a1255",
+      "eventCategoryId": "long_jump",
+      "ageGroupId": "47e5a992-782f-48b0-a0eb-6e2822f7409c",
+      "estimatedMinutes": 15,
+      "isEndurance": false
+    },
+    {
+      "id": "bcd53825-a583-4d9c-bbd4-2f602b60a878",
+      "eventCategoryId": "long_jump",
+      "ageGroupId": "577239bf-bce9-4cf5-97e6-3a1eb78f4c41",
+      "estimatedMinutes": 15,
+      "isEndurance": false
+    },
+    {
+      "id": "fae94066-3c30-4e8a-af7a-b74b0694c275",
+      "eventCategoryId": "long_jump",
+      "ageGroupId": "b955fff0-aa02-48fb-834f-7ee51077ce63",
+      "estimatedMinutes": 15,
+      "isEndurance": false
+    },
+    {
+      "id": "012ff1dd-c010-40ca-9a22-b43c35e8e029",
+      "eventCategoryId": "long_jump",
+      "ageGroupId": "c500d8fe-468b-4d22-bf81-47554a7d1e83",
+      "estimatedMinutes": 15,
+      "isEndurance": false
+    },
+    {
+      "id": "13e879df-0677-4499-88e8-ebac46b54817",
+      "eventCategoryId": "long_jump",
+      "ageGroupId": "98b18666-e715-4338-9dd5-0424763583f4",
+      "estimatedMinutes": 15,
+      "isEndurance": false
+    },
+    {
+      "id": "e1033eff-b9dd-48ee-b7a8-4139c5ad6eff",
+      "eventCategoryId": "long_jump",
+      "ageGroupId": "04f323b7-4aa0-400d-a990-a464ba04ac00",
+      "estimatedMinutes": 15,
+      "isEndurance": false
+    },
+    {
+      "id": "3ec1c32e-fcf2-480c-8dd9-059f07c247a8",
+      "eventCategoryId": "long_jump",
+      "ageGroupId": "9fc438ae-4a9f-42b9-a86d-4e0c7be7a45f",
+      "estimatedMinutes": 15,
+      "isEndurance": false
+    },
+    {
+      "id": "c8d62371-0457-4f91-a5ee-f24f5245cd0a",
+      "eventCategoryId": "a3c1718a-fe47-4031-99fe-4c054af6ed8b",
+      "ageGroupId": "e7723cec-78f9-427f-9a81-7e2047843de2",
+      "estimatedMinutes": 15,
+      "isEndurance": false,
+      "siteIds": [
+        "e70e2d18-6134-48d7-99e5-3996e00208be",
+        "lj_pit_1"
+      ]
+    },
+    {
+      "id": "7774b6be-7ef0-401e-87d3-5f4a0e737f95",
+      "eventCategoryId": "a3c1718a-fe47-4031-99fe-4c054af6ed8b",
+      "ageGroupId": "b2afd47a-61dc-439a-9108-bf10ce37bd90",
+      "estimatedMinutes": 15,
+      "isEndurance": false,
+      "siteIds": [
+        "e70e2d18-6134-48d7-99e5-3996e00208be",
+        "lj_pit_1"
+      ]
+    },
+    {
+      "id": "3b597724-3b47-47cb-b1d4-1ef2bf8f342f",
+      "eventCategoryId": "a3c1718a-fe47-4031-99fe-4c054af6ed8b",
+      "ageGroupId": "f7b35975-15a1-4b53-ac9a-acce10ae4303",
+      "estimatedMinutes": 15,
+      "isEndurance": false,
+      "siteIds": [
+        "e70e2d18-6134-48d7-99e5-3996e00208be",
+        "lj_pit_1"
+      ]
+    },
+    {
+      "id": "7834cbc9-e385-48bd-a322-d19ea4eb91ac",
+      "eventCategoryId": "a3c1718a-fe47-4031-99fe-4c054af6ed8b",
+      "ageGroupId": "6e7fe65b-16fd-4d24-a452-299ff3080e93",
+      "estimatedMinutes": 15,
+      "isEndurance": false,
+      "siteIds": [
+        "e70e2d18-6134-48d7-99e5-3996e00208be",
+        "lj_pit_1"
+      ]
+    },
+    {
+      "id": "431037cb-9df9-4248-b452-477c7fd4309c",
+      "eventCategoryId": "a3c1718a-fe47-4031-99fe-4c054af6ed8b",
+      "ageGroupId": "43bb5072-e6ed-423d-98f6-a49ba8d35e36",
+      "estimatedMinutes": 15,
+      "isEndurance": false,
+      "siteIds": [
+        "e70e2d18-6134-48d7-99e5-3996e00208be",
+        "lj_pit_1"
+      ]
+    },
+    {
+      "id": "65933a52-b245-44f2-b64c-5390a0e70b40",
+      "eventCategoryId": "a3c1718a-fe47-4031-99fe-4c054af6ed8b",
+      "ageGroupId": "c467640f-62ce-49de-818e-f749fb764484",
+      "estimatedMinutes": 15,
+      "isEndurance": false,
+      "siteIds": [
+        "e70e2d18-6134-48d7-99e5-3996e00208be",
+        "lj_pit_1"
+      ]
+    },
+    {
+      "id": "d7fc1950-351e-455f-b080-ab13d01b307f",
+      "eventCategoryId": "20cc7a0a-2876-4969-982d-61f162621a6d",
+      "ageGroupId": "u7m",
+      "estimatedMinutes": 15,
+      "isEndurance": false
+    },
+    {
+      "id": "19816c4a-d1b9-4238-9300-993baef64412",
+      "eventCategoryId": "20cc7a0a-2876-4969-982d-61f162621a6d",
+      "ageGroupId": "881848de-2ea4-4981-a7f9-60b38abbed90",
+      "estimatedMinutes": 15,
+      "isEndurance": false
+    },
+    {
+      "id": "f5dcb0af-417d-4170-8afa-164df0b512bb",
+      "eventCategoryId": "20cc7a0a-2876-4969-982d-61f162621a6d",
+      "ageGroupId": "9edc35af-2314-474f-9715-11a4b3d8fce0",
+      "estimatedMinutes": 15,
+      "isEndurance": false
+    },
+    {
+      "id": "0aec7d2f-de62-4c53-9577-1584a0242322",
+      "eventCategoryId": "20cc7a0a-2876-4969-982d-61f162621a6d",
+      "ageGroupId": "e0a32741-f857-4129-8988-e9e3acd63121",
+      "estimatedMinutes": 15,
+      "isEndurance": false
+    },
+    {
+      "id": "ce13b2d5-bbfe-4daf-9676-2e7733bd45be",
+      "eventCategoryId": "20cc7a0a-2876-4969-982d-61f162621a6d",
+      "ageGroupId": "u7f",
+      "estimatedMinutes": 15,
+      "isEndurance": false
+    },
+    {
+      "id": "b0776a44-76fe-4739-b5ab-3bc02b77574f",
+      "eventCategoryId": "20cc7a0a-2876-4969-982d-61f162621a6d",
+      "ageGroupId": "5e9315c3-91fd-44e9-abb6-93fc7b123335",
+      "estimatedMinutes": 15,
+      "isEndurance": false
+    },
+    {
+      "id": "50ef7857-9bbd-466a-b944-0317ed2b8b66",
+      "eventCategoryId": "20cc7a0a-2876-4969-982d-61f162621a6d",
+      "ageGroupId": "u11m",
+      "estimatedMinutes": 15,
+      "isEndurance": false
+    },
+    {
+      "id": "5c5e6f5d-e2b1-41f9-9228-6b4f2cec0b6f",
+      "eventCategoryId": "20cc7a0a-2876-4969-982d-61f162621a6d",
+      "ageGroupId": "u11f",
+      "estimatedMinutes": 15,
+      "isEndurance": false
+    },
+    {
+      "id": "902f037b-7f1c-456f-bd70-4c6886cbab82",
+      "eventCategoryId": "20cc7a0a-2876-4969-982d-61f162621a6d",
+      "ageGroupId": "a2878225-77f6-4605-9c17-e837aa459f8f",
+      "estimatedMinutes": 15,
+      "isEndurance": false
+    },
+    {
+      "id": "dee6705b-aed2-43ae-b7eb-48d52b897938",
+      "eventCategoryId": "20cc7a0a-2876-4969-982d-61f162621a6d",
+      "ageGroupId": "da005798-7217-432d-8966-78f850f945cb",
+      "estimatedMinutes": 15,
+      "isEndurance": false
+    },
+    {
+      "id": "c4cf40ae-eb52-4551-81d1-cf70b60e997c",
+      "eventCategoryId": "20cc7a0a-2876-4969-982d-61f162621a6d",
+      "ageGroupId": "b658b02c-5b17-484e-8ec4-3dc7c3255686",
+      "estimatedMinutes": 15,
+      "isEndurance": false
+    },
+    {
+      "id": "fbc09b46-87a7-4da3-839b-cf0982d0948c",
+      "eventCategoryId": "20cc7a0a-2876-4969-982d-61f162621a6d",
+      "ageGroupId": "7803333d-0b73-4754-9566-f281151372c5",
+      "estimatedMinutes": 15,
+      "isEndurance": false
+    },
+    {
+      "id": "27427100-717e-4e9e-8575-130e194d2294",
+      "eventCategoryId": "20cc7a0a-2876-4969-982d-61f162621a6d",
+      "ageGroupId": "eda564a6-c536-4b2e-a565-c35fbc5ed848",
+      "estimatedMinutes": 15,
+      "isEndurance": false
+    },
+    {
+      "id": "20a2c3f5-a0a7-4811-893a-8e3b93106efa",
+      "eventCategoryId": "20cc7a0a-2876-4969-982d-61f162621a6d",
+      "ageGroupId": "3762074d-ec84-495b-a7b4-3d1148a14a2e",
+      "estimatedMinutes": 15,
+      "isEndurance": false
+    },
+    {
+      "id": "5fd128a9-0d78-4208-ac84-75d04b6d6b13",
+      "eventCategoryId": "20cc7a0a-2876-4969-982d-61f162621a6d",
+      "ageGroupId": "e7723cec-78f9-427f-9a81-7e2047843de2",
+      "estimatedMinutes": 15,
+      "isEndurance": false
+    },
+    {
+      "id": "967b2f40-c10e-489d-94fa-e39f04b3e158",
+      "eventCategoryId": "20cc7a0a-2876-4969-982d-61f162621a6d",
+      "ageGroupId": "6e7fe65b-16fd-4d24-a452-299ff3080e93",
+      "estimatedMinutes": 15,
+      "isEndurance": false
+    },
+    {
+      "id": "eae56d18-6ed6-4bcf-9ae4-ddffcbf6566f",
+      "eventCategoryId": "20cc7a0a-2876-4969-982d-61f162621a6d",
+      "ageGroupId": "b2afd47a-61dc-439a-9108-bf10ce37bd90",
+      "estimatedMinutes": 15,
+      "isEndurance": false
+    },
+    {
+      "id": "d82179f3-986b-431d-8a6e-c74f5295f924",
+      "eventCategoryId": "20cc7a0a-2876-4969-982d-61f162621a6d",
+      "ageGroupId": "43bb5072-e6ed-423d-98f6-a49ba8d35e36",
+      "estimatedMinutes": 15,
+      "isEndurance": false
+    },
+    {
+      "id": "eb3c550b-e8f7-4e35-b1d5-5a100dcb4561",
+      "eventCategoryId": "20cc7a0a-2876-4969-982d-61f162621a6d",
+      "ageGroupId": "f7b35975-15a1-4b53-ac9a-acce10ae4303",
+      "estimatedMinutes": 15,
+      "isEndurance": false
+    },
+    {
+      "id": "07ef2aa8-3ec8-4c91-8681-4236d1909333",
+      "eventCategoryId": "20cc7a0a-2876-4969-982d-61f162621a6d",
+      "ageGroupId": "c467640f-62ce-49de-818e-f749fb764484",
+      "estimatedMinutes": 15,
+      "isEndurance": false
+    },
+    {
+      "id": "1af89df6-8831-4bef-947f-0318db066115",
+      "eventCategoryId": "20cc7a0a-2876-4969-982d-61f162621a6d",
+      "ageGroupId": "41c645c8-1b8d-4bae-842a-ccd82ceafc57",
+      "estimatedMinutes": 15,
+      "isEndurance": false
+    },
+    {
+      "id": "aaf3aa22-8dd8-4b6d-8745-0bf450df235b",
+      "eventCategoryId": "20cc7a0a-2876-4969-982d-61f162621a6d",
+      "ageGroupId": "47e5a992-782f-48b0-a0eb-6e2822f7409c",
+      "estimatedMinutes": 15,
+      "isEndurance": false
+    },
+    {
+      "id": "baf74e12-f47f-4f8c-906f-f5d4a646b875",
+      "eventCategoryId": "20cc7a0a-2876-4969-982d-61f162621a6d",
+      "ageGroupId": "577239bf-bce9-4cf5-97e6-3a1eb78f4c41",
+      "estimatedMinutes": 15,
+      "isEndurance": false
+    },
+    {
+      "id": "cace060a-0b1f-411d-812f-df1f4a28bfba",
+      "eventCategoryId": "20cc7a0a-2876-4969-982d-61f162621a6d",
+      "ageGroupId": "b955fff0-aa02-48fb-834f-7ee51077ce63",
+      "estimatedMinutes": 15,
+      "isEndurance": false
+    },
+    {
+      "id": "38e4d521-bb5b-4b34-ab81-c917f81a1bc8",
+      "eventCategoryId": "20cc7a0a-2876-4969-982d-61f162621a6d",
+      "ageGroupId": "c500d8fe-468b-4d22-bf81-47554a7d1e83",
+      "estimatedMinutes": 15,
+      "isEndurance": false
+    },
+    {
+      "id": "03486af7-558e-4cc3-a833-ec521b700aa1",
+      "eventCategoryId": "20cc7a0a-2876-4969-982d-61f162621a6d",
+      "ageGroupId": "98b18666-e715-4338-9dd5-0424763583f4",
+      "estimatedMinutes": 15,
+      "isEndurance": false
+    },
+    {
+      "id": "b87cbb80-5241-4a83-ac29-7517a5efe07d",
+      "eventCategoryId": "20cc7a0a-2876-4969-982d-61f162621a6d",
+      "ageGroupId": "04f323b7-4aa0-400d-a990-a464ba04ac00",
+      "estimatedMinutes": 15,
+      "isEndurance": false
+    },
+    {
+      "id": "bdc69726-fd5f-4dda-89f4-082760d848e5",
+      "eventCategoryId": "20cc7a0a-2876-4969-982d-61f162621a6d",
+      "ageGroupId": "9fc438ae-4a9f-42b9-a86d-4e0c7be7a45f",
+      "estimatedMinutes": 15,
+      "isEndurance": false
+    },
+    {
+      "id": "c4fa7016-d3f5-4ed5-8727-734f2dac55ee",
+      "eventCategoryId": "discus",
+      "ageGroupId": "u7f",
+      "estimatedMinutes": 15,
+      "isEndurance": false,
+      "siteIds": [
+        "discus_ring",
+        "discus_cage"
+      ]
+    },
+    {
+      "id": "493834bd-63b1-4fcf-8b33-bb70cbe2058d",
+      "eventCategoryId": "discus",
+      "ageGroupId": "5e9315c3-91fd-44e9-abb6-93fc7b123335",
+      "estimatedMinutes": 15,
+      "isEndurance": false,
+      "siteIds": [
+        "discus_ring",
+        "discus_cage"
+      ]
+    },
+    {
+      "id": "94f14260-96af-4938-9c4a-39d34e63f579",
+      "eventCategoryId": "discus",
+      "ageGroupId": "u11m",
+      "estimatedMinutes": 15,
+      "isEndurance": false,
+      "siteIds": [
+        "discus_ring",
+        "discus_cage"
+      ]
+    },
+    {
+      "id": "67efa64c-9463-4588-9ae5-39c4c8a74bb6",
+      "eventCategoryId": "discus",
+      "ageGroupId": "u11f",
+      "estimatedMinutes": 15,
+      "isEndurance": false,
+      "siteIds": [
+        "discus_ring",
+        "discus_cage"
+      ]
+    },
+    {
+      "id": "514e9c36-15ff-46ec-940d-5c4e23847f14",
+      "eventCategoryId": "discus",
+      "ageGroupId": "a2878225-77f6-4605-9c17-e837aa459f8f",
+      "estimatedMinutes": 15,
+      "isEndurance": false,
+      "siteIds": [
+        "discus_ring",
+        "discus_cage"
+      ]
+    },
+    {
+      "id": "32deebb4-72ce-4a31-84d4-29a054ee21e4",
+      "eventCategoryId": "discus",
+      "ageGroupId": "da005798-7217-432d-8966-78f850f945cb",
+      "estimatedMinutes": 15,
+      "isEndurance": false,
+      "siteIds": [
+        "discus_ring",
+        "discus_cage"
+      ]
+    },
+    {
+      "id": "7b0fa061-0ada-470e-b072-0c25532f32ef",
+      "eventCategoryId": "discus",
+      "ageGroupId": "b658b02c-5b17-484e-8ec4-3dc7c3255686",
+      "estimatedMinutes": 15,
+      "isEndurance": false,
+      "siteIds": [
+        "discus_ring",
+        "discus_cage"
+      ]
+    },
+    {
+      "id": "dc584a28-0324-4294-aad3-ffd699158ee6",
+      "eventCategoryId": "discus",
+      "ageGroupId": "7803333d-0b73-4754-9566-f281151372c5",
+      "estimatedMinutes": 15,
+      "isEndurance": false,
+      "siteIds": [
+        "discus_ring",
+        "discus_cage"
+      ]
+    },
+    {
+      "id": "4d5688dc-a067-4008-8c85-7f954d554961",
+      "eventCategoryId": "discus",
+      "ageGroupId": "eda564a6-c536-4b2e-a565-c35fbc5ed848",
+      "estimatedMinutes": 15,
+      "isEndurance": false,
+      "siteIds": [
+        "discus_ring",
+        "discus_cage"
+      ]
+    },
+    {
+      "id": "8f76d283-81d1-4eaf-9788-48f4bf6610c9",
+      "eventCategoryId": "discus",
+      "ageGroupId": "3762074d-ec84-495b-a7b4-3d1148a14a2e",
+      "estimatedMinutes": 15,
+      "isEndurance": false,
+      "siteIds": [
+        "discus_ring",
+        "discus_cage"
+      ]
+    },
+    {
+      "id": "9eeab138-42f5-4771-a624-3f0ca55d30b0",
+      "eventCategoryId": "discus",
+      "ageGroupId": "e7723cec-78f9-427f-9a81-7e2047843de2",
+      "estimatedMinutes": 15,
+      "isEndurance": false,
+      "siteIds": [
+        "discus_ring",
+        "discus_cage"
+      ]
+    },
+    {
+      "id": "66211bef-14a5-49fe-9586-7c6f93f6599a",
+      "eventCategoryId": "discus",
+      "ageGroupId": "6e7fe65b-16fd-4d24-a452-299ff3080e93",
+      "estimatedMinutes": 15,
+      "isEndurance": false,
+      "siteIds": [
+        "discus_ring",
+        "discus_cage"
+      ]
+    },
+    {
+      "id": "5f805473-26f4-457b-b3cb-b96fceeee589",
+      "eventCategoryId": "discus",
+      "ageGroupId": "b2afd47a-61dc-439a-9108-bf10ce37bd90",
+      "estimatedMinutes": 15,
+      "isEndurance": false,
+      "siteIds": [
+        "discus_ring",
+        "discus_cage"
+      ]
+    },
+    {
+      "id": "ade0024d-bc74-44aa-baf4-208532657418",
+      "eventCategoryId": "discus",
+      "ageGroupId": "43bb5072-e6ed-423d-98f6-a49ba8d35e36",
+      "estimatedMinutes": 15,
+      "isEndurance": false,
+      "siteIds": [
+        "discus_ring",
+        "discus_cage"
+      ]
+    },
+    {
+      "id": "451f415b-97df-4271-930f-2bd19350ae3d",
+      "eventCategoryId": "discus",
+      "ageGroupId": "f7b35975-15a1-4b53-ac9a-acce10ae4303",
+      "estimatedMinutes": 15,
+      "isEndurance": false,
+      "siteIds": [
+        "discus_ring",
+        "discus_cage"
+      ]
+    },
+    {
+      "id": "fa77aa9c-0ebe-43b7-85b4-af2fd5c696b4",
+      "eventCategoryId": "discus",
+      "ageGroupId": "c467640f-62ce-49de-818e-f749fb764484",
+      "estimatedMinutes": 15,
+      "isEndurance": false,
+      "siteIds": [
+        "discus_ring",
+        "discus_cage"
+      ]
+    },
+    {
+      "id": "30d314ab-097c-41e2-ba54-54d02c540c08",
+      "eventCategoryId": "discus",
+      "ageGroupId": "41c645c8-1b8d-4bae-842a-ccd82ceafc57",
+      "estimatedMinutes": 15,
+      "isEndurance": false,
+      "siteIds": [
+        "discus_cage"
+      ]
+    },
+    {
+      "id": "42e868e7-8118-40f1-babd-1a6007851cd6",
+      "eventCategoryId": "discus",
+      "ageGroupId": "47e5a992-782f-48b0-a0eb-6e2822f7409c",
+      "estimatedMinutes": 15,
+      "isEndurance": false,
+      "siteIds": [
+        "discus_cage"
+      ]
+    },
+    {
+      "id": "96c58d2d-095e-46d7-a5f0-3f4659f3e46c",
+      "eventCategoryId": "discus",
+      "ageGroupId": "577239bf-bce9-4cf5-97e6-3a1eb78f4c41",
+      "estimatedMinutes": 15,
+      "isEndurance": false,
+      "siteIds": [
+        "discus_cage"
+      ]
+    },
+    {
+      "id": "0f01b821-62b7-4544-b966-1e483c40b537",
+      "eventCategoryId": "discus",
+      "ageGroupId": "b955fff0-aa02-48fb-834f-7ee51077ce63",
+      "estimatedMinutes": 15,
+      "isEndurance": false,
+      "siteIds": [
+        "discus_cage"
+      ]
+    },
+    {
+      "id": "36a2f965-c77a-4c8f-a8a0-0dd635e2fb5c",
+      "eventCategoryId": "discus",
+      "ageGroupId": "c500d8fe-468b-4d22-bf81-47554a7d1e83",
+      "estimatedMinutes": 15,
+      "isEndurance": false,
+      "siteIds": [
+        "discus_cage"
+      ]
+    },
+    {
+      "id": "ba3e6c92-8cce-44fa-8018-4c9189d87b5a",
+      "eventCategoryId": "discus",
+      "ageGroupId": "98b18666-e715-4338-9dd5-0424763583f4",
+      "estimatedMinutes": 15,
+      "isEndurance": false,
+      "siteIds": [
+        "discus_cage"
+      ]
+    },
+    {
+      "id": "7320337e-e619-4612-86e3-49c77e9a769a",
+      "eventCategoryId": "discus",
+      "ageGroupId": "04f323b7-4aa0-400d-a990-a464ba04ac00",
+      "estimatedMinutes": 15,
+      "isEndurance": false,
+      "siteIds": [
+        "discus_cage"
+      ]
+    },
+    {
+      "id": "d168b95c-7f65-4137-8508-86a889f9124e",
+      "eventCategoryId": "discus",
+      "ageGroupId": "9fc438ae-4a9f-42b9-a86d-4e0c7be7a45f",
+      "estimatedMinutes": 15,
+      "isEndurance": false,
+      "siteIds": [
+        "discus_cage"
+      ]
+    },
+    {
+      "id": "3eebdcb0-7c21-4329-88bd-b2206e8e6b76",
+      "eventCategoryId": "72c779b6-ea18-4d5f-bc4a-26bfcf8df2c2",
+      "ageGroupId": "u7m",
+      "estimatedMinutes": 15,
+      "isEndurance": false,
+      "siteIds": [
+        "1639a2e8-aa35-49b8-bc28-d1d0ce39506f",
+        "51c36219-099c-494e-b15c-12367de3b13c"
+      ]
+    },
+    {
+      "id": "2468650f-7bf2-436a-a258-bc41056e362f",
+      "eventCategoryId": "72c779b6-ea18-4d5f-bc4a-26bfcf8df2c2",
+      "ageGroupId": "881848de-2ea4-4981-a7f9-60b38abbed90",
+      "estimatedMinutes": 15,
+      "isEndurance": false,
+      "siteIds": [
+        "1639a2e8-aa35-49b8-bc28-d1d0ce39506f",
+        "51c36219-099c-494e-b15c-12367de3b13c"
+      ]
+    },
+    {
+      "id": "d5d4b67b-2dc8-46fd-958c-ed76024a7c92",
+      "eventCategoryId": "72c779b6-ea18-4d5f-bc4a-26bfcf8df2c2",
+      "ageGroupId": "e0a32741-f857-4129-8988-e9e3acd63121",
+      "estimatedMinutes": 15,
+      "isEndurance": false,
+      "siteIds": [
+        "1639a2e8-aa35-49b8-bc28-d1d0ce39506f",
+        "51c36219-099c-494e-b15c-12367de3b13c"
+      ]
+    },
+    {
+      "id": "978688ab-a187-465b-bafc-173981989b53",
+      "eventCategoryId": "72c779b6-ea18-4d5f-bc4a-26bfcf8df2c2",
+      "ageGroupId": "u11f",
+      "estimatedMinutes": 15,
+      "isEndurance": false,
+      "siteIds": [
+        "1639a2e8-aa35-49b8-bc28-d1d0ce39506f",
+        "51c36219-099c-494e-b15c-12367de3b13c"
+      ]
+    },
+    {
+      "id": "d8c5c1d9-252b-4b12-8804-73adde7181a3",
+      "eventCategoryId": "72c779b6-ea18-4d5f-bc4a-26bfcf8df2c2",
+      "ageGroupId": "5e9315c3-91fd-44e9-abb6-93fc7b123335",
+      "estimatedMinutes": 15,
+      "isEndurance": false,
+      "siteIds": [
+        "1639a2e8-aa35-49b8-bc28-d1d0ce39506f",
+        "51c36219-099c-494e-b15c-12367de3b13c"
+      ]
+    },
+    {
+      "id": "d406ed15-b33f-48d2-90d3-4d01507ee790",
+      "eventCategoryId": "72c779b6-ea18-4d5f-bc4a-26bfcf8df2c2",
+      "ageGroupId": "9edc35af-2314-474f-9715-11a4b3d8fce0",
+      "estimatedMinutes": 15,
+      "isEndurance": false,
+      "siteIds": [
+        "1639a2e8-aa35-49b8-bc28-d1d0ce39506f",
+        "51c36219-099c-494e-b15c-12367de3b13c"
+      ]
+    },
+    {
+      "id": "71821946-48b1-4e09-966d-d06d7c51db6b",
+      "eventCategoryId": "72c779b6-ea18-4d5f-bc4a-26bfcf8df2c2",
+      "ageGroupId": "u7f",
+      "estimatedMinutes": 15,
+      "isEndurance": false,
+      "siteIds": [
+        "1639a2e8-aa35-49b8-bc28-d1d0ce39506f",
+        "51c36219-099c-494e-b15c-12367de3b13c"
+      ]
+    },
+    {
+      "id": "4bf3a716-6c19-4629-ba28-484cc36d00e9",
+      "eventCategoryId": "72c779b6-ea18-4d5f-bc4a-26bfcf8df2c2",
+      "ageGroupId": "u11m",
+      "estimatedMinutes": 15,
+      "isEndurance": false,
+      "siteIds": [
+        "1639a2e8-aa35-49b8-bc28-d1d0ce39506f",
+        "51c36219-099c-494e-b15c-12367de3b13c"
+      ]
+    },
+    {
+      "id": "e34594ac-8722-4802-9aca-69bd5ca24c61",
+      "eventCategoryId": "f42e0144-e453-4d73-b84f-24f5958bad29",
+      "ageGroupId": "a2878225-77f6-4605-9c17-e837aa459f8f",
+      "estimatedMinutes": 15,
+      "isEndurance": false,
+      "siteIds": [
+        "51c36219-099c-494e-b15c-12367de3b13c",
+        "1639a2e8-aa35-49b8-bc28-d1d0ce39506f"
+      ]
+    },
+    {
+      "id": "67c1b9ab-daf5-44b1-b5a3-ee4e2f4f448a",
+      "eventCategoryId": "f42e0144-e453-4d73-b84f-24f5958bad29",
+      "ageGroupId": "da005798-7217-432d-8966-78f850f945cb",
+      "estimatedMinutes": 15,
+      "isEndurance": false,
+      "siteIds": [
+        "51c36219-099c-494e-b15c-12367de3b13c",
+        "1639a2e8-aa35-49b8-bc28-d1d0ce39506f"
+      ]
+    },
+    {
+      "id": "d30568f0-22c4-49e2-9939-c66c33f18997",
+      "eventCategoryId": "f42e0144-e453-4d73-b84f-24f5958bad29",
+      "ageGroupId": "7803333d-0b73-4754-9566-f281151372c5",
+      "estimatedMinutes": 15,
+      "isEndurance": false,
+      "siteIds": [
+        "51c36219-099c-494e-b15c-12367de3b13c",
+        "1639a2e8-aa35-49b8-bc28-d1d0ce39506f"
+      ]
+    },
+    {
+      "id": "37a2712d-3a14-4752-8967-0ff293dcd4a6",
+      "eventCategoryId": "f42e0144-e453-4d73-b84f-24f5958bad29",
+      "ageGroupId": "3762074d-ec84-495b-a7b4-3d1148a14a2e",
+      "estimatedMinutes": 15,
+      "isEndurance": false,
+      "siteIds": [
+        "51c36219-099c-494e-b15c-12367de3b13c",
+        "1639a2e8-aa35-49b8-bc28-d1d0ce39506f"
+      ]
+    },
+    {
+      "id": "651234f4-cd29-4ec3-8b35-82819f2e36b2",
+      "eventCategoryId": "f42e0144-e453-4d73-b84f-24f5958bad29",
+      "ageGroupId": "eda564a6-c536-4b2e-a565-c35fbc5ed848",
+      "estimatedMinutes": 15,
+      "isEndurance": false,
+      "siteIds": [
+        "51c36219-099c-494e-b15c-12367de3b13c",
+        "1639a2e8-aa35-49b8-bc28-d1d0ce39506f"
+      ]
+    },
+    {
+      "id": "0c3e1b09-c8ff-4e79-8087-e2f69c9eeb1b",
+      "eventCategoryId": "f42e0144-e453-4d73-b84f-24f5958bad29",
+      "ageGroupId": "b658b02c-5b17-484e-8ec4-3dc7c3255686",
+      "estimatedMinutes": 15,
+      "isEndurance": false,
+      "siteIds": [
+        "51c36219-099c-494e-b15c-12367de3b13c",
+        "1639a2e8-aa35-49b8-bc28-d1d0ce39506f"
+      ]
+    },
+    {
+      "id": "196af8e2-52f5-4da1-99dd-63bedd4dead7",
+      "eventCategoryId": "20fdc5b1-6367-44af-bae3-8845c25a343a",
+      "ageGroupId": "b658b02c-5b17-484e-8ec4-3dc7c3255686",
+      "estimatedMinutes": 15,
+      "isEndurance": false,
+      "siteIds": [
+        "41839de0-e64e-47bb-95d6-a35a179ed296"
+      ]
+    },
+    {
+      "id": "fcac9c77-8a45-4b0b-944d-18253155a3a9",
+      "eventCategoryId": "20fdc5b1-6367-44af-bae3-8845c25a343a",
+      "ageGroupId": "7803333d-0b73-4754-9566-f281151372c5",
+      "estimatedMinutes": 15,
+      "isEndurance": false,
+      "siteIds": [
+        "41839de0-e64e-47bb-95d6-a35a179ed296"
+      ]
+    },
+    {
+      "id": "b1e24247-fb73-48f6-8f3d-06d3a34aee01",
+      "eventCategoryId": "20fdc5b1-6367-44af-bae3-8845c25a343a",
+      "ageGroupId": "eda564a6-c536-4b2e-a565-c35fbc5ed848",
+      "estimatedMinutes": 15,
+      "isEndurance": false,
+      "siteIds": [
+        "41839de0-e64e-47bb-95d6-a35a179ed296"
+      ]
+    },
+    {
+      "id": "d9de8a1d-cd37-49e3-a829-fb394a3341ae",
+      "eventCategoryId": "20fdc5b1-6367-44af-bae3-8845c25a343a",
+      "ageGroupId": "3762074d-ec84-495b-a7b4-3d1148a14a2e",
+      "estimatedMinutes": 15,
+      "isEndurance": false,
+      "siteIds": [
+        "41839de0-e64e-47bb-95d6-a35a179ed296"
+      ]
+    },
+    {
+      "id": "cd5e2946-ddc3-42bc-bbfe-fa922a816b76",
+      "eventCategoryId": "20fdc5b1-6367-44af-bae3-8845c25a343a",
+      "ageGroupId": "e7723cec-78f9-427f-9a81-7e2047843de2",
+      "estimatedMinutes": 15,
+      "isEndurance": false,
+      "siteIds": [
+        "faf6b24c-7842-4d1b-9ca9-85c3c92d5c42"
+      ]
+    },
+    {
+      "id": "f058422f-5018-44e2-b47a-3f09098ae973",
+      "eventCategoryId": "20fdc5b1-6367-44af-bae3-8845c25a343a",
+      "ageGroupId": "6e7fe65b-16fd-4d24-a452-299ff3080e93",
+      "estimatedMinutes": 15,
+      "isEndurance": false,
+      "siteIds": [
+        "faf6b24c-7842-4d1b-9ca9-85c3c92d5c42"
+      ]
+    },
+    {
+      "id": "a1c64aaa-d433-4050-b3f7-96c0ff368567",
+      "eventCategoryId": "20fdc5b1-6367-44af-bae3-8845c25a343a",
+      "ageGroupId": "43bb5072-e6ed-423d-98f6-a49ba8d35e36",
+      "estimatedMinutes": 15,
+      "isEndurance": false,
+      "siteIds": [
+        "faf6b24c-7842-4d1b-9ca9-85c3c92d5c42"
+      ]
+    },
+    {
+      "id": "b0477a20-a2cf-487e-bac9-c0377a19f3f4",
+      "eventCategoryId": "20fdc5b1-6367-44af-bae3-8845c25a343a",
+      "ageGroupId": "c467640f-62ce-49de-818e-f749fb764484",
+      "estimatedMinutes": 15,
+      "isEndurance": false,
+      "siteIds": [
+        "faf6b24c-7842-4d1b-9ca9-85c3c92d5c42"
+      ]
+    },
+    {
+      "id": "a92e4cbc-ea74-4b28-a127-69e83c4adab5",
+      "eventCategoryId": "20fdc5b1-6367-44af-bae3-8845c25a343a",
+      "ageGroupId": "47e5a992-782f-48b0-a0eb-6e2822f7409c",
+      "estimatedMinutes": 15,
+      "isEndurance": false,
+      "siteIds": [
+        "faf6b24c-7842-4d1b-9ca9-85c3c92d5c42"
+      ]
+    },
+    {
+      "id": "7efe9dfe-5d00-4afb-bb0c-52a576bf978f",
+      "eventCategoryId": "20fdc5b1-6367-44af-bae3-8845c25a343a",
+      "ageGroupId": "b955fff0-aa02-48fb-834f-7ee51077ce63",
+      "estimatedMinutes": 15,
+      "isEndurance": false,
+      "siteIds": [
+        "faf6b24c-7842-4d1b-9ca9-85c3c92d5c42"
+      ]
+    },
+    {
+      "id": "f954bc36-d9ab-4e52-93bb-bbd62bb870de",
+      "eventCategoryId": "20fdc5b1-6367-44af-bae3-8845c25a343a",
+      "ageGroupId": "98b18666-e715-4338-9dd5-0424763583f4",
+      "estimatedMinutes": 15,
+      "isEndurance": false,
+      "siteIds": [
+        "faf6b24c-7842-4d1b-9ca9-85c3c92d5c42"
+      ]
+    },
+    {
+      "id": "f8add69a-7783-461f-b9cd-37e4c97e5f34",
+      "eventCategoryId": "20fdc5b1-6367-44af-bae3-8845c25a343a",
+      "ageGroupId": "9fc438ae-4a9f-42b9-a86d-4e0c7be7a45f",
+      "estimatedMinutes": 15,
+      "isEndurance": false,
+      "siteIds": [
+        "faf6b24c-7842-4d1b-9ca9-85c3c92d5c42"
+      ]
+    },
+    {
+      "id": "90015141-4ea6-4aa3-b4bc-2dee6b5331d4",
+      "eventCategoryId": "20fdc5b1-6367-44af-bae3-8845c25a343a",
+      "ageGroupId": "b2afd47a-61dc-439a-9108-bf10ce37bd90",
+      "estimatedMinutes": 15,
+      "isEndurance": false,
+      "siteIds": [
+        "faf6b24c-7842-4d1b-9ca9-85c3c92d5c42"
+      ]
+    },
+    {
+      "id": "63dde4b3-4dff-4ff7-8507-9be6db3e94e6",
+      "eventCategoryId": "20fdc5b1-6367-44af-bae3-8845c25a343a",
+      "ageGroupId": "f7b35975-15a1-4b53-ac9a-acce10ae4303",
+      "estimatedMinutes": 15,
+      "isEndurance": false,
+      "siteIds": [
+        "faf6b24c-7842-4d1b-9ca9-85c3c92d5c42"
+      ]
+    },
+    {
+      "id": "24fb14d3-e433-4e07-b090-b2d255aeba3a",
+      "eventCategoryId": "20fdc5b1-6367-44af-bae3-8845c25a343a",
+      "ageGroupId": "41c645c8-1b8d-4bae-842a-ccd82ceafc57",
+      "estimatedMinutes": 15,
+      "isEndurance": false,
+      "siteIds": [
+        "faf6b24c-7842-4d1b-9ca9-85c3c92d5c42"
+      ]
+    },
+    {
+      "id": "65ced29f-1d99-4c8c-90bb-56bcbfe14d0f",
+      "eventCategoryId": "20fdc5b1-6367-44af-bae3-8845c25a343a",
+      "ageGroupId": "577239bf-bce9-4cf5-97e6-3a1eb78f4c41",
+      "estimatedMinutes": 15,
+      "isEndurance": false,
+      "siteIds": [
+        "faf6b24c-7842-4d1b-9ca9-85c3c92d5c42"
+      ]
+    },
+    {
+      "id": "51a90ced-5949-4294-aa86-73a47a516556",
+      "eventCategoryId": "20fdc5b1-6367-44af-bae3-8845c25a343a",
+      "ageGroupId": "c500d8fe-468b-4d22-bf81-47554a7d1e83",
+      "estimatedMinutes": 15,
+      "isEndurance": false,
+      "siteIds": [
+        "faf6b24c-7842-4d1b-9ca9-85c3c92d5c42"
+      ]
+    },
+    {
+      "id": "b72903ff-f774-4c52-80ae-a24ae00aaa03",
+      "eventCategoryId": "20fdc5b1-6367-44af-bae3-8845c25a343a",
+      "ageGroupId": "04f323b7-4aa0-400d-a990-a464ba04ac00",
+      "estimatedMinutes": 15,
+      "isEndurance": false,
+      "siteIds": [
+        "faf6b24c-7842-4d1b-9ca9-85c3c92d5c42"
+      ]
+    },
+    {
+      "id": "bb491322-d152-41c8-b4b1-62be31e7a8f0",
+      "eventCategoryId": "baea5695-8700-409a-ae58-2b6a34a21454",
+      "ageGroupId": "e7723cec-78f9-427f-9a81-7e2047843de2",
+      "estimatedMinutes": 15,
+      "isEndurance": false
+    },
+    {
+      "id": "6709df40-e04a-48ef-aa19-17d7c1fad3bb",
+      "eventCategoryId": "baea5695-8700-409a-ae58-2b6a34a21454",
+      "ageGroupId": "6e7fe65b-16fd-4d24-a452-299ff3080e93",
+      "estimatedMinutes": 15,
+      "isEndurance": false
+    },
+    {
+      "id": "b03ede4d-abe4-418d-b804-8d4029f91525",
+      "eventCategoryId": "baea5695-8700-409a-ae58-2b6a34a21454",
+      "ageGroupId": "b2afd47a-61dc-439a-9108-bf10ce37bd90",
+      "estimatedMinutes": 15,
+      "isEndurance": false
+    },
+    {
+      "id": "803c85df-0b86-484b-885a-08a34c30b957",
+      "eventCategoryId": "baea5695-8700-409a-ae58-2b6a34a21454",
+      "ageGroupId": "43bb5072-e6ed-423d-98f6-a49ba8d35e36",
+      "estimatedMinutes": 15,
+      "isEndurance": false
+    },
+    {
+      "id": "05f7be9a-f3a6-4718-b91e-c27660836544",
+      "eventCategoryId": "baea5695-8700-409a-ae58-2b6a34a21454",
+      "ageGroupId": "f7b35975-15a1-4b53-ac9a-acce10ae4303",
+      "estimatedMinutes": 15,
+      "isEndurance": false
+    },
+    {
+      "id": "8c42b6e5-0893-4b46-8e59-58c92c142eac",
+      "eventCategoryId": "baea5695-8700-409a-ae58-2b6a34a21454",
+      "ageGroupId": "c467640f-62ce-49de-818e-f749fb764484",
+      "estimatedMinutes": 15,
+      "isEndurance": false
+    },
+    {
+      "id": "4e45ffff-4b3b-4ad5-9f72-523527df0887",
+      "eventCategoryId": "baea5695-8700-409a-ae58-2b6a34a21454",
+      "ageGroupId": "41c645c8-1b8d-4bae-842a-ccd82ceafc57",
+      "estimatedMinutes": 15,
+      "isEndurance": false
+    },
+    {
+      "id": "38595e96-c81e-4e93-bbef-4109f1c68574",
+      "eventCategoryId": "baea5695-8700-409a-ae58-2b6a34a21454",
+      "ageGroupId": "47e5a992-782f-48b0-a0eb-6e2822f7409c",
+      "estimatedMinutes": 15,
+      "isEndurance": false
+    },
+    {
+      "id": "3dd7546e-bd45-485e-8041-3a94fd0c42dc",
+      "eventCategoryId": "baea5695-8700-409a-ae58-2b6a34a21454",
+      "ageGroupId": "577239bf-bce9-4cf5-97e6-3a1eb78f4c41",
+      "estimatedMinutes": 15,
+      "isEndurance": false
+    },
+    {
+      "id": "5608218c-f8e5-4bc4-b414-14b152f1a282",
+      "eventCategoryId": "baea5695-8700-409a-ae58-2b6a34a21454",
+      "ageGroupId": "b955fff0-aa02-48fb-834f-7ee51077ce63",
+      "estimatedMinutes": 15,
+      "isEndurance": false
+    },
+    {
+      "id": "fe57f66c-9077-46d6-8164-c8c41a5affa3",
+      "eventCategoryId": "baea5695-8700-409a-ae58-2b6a34a21454",
+      "ageGroupId": "c500d8fe-468b-4d22-bf81-47554a7d1e83",
+      "estimatedMinutes": 15,
+      "isEndurance": false
+    },
+    {
+      "id": "8cf1033c-3a06-475b-b9ba-cf23ee40d15d",
+      "eventCategoryId": "baea5695-8700-409a-ae58-2b6a34a21454",
+      "ageGroupId": "98b18666-e715-4338-9dd5-0424763583f4",
+      "estimatedMinutes": 15,
+      "isEndurance": false
+    },
+    {
+      "id": "30760013-3027-4e4a-91d9-7b54851901cc",
+      "eventCategoryId": "baea5695-8700-409a-ae58-2b6a34a21454",
+      "ageGroupId": "04f323b7-4aa0-400d-a990-a464ba04ac00",
+      "estimatedMinutes": 15,
+      "isEndurance": false
+    },
+    {
+      "id": "4f6eae5a-7556-464e-91c1-abfa195abd82",
+      "eventCategoryId": "baea5695-8700-409a-ae58-2b6a34a21454",
+      "ageGroupId": "9fc438ae-4a9f-42b9-a86d-4e0c7be7a45f",
+      "estimatedMinutes": 15,
+      "isEndurance": false
+    },
+    {
+      "id": "7a6cac6e-7994-4d2c-b238-df02f6051d36",
+      "eventCategoryId": "0b84ac0d-528c-4945-a895-65682ccf33ed",
+      "ageGroupId": "b658b02c-5b17-484e-8ec4-3dc7c3255686",
+      "estimatedMinutes": 15,
+      "isEndurance": false
+    },
+    {
+      "id": "e2e5f9fc-e4ce-4ff6-9425-ef593eecaf04",
+      "eventCategoryId": "0b84ac0d-528c-4945-a895-65682ccf33ed",
+      "ageGroupId": "7803333d-0b73-4754-9566-f281151372c5",
+      "estimatedMinutes": 15,
+      "isEndurance": false
+    },
+    {
+      "id": "bc83059d-5bf1-4848-b923-a37cacf27ac3",
+      "eventCategoryId": "9a209f95-8f45-45ee-b437-36ea8f16dd45",
+      "ageGroupId": "eda564a6-c536-4b2e-a565-c35fbc5ed848",
+      "estimatedMinutes": 15,
+      "isEndurance": false
+    },
+    {
+      "id": "cf78c00e-fbe7-4952-b055-61860f2d6598",
+      "eventCategoryId": "9a209f95-8f45-45ee-b437-36ea8f16dd45",
+      "ageGroupId": "3762074d-ec84-495b-a7b4-3d1148a14a2e",
+      "estimatedMinutes": 15,
+      "isEndurance": false
+    },
+    {
+      "id": "07f81724-f9fc-439a-89b6-c987367a1e33",
+      "eventCategoryId": "9a209f95-8f45-45ee-b437-36ea8f16dd45",
+      "ageGroupId": "6e7fe65b-16fd-4d24-a452-299ff3080e93",
+      "estimatedMinutes": 15,
+      "isEndurance": false
+    },
+    {
+      "id": "bff6ac70-854f-4a06-9986-4371dfc05d84",
+      "eventCategoryId": "9a209f95-8f45-45ee-b437-36ea8f16dd45",
+      "ageGroupId": "e7723cec-78f9-427f-9a81-7e2047843de2",
+      "estimatedMinutes": 15,
+      "isEndurance": false
+    },
+    {
+      "id": "5b0bed29-8647-450b-8026-07a45a0e8223",
+      "eventCategoryId": "754c84e4-eaf3-42ea-aa05-00f98351f6f3",
+      "ageGroupId": "b2afd47a-61dc-439a-9108-bf10ce37bd90",
+      "estimatedMinutes": 15,
+      "isEndurance": false
+    },
+    {
+      "id": "acaa6606-1b61-47a7-a13d-853d7dec7aab",
+      "eventCategoryId": "754c84e4-eaf3-42ea-aa05-00f98351f6f3",
+      "ageGroupId": "43bb5072-e6ed-423d-98f6-a49ba8d35e36",
+      "estimatedMinutes": 15,
+      "isEndurance": false
+    },
+    {
+      "id": "67c86636-23b5-472d-abae-3d5825e9b702",
+      "eventCategoryId": "754c84e4-eaf3-42ea-aa05-00f98351f6f3",
+      "ageGroupId": "c467640f-62ce-49de-818e-f749fb764484",
+      "estimatedMinutes": 15,
+      "isEndurance": false
+    },
+    {
+      "id": "7bbe03a0-251c-4d1b-9075-c75968d59254",
+      "eventCategoryId": "754c84e4-eaf3-42ea-aa05-00f98351f6f3",
+      "ageGroupId": "47e5a992-782f-48b0-a0eb-6e2822f7409c",
+      "estimatedMinutes": 15,
+      "isEndurance": false
+    },
+    {
+      "id": "f6bce247-1602-45d7-89c9-8ae4de74aaca",
+      "eventCategoryId": "754c84e4-eaf3-42ea-aa05-00f98351f6f3",
+      "ageGroupId": "b955fff0-aa02-48fb-834f-7ee51077ce63",
+      "estimatedMinutes": 15,
+      "isEndurance": false
+    },
+    {
+      "id": "2f5f5a4d-193b-43af-85ee-c9a7bec7bc49",
+      "eventCategoryId": "754c84e4-eaf3-42ea-aa05-00f98351f6f3",
+      "ageGroupId": "98b18666-e715-4338-9dd5-0424763583f4",
+      "estimatedMinutes": 15,
+      "isEndurance": false
+    },
+    {
+      "id": "a17cda71-a240-4276-bd86-bf9e2e8dd226",
+      "eventCategoryId": "754c84e4-eaf3-42ea-aa05-00f98351f6f3",
+      "ageGroupId": "9fc438ae-4a9f-42b9-a86d-4e0c7be7a45f",
+      "estimatedMinutes": 15,
+      "isEndurance": false
+    },
+    {
+      "id": "146f9b22-303e-48c6-a7c3-ca3088725e24",
+      "eventCategoryId": "754c84e4-eaf3-42ea-aa05-00f98351f6f3",
+      "ageGroupId": "f7b35975-15a1-4b53-ac9a-acce10ae4303",
+      "estimatedMinutes": 15,
+      "isEndurance": false
+    },
+    {
+      "id": "3741ad3b-cb08-4297-990a-25ced27f24f5",
+      "eventCategoryId": "754c84e4-eaf3-42ea-aa05-00f98351f6f3",
+      "ageGroupId": "41c645c8-1b8d-4bae-842a-ccd82ceafc57",
+      "estimatedMinutes": 15,
+      "isEndurance": false
+    },
+    {
+      "id": "2e0ac064-3083-4a5a-a1c5-df077c022aa9",
+      "eventCategoryId": "754c84e4-eaf3-42ea-aa05-00f98351f6f3",
+      "ageGroupId": "577239bf-bce9-4cf5-97e6-3a1eb78f4c41",
+      "estimatedMinutes": 15,
+      "isEndurance": false
+    },
+    {
+      "id": "9e8946ca-b185-46eb-acd3-e11638b576df",
+      "eventCategoryId": "754c84e4-eaf3-42ea-aa05-00f98351f6f3",
+      "ageGroupId": "c500d8fe-468b-4d22-bf81-47554a7d1e83",
+      "estimatedMinutes": 15,
+      "isEndurance": false
+    },
+    {
+      "id": "e4a10000-282f-4c48-9eae-bc7d6c0b86ec",
+      "eventCategoryId": "754c84e4-eaf3-42ea-aa05-00f98351f6f3",
+      "ageGroupId": "04f323b7-4aa0-400d-a990-a464ba04ac00",
+      "estimatedMinutes": 15,
+      "isEndurance": false
+    },
+    {
+      "id": "60881e2a-b4c9-4383-b58e-6db3ee01d79a",
+      "eventCategoryId": "763897c4-b1ae-495b-8685-97c581e052c9",
+      "ageGroupId": "u7m",
+      "estimatedMinutes": 15,
+      "isEndurance": false,
+      "siteIds": [
+        "short_track",
+        "d73f5445-2bb9-4b60-8e6a-6c09b09f9e01"
+      ]
+    },
+    {
+      "id": "2fb8df6d-4d7e-4722-a3bc-0089aea88284",
+      "eventCategoryId": "763897c4-b1ae-495b-8685-97c581e052c9",
+      "ageGroupId": "881848de-2ea4-4981-a7f9-60b38abbed90",
+      "estimatedMinutes": 15,
+      "isEndurance": false,
+      "siteIds": [
+        "short_track",
+        "d73f5445-2bb9-4b60-8e6a-6c09b09f9e01"
+      ]
+    },
+    {
+      "id": "4d1c3469-824c-49c1-aeb4-6643268d054a",
+      "eventCategoryId": "763897c4-b1ae-495b-8685-97c581e052c9",
+      "ageGroupId": "e0a32741-f857-4129-8988-e9e3acd63121",
+      "estimatedMinutes": 15,
+      "isEndurance": false,
+      "siteIds": [
+        "short_track",
+        "d73f5445-2bb9-4b60-8e6a-6c09b09f9e01"
+      ]
+    },
+    {
+      "id": "b576ca74-1d48-4b0f-a124-d17c0f17ae40",
+      "eventCategoryId": "763897c4-b1ae-495b-8685-97c581e052c9",
+      "ageGroupId": "9edc35af-2314-474f-9715-11a4b3d8fce0",
+      "estimatedMinutes": 15,
+      "isEndurance": false,
+      "siteIds": [
+        "short_track",
+        "d73f5445-2bb9-4b60-8e6a-6c09b09f9e01"
+      ]
+    },
+    {
+      "id": "65769498-838e-416f-8d53-13dad700633c",
+      "eventCategoryId": "efe2b127-ebb7-4833-b2b0-397c98243c94",
+      "ageGroupId": "u7m",
+      "estimatedMinutes": 15,
+      "isEndurance": false,
+      "siteIds": [
+        "short_track"
+      ]
+    },
+    {
+      "id": "9fe8a80b-91c8-4a7c-9f8e-e43ea28084c8",
+      "eventCategoryId": "efe2b127-ebb7-4833-b2b0-397c98243c94",
+      "ageGroupId": "881848de-2ea4-4981-a7f9-60b38abbed90",
+      "estimatedMinutes": 15,
+      "isEndurance": false,
+      "siteIds": [
+        "short_track"
+      ]
+    },
+    {
+      "id": "9a7e64cc-b828-40ed-82bb-45401c9dae33",
+      "eventCategoryId": "efe2b127-ebb7-4833-b2b0-397c98243c94",
+      "ageGroupId": "9edc35af-2314-474f-9715-11a4b3d8fce0",
+      "estimatedMinutes": 15,
+      "isEndurance": false,
+      "siteIds": [
+        "short_track"
+      ]
+    },
+    {
+      "id": "4f4abaee-2fc6-4e21-afb6-b5a197916864",
+      "eventCategoryId": "efe2b127-ebb7-4833-b2b0-397c98243c94",
+      "ageGroupId": "e0a32741-f857-4129-8988-e9e3acd63121",
+      "estimatedMinutes": 15,
+      "isEndurance": false,
+      "siteIds": [
+        "short_track"
+      ]
+    },
+    {
+      "id": "1eeab699-3094-4752-89d0-ba6043f4ae48",
+      "eventCategoryId": "efe2b127-ebb7-4833-b2b0-397c98243c94",
+      "ageGroupId": "u7f",
+      "estimatedMinutes": 15,
+      "isEndurance": false,
+      "siteIds": [
+        "short_track"
+      ]
+    },
+    {
+      "id": "e10eabc6-6c7d-47cb-b0aa-33a8cd0a6e3d",
+      "eventCategoryId": "efe2b127-ebb7-4833-b2b0-397c98243c94",
+      "ageGroupId": "5e9315c3-91fd-44e9-abb6-93fc7b123335",
+      "estimatedMinutes": 15,
+      "isEndurance": false,
+      "siteIds": [
+        "short_track"
+      ]
+    },
+    {
+      "id": "fd35642b-c74c-4986-8d4b-33e823d241d8",
+      "eventCategoryId": "efe2b127-ebb7-4833-b2b0-397c98243c94",
+      "ageGroupId": "u11m",
+      "estimatedMinutes": 15,
+      "isEndurance": false,
+      "siteIds": [
+        "short_track"
+      ]
+    },
+    {
+      "id": "ce23e864-5f6e-4e01-8a3f-0d0813cec727",
+      "eventCategoryId": "efe2b127-ebb7-4833-b2b0-397c98243c94",
+      "ageGroupId": "u11f",
+      "estimatedMinutes": 15,
+      "isEndurance": false,
+      "siteIds": [
+        "short_track"
+      ]
+    },
+    {
+      "id": "e7872c9c-8ec8-4ae2-94fa-9ebe3dbd7401",
+      "eventCategoryId": "efe2b127-ebb7-4833-b2b0-397c98243c94",
+      "ageGroupId": "a2878225-77f6-4605-9c17-e837aa459f8f",
+      "estimatedMinutes": 15,
+      "isEndurance": false,
+      "siteIds": [
+        "short_track"
+      ]
+    },
+    {
+      "id": "4ec24187-eb6e-459a-998f-48b4cbe3d08a",
+      "eventCategoryId": "efe2b127-ebb7-4833-b2b0-397c98243c94",
+      "ageGroupId": "da005798-7217-432d-8966-78f850f945cb",
+      "estimatedMinutes": 15,
+      "isEndurance": false,
+      "siteIds": [
+        "short_track"
+      ]
+    },
+    {
+      "id": "924e4f56-cbe8-4a43-b273-4eeb7ac83ea9",
+      "eventCategoryId": "efe2b127-ebb7-4833-b2b0-397c98243c94",
+      "ageGroupId": "b658b02c-5b17-484e-8ec4-3dc7c3255686",
+      "estimatedMinutes": 15,
+      "isEndurance": false,
+      "siteIds": [
+        "short_track"
+      ]
+    },
+    {
+      "id": "71cd948d-ed2a-4ece-aa35-8ac7c626bb9b",
+      "eventCategoryId": "efe2b127-ebb7-4833-b2b0-397c98243c94",
+      "ageGroupId": "7803333d-0b73-4754-9566-f281151372c5",
+      "estimatedMinutes": 15,
+      "isEndurance": false,
+      "siteIds": [
+        "short_track"
+      ]
+    },
+    {
+      "id": "12801924-9b10-49b7-b0f0-1f76e2bb1be6",
+      "eventCategoryId": "efe2b127-ebb7-4833-b2b0-397c98243c94",
+      "ageGroupId": "eda564a6-c536-4b2e-a565-c35fbc5ed848",
+      "estimatedMinutes": 15,
+      "isEndurance": false,
+      "siteIds": [
+        "short_track"
+      ]
+    },
+    {
+      "id": "7fc5cbb2-2b23-494b-9350-40e14112b6cc",
+      "eventCategoryId": "efe2b127-ebb7-4833-b2b0-397c98243c94",
+      "ageGroupId": "3762074d-ec84-495b-a7b4-3d1148a14a2e",
+      "estimatedMinutes": 15,
+      "isEndurance": false,
+      "siteIds": [
+        "short_track"
+      ]
+    },
+    {
+      "id": "3dd4a174-0a99-4c6c-88a1-20c403038911",
+      "eventCategoryId": "e5d4f991-80ef-492d-b262-701ed9b433bd",
+      "ageGroupId": "e7723cec-78f9-427f-9a81-7e2047843de2",
+      "estimatedMinutes": 15,
+      "isEndurance": false,
+      "siteIds": [
+        "short_track"
+      ]
+    },
+    {
+      "id": "e951818b-2a80-4b2e-a126-2d05487a7798",
+      "eventCategoryId": "e5d4f991-80ef-492d-b262-701ed9b433bd",
+      "ageGroupId": "6e7fe65b-16fd-4d24-a452-299ff3080e93",
+      "estimatedMinutes": 15,
+      "isEndurance": false,
+      "siteIds": [
+        "short_track"
+      ]
+    },
+    {
+      "id": "01667bf5-a590-469c-8904-d614ee59a1bb",
+      "eventCategoryId": "e5d4f991-80ef-492d-b262-701ed9b433bd",
+      "ageGroupId": "b2afd47a-61dc-439a-9108-bf10ce37bd90",
+      "estimatedMinutes": 15,
+      "isEndurance": false,
+      "siteIds": [
+        "short_track"
+      ]
+    },
+    {
+      "id": "3de8c6b3-9eaf-4f5d-bbef-ea4e370c5193",
+      "eventCategoryId": "e5d4f991-80ef-492d-b262-701ed9b433bd",
+      "ageGroupId": "f7b35975-15a1-4b53-ac9a-acce10ae4303",
+      "estimatedMinutes": 15,
+      "isEndurance": false,
+      "siteIds": [
+        "short_track"
+      ]
+    },
+    {
+      "id": "ca0ec53d-2761-46e6-be2f-2d0400d5f200",
+      "eventCategoryId": "e5d4f991-80ef-492d-b262-701ed9b433bd",
+      "ageGroupId": "41c645c8-1b8d-4bae-842a-ccd82ceafc57",
+      "estimatedMinutes": 15,
+      "isEndurance": false,
+      "siteIds": [
+        "short_track"
+      ]
+    },
+    {
+      "id": "66e6b5f5-d958-45d5-b7c7-27f4319a678d",
+      "eventCategoryId": "e5d4f991-80ef-492d-b262-701ed9b433bd",
+      "ageGroupId": "43bb5072-e6ed-423d-98f6-a49ba8d35e36",
+      "estimatedMinutes": 15,
+      "isEndurance": false,
+      "siteIds": [
+        "short_track"
+      ]
+    },
+    {
+      "id": "2737a4f3-ebde-4641-975b-50c175511796",
+      "eventCategoryId": "e5d4f991-80ef-492d-b262-701ed9b433bd",
+      "ageGroupId": "c467640f-62ce-49de-818e-f749fb764484",
+      "estimatedMinutes": 15,
+      "isEndurance": false,
+      "siteIds": [
+        "short_track"
+      ]
+    },
+    {
+      "id": "24fa2cb8-6d11-4712-b732-0aea771cdc82",
+      "eventCategoryId": "d1ef615d-de71-4d36-a8dd-aa542b5ed2ee",
+      "ageGroupId": "47e5a992-782f-48b0-a0eb-6e2822f7409c",
+      "estimatedMinutes": 15,
+      "isEndurance": false,
+      "siteIds": [
+        "short_track"
+      ]
+    },
+    {
+      "id": "948f229f-27f6-483f-ac64-8166ed2f0d51",
+      "eventCategoryId": "d1ef615d-de71-4d36-a8dd-aa542b5ed2ee",
+      "ageGroupId": "577239bf-bce9-4cf5-97e6-3a1eb78f4c41",
+      "estimatedMinutes": 15,
+      "isEndurance": false,
+      "siteIds": [
+        "short_track"
+      ]
+    },
+    {
+      "id": "e324b5c4-8d34-4395-b6d0-d5f615cc4a5b",
+      "eventCategoryId": "1eaf0446-e1fb-4e1a-b94f-edc9cab048fe",
+      "ageGroupId": "b955fff0-aa02-48fb-834f-7ee51077ce63",
+      "estimatedMinutes": 15,
+      "isEndurance": false,
+      "siteIds": [
+        "short_track"
+      ]
+    },
+    {
+      "id": "ba38fb97-f7ac-481c-a48e-a4d47e656957",
+      "eventCategoryId": "1eaf0446-e1fb-4e1a-b94f-edc9cab048fe",
+      "ageGroupId": "c500d8fe-468b-4d22-bf81-47554a7d1e83",
+      "estimatedMinutes": 15,
+      "isEndurance": false,
+      "siteIds": [
+        "short_track"
+      ]
+    },
+    {
+      "id": "09a9acd8-443c-4f1b-bb1f-54ce7f931536",
+      "eventCategoryId": "1eaf0446-e1fb-4e1a-b94f-edc9cab048fe",
+      "ageGroupId": "04f323b7-4aa0-400d-a990-a464ba04ac00",
+      "estimatedMinutes": 15,
+      "isEndurance": false,
+      "siteIds": [
+        "short_track"
+      ]
+    },
+    {
+      "id": "c5dafa07-4302-4b50-b697-48224fa87efb",
+      "eventCategoryId": "cad5c5b5-ea2f-4695-bd0b-d330c9e110e4",
+      "ageGroupId": "98b18666-e715-4338-9dd5-0424763583f4",
+      "estimatedMinutes": 15,
+      "isEndurance": false,
+      "siteIds": [
+        "short_track"
+      ]
+    },
+    {
+      "id": "73133b21-e16c-4a57-ac71-04a16494748b",
+      "eventCategoryId": "cad5c5b5-ea2f-4695-bd0b-d330c9e110e4",
+      "ageGroupId": "9fc438ae-4a9f-42b9-a86d-4e0c7be7a45f",
+      "estimatedMinutes": 15,
+      "isEndurance": false,
+      "siteIds": [
+        "short_track"
+      ]
+    },
+    {
+      "id": "7fe9934e-cb0b-428a-9382-96c307d913a4",
+      "eventCategoryId": "9e91c008-b688-43d0-8c20-d063fadddf60",
+      "ageGroupId": "f7b35975-15a1-4b53-ac9a-acce10ae4303",
+      "estimatedMinutes": 15,
+      "isEndurance": false,
+      "siteIds": [
+        "d73f5445-2bb9-4b60-8e6a-6c09b09f9e01"
+      ]
+    },
+    {
+      "id": "2ef0fe6b-1033-426b-a6b7-70be083de8fe",
+      "eventCategoryId": "9e91c008-b688-43d0-8c20-d063fadddf60",
+      "ageGroupId": "c467640f-62ce-49de-818e-f749fb764484",
+      "estimatedMinutes": 15,
+      "isEndurance": false,
+      "siteIds": [
+        "d73f5445-2bb9-4b60-8e6a-6c09b09f9e01"
+      ]
+    },
+    {
+      "id": "9bc4c348-70fb-4539-a24a-67da49e82d2d",
+      "eventCategoryId": "9e91c008-b688-43d0-8c20-d063fadddf60",
+      "ageGroupId": "47e5a992-782f-48b0-a0eb-6e2822f7409c",
+      "estimatedMinutes": 15,
+      "isEndurance": false,
+      "siteIds": [
+        "d73f5445-2bb9-4b60-8e6a-6c09b09f9e01"
+      ]
+    },
+    {
+      "id": "c42417e9-254f-47a8-aca1-05736f965688",
+      "eventCategoryId": "9e91c008-b688-43d0-8c20-d063fadddf60",
+      "ageGroupId": "41c645c8-1b8d-4bae-842a-ccd82ceafc57",
+      "estimatedMinutes": 15,
+      "isEndurance": false,
+      "siteIds": [
+        "d73f5445-2bb9-4b60-8e6a-6c09b09f9e01"
+      ]
+    },
+    {
+      "id": "a231f161-bde9-4298-8b7a-2a1afd9d1083",
+      "eventCategoryId": "ab3d9548-1907-4e96-84a2-41452cf9ab1b",
+      "ageGroupId": "577239bf-bce9-4cf5-97e6-3a1eb78f4c41",
+      "estimatedMinutes": 15,
+      "isEndurance": false,
+      "siteIds": [
+        "d73f5445-2bb9-4b60-8e6a-6c09b09f9e01"
+      ]
+    },
+    {
+      "id": "b8881a72-cf6f-489a-8658-471fdc0cf463",
+      "eventCategoryId": "ab3d9548-1907-4e96-84a2-41452cf9ab1b",
+      "ageGroupId": "b955fff0-aa02-48fb-834f-7ee51077ce63",
+      "estimatedMinutes": 15,
+      "isEndurance": false,
+      "siteIds": [
+        "d73f5445-2bb9-4b60-8e6a-6c09b09f9e01"
+      ]
+    },
+    {
+      "id": "494bbbf4-c1e1-4421-80c5-c3eae0bd4585",
+      "eventCategoryId": "ab3d9548-1907-4e96-84a2-41452cf9ab1b",
+      "ageGroupId": "98b18666-e715-4338-9dd5-0424763583f4",
+      "estimatedMinutes": 15,
+      "isEndurance": false,
+      "siteIds": [
+        "d73f5445-2bb9-4b60-8e6a-6c09b09f9e01"
+      ]
+    },
+    {
+      "id": "62492a83-361d-41d6-ba44-bdaa44501838",
+      "eventCategoryId": "ab3d9548-1907-4e96-84a2-41452cf9ab1b",
+      "ageGroupId": "9fc438ae-4a9f-42b9-a86d-4e0c7be7a45f",
+      "estimatedMinutes": 15,
+      "isEndurance": false,
+      "siteIds": [
+        "d73f5445-2bb9-4b60-8e6a-6c09b09f9e01"
+      ]
+    },
+    {
+      "id": "6efe30ef-2304-4a1e-bb12-ff1892c723c9",
+      "eventCategoryId": "ab3d9548-1907-4e96-84a2-41452cf9ab1b",
+      "ageGroupId": "c500d8fe-468b-4d22-bf81-47554a7d1e83",
+      "estimatedMinutes": 15,
+      "isEndurance": false,
+      "siteIds": [
+        "d73f5445-2bb9-4b60-8e6a-6c09b09f9e01"
+      ]
+    },
+    {
+      "id": "54ce0dfc-9b20-4316-b7ee-b647f1a63caa",
+      "eventCategoryId": "ab3d9548-1907-4e96-84a2-41452cf9ab1b",
+      "ageGroupId": "04f323b7-4aa0-400d-a990-a464ba04ac00",
+      "estimatedMinutes": 15,
+      "isEndurance": false,
+      "siteIds": [
+        "d73f5445-2bb9-4b60-8e6a-6c09b09f9e01"
+      ]
+    },
+    {
+      "id": "1dccd67b-1bef-44df-b101-06f098e3e8fb",
+      "eventCategoryId": "7eeeb583-a9a3-4d6b-aa27-92b7608b3a84",
+      "ageGroupId": "b658b02c-5b17-484e-8ec4-3dc7c3255686",
+      "estimatedMinutes": 15,
+      "isEndurance": false
+    },
+    {
+      "id": "6b022404-d2b3-4474-b43a-d280efc0e5b7",
+      "eventCategoryId": "7eeeb583-a9a3-4d6b-aa27-92b7608b3a84",
+      "ageGroupId": "eda564a6-c536-4b2e-a565-c35fbc5ed848",
+      "estimatedMinutes": 15,
+      "isEndurance": false
+    },
+    {
+      "id": "69eb9d1b-a3a1-4593-9e5b-adc870e1cee2",
+      "eventCategoryId": "7eeeb583-a9a3-4d6b-aa27-92b7608b3a84",
+      "ageGroupId": "7803333d-0b73-4754-9566-f281151372c5",
+      "estimatedMinutes": 15,
+      "isEndurance": false
+    },
+    {
+      "id": "393d6e3a-423d-4868-b04c-52dffe81650d",
+      "eventCategoryId": "7eeeb583-a9a3-4d6b-aa27-92b7608b3a84",
+      "ageGroupId": "3762074d-ec84-495b-a7b4-3d1148a14a2e",
+      "estimatedMinutes": 15,
+      "isEndurance": false
+    }
+  ],
+  "programmes": [
+    {
+      "id": "prog_1",
+      "name": "Programme 1",
+      "eventIds": [
+        "u7m_100m",
+        "0ae582f6-85e7-431c-8dfa-6ff98fb49439",
+        "62aebdfe-5f7f-4bbf-a633-500f93aa1435",
+        "e0c1290e-9f0a-4d64-8dd7-37a54960fbbc",
+        "4c9f7abc-384f-4dea-a2a9-9bf9544f0a26",
+        "1721d06a-0b94-47a7-89a2-afc1fb97b135",
+        "bb504d64-ca71-453e-b8d8-cd25992e336f",
+        "d93955c9-aa5e-43ed-923f-0534eae690b4",
+        "be1726a0-d0b5-49b1-9a3c-ffd772de307a",
+        "9bb3214f-d05f-4e44-bdd3-dcc37dc91cdf",
+        "4156dc02-2286-44d1-a462-f72f2c513f7b",
+        "ca842e86-3f23-4bbe-8961-34dc75507d72",
+        "c4f2b2f9-2425-4c7a-a340-27b4258548d1",
+        "a7e36fe8-e7ab-4b5d-a813-d8b6bce1e332",
+        "aeb8e990-6cd1-4a76-83a6-14e51c363ef0",
+        "abce62c4-4b34-4636-b5d8-5cad2affe441",
+        "757144a4-c84d-4fd7-87b0-6855eee756bf",
+        "3a8c2a7d-e6fc-4fa7-8d62-d19922428ccf",
+        "b392729d-b087-456d-beb8-d9db2d90e927",
+        "b1ad8ec8-f3ad-4f39-b110-ae29a0b3c0d9",
+        "664a1b12-fcf2-4675-8575-321fab198af7",
+        "1052e2bd-b9cd-4e75-8b98-ce43ce95c49b",
+        "c71af3d1-9c32-4524-bc51-53fc584c75f7",
+        "47b7fff6-1584-4f46-9648-36f9f8277604",
+        "3afcab1b-7831-43f6-a58c-3831c538733b",
+        "54f31af2-af0e-4b58-aea7-c4e777e3e068",
+        "2c13cd72-b352-4fd3-8304-9183a1c44d80",
+        "51eb1412-9c72-4ebd-ae3a-c613fd55ef01",
+        "d5643ade-ba3e-44c6-9624-9b466cf4043d",
+        "ad65e1b0-d537-484c-9487-312d58c67acc",
+        "dccdb156-944d-4797-adbb-6631922ac46a",
+        "8fb93c13-7304-4388-8776-ae7f1c0d5e06",
+        "d5f657cd-5407-4b9d-ae73-a6b387faabc0",
+        "f9c0367e-9fb5-4589-bed9-93ff63041883",
+        "4a5aad2d-ac63-41e8-a2e3-fd10e57c40bc",
+        "deb4c759-8c46-46cc-b05e-54c697d522e6",
+        "0d9e2a7c-dcd8-41e0-ae11-098a89aa479a",
+        "5d2327c9-3ac0-4390-b830-72b2fac1a3a7",
+        "19594b37-2bc8-4d84-a9aa-76be4197d47b",
+        "78f803b7-5503-414f-b8ed-20eb2adad42b",
+        "dc6cafcc-20af-4a29-baf1-f86231dfe6c4",
+        "5aafeda7-0e20-4322-bf78-4343df0e217d",
+        "e1b6d176-930e-4715-9834-641d009ca736",
+        "eb81d577-06d7-4ad2-93b1-9bd14acef495",
+        "1bfe5298-a280-4520-b9f0-677061e2c6f0",
+        "11e7554a-65c7-4deb-a66c-5e87cf9eb67a",
+        "433508c6-09da-4402-92b5-94c1645d18c8",
+        "618f8d6d-e037-4b63-a648-c5762f3559de",
+        "f2b9f888-0e77-4b90-acb4-200418cb0fee",
+        "61a49f93-bfdb-4a45-977a-a78d2cfb599f",
+        "ff595e2a-4e73-49aa-86ba-28caebb8fceb",
+        "f6a81942-0fc8-45e1-9e6e-6da0ff097cf3",
+        "8ffae9c5-c6e0-45c4-9164-3f03b1209f39",
+        "c2ab7eb7-af98-4954-9b8a-676f517bd2ad",
+        "f77534f5-194a-4e94-96be-14a46afd11eb",
+        "1b73e150-183d-4856-a3fc-298384dfdb6c",
+        "186e1c51-b27e-494d-ae1f-91bdcca877b6",
+        "00f13f1d-68bc-4db7-b602-8b5f8ead869e",
+        "fbbaabcb-8f42-4c48-92f9-0893cdacce30",
+        "43a80951-12cc-486e-a31c-1a29d191a69c",
+        "dc3a386a-984e-44c5-8342-e392fc6d260b",
+        "5f07b3d5-9ae6-4ba6-abeb-c40c18a3c9ff",
+        "5918d1fb-0f9f-4aaa-bda0-3ee2ca45ecb0",
+        "e866bab8-34cb-4e3f-810e-5c2f6af041d3",
+        "8692e2e6-bb01-4378-8de0-8e22a745262f",
+        "a8b7c3f3-b266-4b91-9d58-19c857d8a5c3",
+        "5540e329-043d-4e31-9295-1483f4e3b64a",
+        "27435a8d-96bc-4124-95ac-a23211853fe9",
+        "2127f9a6-a011-40e4-9ee4-41a7702cbae0",
+        "4aa1711b-5f9e-4a97-8741-8177a5d647c0",
+        "ef96b299-3617-40ac-9a66-9bbf834a48b3",
+        "1600174d-0c85-4dc6-88cf-8c25ddda187f",
+        "96c8d121-681c-4313-a122-1b2eda38f2d6",
+        "0f84f063-9ad2-45e1-a30d-994b81c562e1",
+        "967b2f40-c10e-489d-94fa-e39f04b3e158",
+        "1af89df6-8831-4bef-947f-0318db066115",
+        "03486af7-558e-4cc3-a833-ec521b700aa1",
+        "eae56d18-6ed6-4bcf-9ae4-ddffcbf6566f",
+        "aaf3aa22-8dd8-4b6d-8745-0bf450df235b",
+        "b87cbb80-5241-4a83-ac29-7517a5efe07d",
+        "d82179f3-986b-431d-8a6e-c74f5295f924",
+        "bdc69726-fd5f-4dda-89f4-082760d848e5",
+        "baf74e12-f47f-4f8c-906f-f5d4a646b875",
+        "eb3c550b-e8f7-4e35-b1d5-5a100dcb4561",
+        "cace060a-0b1f-411d-812f-df1f4a28bfba",
+        "07ef2aa8-3ec8-4c91-8681-4236d1909333",
+        "38e4d521-bb5b-4b34-ab81-c917f81a1bc8",
+        "3eebdcb0-7c21-4329-88bd-b2206e8e6b76",
+        "2468650f-7bf2-436a-a258-bc41056e362f",
+        "d406ed15-b33f-48d2-90d3-4d01507ee790",
+        "d5d4b67b-2dc8-46fd-958c-ed76024a7c92",
+        "71821946-48b1-4e09-966d-d06d7c51db6b",
+        "d8c5c1d9-252b-4b12-8804-73adde7181a3",
+        "4bf3a716-6c19-4629-ba28-484cc36d00e9",
+        "978688ab-a187-465b-bafc-173981989b53",
+        "e34594ac-8722-4802-9aca-69bd5ca24c61",
+        "67c1b9ab-daf5-44b1-b5a3-ee4e2f4f448a",
+        "0c3e1b09-c8ff-4e79-8087-e2f69c9eeb1b",
+        "d30568f0-22c4-49e2-9939-c66c33f18997",
+        "651234f4-cd29-4ec3-8b35-82819f2e36b2",
+        "37a2712d-3a14-4752-8967-0ff293dcd4a6",
+        "5fd128a9-0d78-4208-ac84-75d04b6d6b13"
+      ],
+      "defaultLayout": {
+        "618f8d6d-e037-4b63-a648-c5762f3559de": {
+          "siteId": "d73f5445-2bb9-4b60-8e6a-6c09b09f9e01",
+          "row": 0
+        },
+        "ff595e2a-4e73-49aa-86ba-28caebb8fceb": {
+          "siteId": "d73f5445-2bb9-4b60-8e6a-6c09b09f9e01",
+          "row": 0
+        },
+        "c2ab7eb7-af98-4954-9b8a-676f517bd2ad": {
+          "siteId": "d73f5445-2bb9-4b60-8e6a-6c09b09f9e01",
+          "row": 0
+        },
+        "e1b6d176-930e-4715-9834-641d009ca736": {
+          "siteId": "d73f5445-2bb9-4b60-8e6a-6c09b09f9e01",
+          "row": 0
+        },
+        "11e7554a-65c7-4deb-a66c-5e87cf9eb67a": {
+          "siteId": "d73f5445-2bb9-4b60-8e6a-6c09b09f9e01",
+          "row": 0
+        },
+        "f2b9f888-0e77-4b90-acb4-200418cb0fee": {
+          "siteId": "d73f5445-2bb9-4b60-8e6a-6c09b09f9e01",
+          "row": 0
+        },
+        "f6a81942-0fc8-45e1-9e6e-6da0ff097cf3": {
+          "siteId": "d73f5445-2bb9-4b60-8e6a-6c09b09f9e01",
+          "row": 0
+        },
+        "f77534f5-194a-4e94-96be-14a46afd11eb": {
+          "siteId": "d73f5445-2bb9-4b60-8e6a-6c09b09f9e01",
+          "row": 0
+        },
+        "eb81d577-06d7-4ad2-93b1-9bd14acef495": {
+          "siteId": "d73f5445-2bb9-4b60-8e6a-6c09b09f9e01",
+          "row": 0
+        },
+        "433508c6-09da-4402-92b5-94c1645d18c8": {
+          "siteId": "d73f5445-2bb9-4b60-8e6a-6c09b09f9e01",
+          "row": 0
+        },
+        "61a49f93-bfdb-4a45-977a-a78d2cfb599f": {
+          "siteId": "d73f5445-2bb9-4b60-8e6a-6c09b09f9e01",
+          "row": 0
+        },
+        "8ffae9c5-c6e0-45c4-9164-3f03b1209f39": {
+          "siteId": "d73f5445-2bb9-4b60-8e6a-6c09b09f9e01",
+          "row": 0
+        },
+        "1b73e150-183d-4856-a3fc-298384dfdb6c": {
+          "siteId": "d73f5445-2bb9-4b60-8e6a-6c09b09f9e01",
+          "row": 0
+        },
+        "1bfe5298-a280-4520-b9f0-677061e2c6f0": {
+          "siteId": "d73f5445-2bb9-4b60-8e6a-6c09b09f9e01",
+          "row": 0
+        },
+        "u7m_100m": {
+          "siteId": "short_track",
+          "row": 0
+        },
+        "9bb3214f-d05f-4e44-bdd3-dcc37dc91cdf": {
+          "siteId": "short_track",
+          "row": 0
+        },
+        "b392729d-b087-456d-beb8-d9db2d90e927": {
+          "siteId": "short_track",
+          "row": 0
+        },
+        "2c13cd72-b352-4fd3-8304-9183a1c44d80": {
+          "siteId": "short_track",
+          "row": 0
+        },
+        "4a5aad2d-ac63-41e8-a2e3-fd10e57c40bc": {
+          "siteId": "short_track",
+          "row": 0
+        },
+        "0ae582f6-85e7-431c-8dfa-6ff98fb49439": {
+          "siteId": "short_track",
+          "row": 0
+        },
+        "4156dc02-2286-44d1-a462-f72f2c513f7b": {
+          "siteId": "short_track",
+          "row": 0
+        },
+        "b1ad8ec8-f3ad-4f39-b110-ae29a0b3c0d9": {
+          "siteId": "short_track",
+          "row": 0
+        },
+        "51eb1412-9c72-4ebd-ae3a-c613fd55ef01": {
+          "siteId": "short_track",
+          "row": 0
+        },
+        "deb4c759-8c46-46cc-b05e-54c697d522e6": {
+          "siteId": "short_track",
+          "row": 0
+        },
+        "62aebdfe-5f7f-4bbf-a633-500f93aa1435": {
+          "siteId": "short_track",
+          "row": 0
+        },
+        "ca842e86-3f23-4bbe-8961-34dc75507d72": {
+          "siteId": "short_track",
+          "row": 0
+        },
+        "664a1b12-fcf2-4675-8575-321fab198af7": {
+          "siteId": "short_track",
+          "row": 0
+        },
+        "d5643ade-ba3e-44c6-9624-9b466cf4043d": {
+          "siteId": "short_track",
+          "row": 0
+        },
+        "0d9e2a7c-dcd8-41e0-ae11-098a89aa479a": {
+          "siteId": "short_track",
+          "row": 1
+        },
+        "e0c1290e-9f0a-4d64-8dd7-37a54960fbbc": {
+          "siteId": "short_track",
+          "row": 1
+        },
+        "c4f2b2f9-2425-4c7a-a340-27b4258548d1": {
+          "siteId": "short_track",
+          "row": 1
+        },
+        "1052e2bd-b9cd-4e75-8b98-ce43ce95c49b": {
+          "siteId": "short_track",
+          "row": 1
+        },
+        "ad65e1b0-d537-484c-9487-312d58c67acc": {
+          "siteId": "short_track",
+          "row": 1
+        },
+        "5d2327c9-3ac0-4390-b830-72b2fac1a3a7": {
+          "siteId": "short_track",
+          "row": 1
+        },
+        "4c9f7abc-384f-4dea-a2a9-9bf9544f0a26": {
+          "siteId": "short_track",
+          "row": 1
+        },
+        "a7e36fe8-e7ab-4b5d-a813-d8b6bce1e332": {
+          "siteId": "short_track",
+          "row": 1
+        },
+        "c71af3d1-9c32-4524-bc51-53fc584c75f7": {
+          "siteId": "short_track",
+          "row": 1
+        },
+        "dccdb156-944d-4797-adbb-6631922ac46a": {
+          "siteId": "short_track",
+          "row": 1
+        },
+        "19594b37-2bc8-4d84-a9aa-76be4197d47b": {
+          "siteId": "short_track",
+          "row": 1
+        },
+        "1721d06a-0b94-47a7-89a2-afc1fb97b135": {
+          "siteId": "short_track",
+          "row": 1
+        },
+        "aeb8e990-6cd1-4a76-83a6-14e51c363ef0": {
+          "siteId": "short_track",
+          "row": 1
+        },
+        "47b7fff6-1584-4f46-9648-36f9f8277604": {
+          "siteId": "short_track",
+          "row": 1
+        },
+        "8fb93c13-7304-4388-8776-ae7f1c0d5e06": {
+          "siteId": "short_track",
+          "row": 1
+        },
+        "78f803b7-5503-414f-b8ed-20eb2adad42b": {
+          "siteId": "short_track",
+          "row": 1
+        },
+        "bb504d64-ca71-453e-b8d8-cd25992e336f": {
+          "siteId": "short_track",
+          "row": 1
+        },
+        "abce62c4-4b34-4636-b5d8-5cad2affe441": {
+          "siteId": "short_track",
+          "row": 1
+        },
+        "3afcab1b-7831-43f6-a58c-3831c538733b": {
+          "siteId": "short_track",
+          "row": 1
+        },
+        "d5f657cd-5407-4b9d-ae73-a6b387faabc0": {
+          "siteId": "short_track",
+          "row": 1
+        },
+        "dc6cafcc-20af-4a29-baf1-f86231dfe6c4": {
+          "siteId": "short_track",
+          "row": 1
+        },
+        "d93955c9-aa5e-43ed-923f-0534eae690b4": {
+          "siteId": "short_track",
+          "row": 1
+        },
+        "757144a4-c84d-4fd7-87b0-6855eee756bf": {
+          "siteId": "short_track",
+          "row": 1
+        },
+        "54f31af2-af0e-4b58-aea7-c4e777e3e068": {
+          "siteId": "short_track",
+          "row": 1
+        },
+        "f9c0367e-9fb5-4589-bed9-93ff63041883": {
+          "siteId": "short_track",
+          "row": 1
+        },
+        "5aafeda7-0e20-4322-bf78-4343df0e217d": {
+          "siteId": "short_track",
+          "row": 1
+        },
+        "be1726a0-d0b5-49b1-9a3c-ffd772de307a": {
+          "siteId": "short_track",
+          "row": 1
+        },
+        "3a8c2a7d-e6fc-4fa7-8d62-d19922428ccf": {
+          "siteId": "short_track",
+          "row": 1
+        },
+        "43a80951-12cc-486e-a31c-1a29d191a69c": {
+          "siteId": "lj_pit_1",
+          "row": 0
+        },
+        "e866bab8-34cb-4e3f-810e-5c2f6af041d3": {
+          "siteId": "lj_pit_1",
+          "row": 0
+        },
+        "27435a8d-96bc-4124-95ac-a23211853fe9": {
+          "siteId": "lj_pit_1",
+          "row": 0
+        },
+        "1600174d-0c85-4dc6-88cf-8c25ddda187f": {
+          "siteId": "lj_pit_1",
+          "row": 0
+        },
+        "186e1c51-b27e-494d-ae1f-91bdcca877b6": {
+          "siteId": "lj_pit_1",
+          "row": 0
+        },
+        "dc3a386a-984e-44c5-8342-e392fc6d260b": {
+          "siteId": "lj_pit_1",
+          "row": 0
+        },
+        "8692e2e6-bb01-4378-8de0-8e22a745262f": {
+          "siteId": "lj_pit_1",
+          "row": 0
+        },
+        "2127f9a6-a011-40e4-9ee4-41a7702cbae0": {
+          "siteId": "lj_pit_1",
+          "row": 0
+        },
+        "96c8d121-681c-4313-a122-1b2eda38f2d6": {
+          "siteId": "lj_pit_1",
+          "row": 0
+        },
+        "00f13f1d-68bc-4db7-b602-8b5f8ead869e": {
+          "siteId": "lj_pit_1",
+          "row": 0
+        },
+        "5f07b3d5-9ae6-4ba6-abeb-c40c18a3c9ff": {
+          "siteId": "e70e2d18-6134-48d7-99e5-3996e00208be",
+          "row": 0
+        },
+        "a8b7c3f3-b266-4b91-9d58-19c857d8a5c3": {
+          "siteId": "e70e2d18-6134-48d7-99e5-3996e00208be",
+          "row": 0
+        },
+        "4aa1711b-5f9e-4a97-8741-8177a5d647c0": {
+          "siteId": "e70e2d18-6134-48d7-99e5-3996e00208be",
+          "row": 0
+        },
+        "0f84f063-9ad2-45e1-a30d-994b81c562e1": {
+          "siteId": "e70e2d18-6134-48d7-99e5-3996e00208be",
+          "row": 0
+        },
+        "fbbaabcb-8f42-4c48-92f9-0893cdacce30": {
+          "siteId": "e70e2d18-6134-48d7-99e5-3996e00208be",
+          "row": 0
+        },
+        "5918d1fb-0f9f-4aaa-bda0-3ee2ca45ecb0": {
+          "siteId": "e70e2d18-6134-48d7-99e5-3996e00208be",
+          "row": 0
+        },
+        "5540e329-043d-4e31-9295-1483f4e3b64a": {
+          "siteId": "e70e2d18-6134-48d7-99e5-3996e00208be",
+          "row": 0
+        },
+        "ef96b299-3617-40ac-9a66-9bbf834a48b3": {
+          "siteId": "e70e2d18-6134-48d7-99e5-3996e00208be",
+          "row": 0
+        },
+        "5fd128a9-0d78-4208-ac84-75d04b6d6b13": {
+          "siteId": "7c117d82-f995-4458-b7c1-64baca091945",
+          "row": 0
+        },
+        "967b2f40-c10e-489d-94fa-e39f04b3e158": {
+          "siteId": "7c117d82-f995-4458-b7c1-64baca091945",
+          "row": 0
+        },
+        "eae56d18-6ed6-4bcf-9ae4-ddffcbf6566f": {
+          "siteId": "7c117d82-f995-4458-b7c1-64baca091945",
+          "row": 0
+        },
+        "d82179f3-986b-431d-8a6e-c74f5295f924": {
+          "siteId": "7c117d82-f995-4458-b7c1-64baca091945",
+          "row": 0
+        },
+        "eb3c550b-e8f7-4e35-b1d5-5a100dcb4561": {
+          "siteId": "7c117d82-f995-4458-b7c1-64baca091945",
+          "row": 0
+        },
+        "07ef2aa8-3ec8-4c91-8681-4236d1909333": {
+          "siteId": "7c117d82-f995-4458-b7c1-64baca091945",
+          "row": 0
+        },
+        "1af89df6-8831-4bef-947f-0318db066115": {
+          "siteId": "7c117d82-f995-4458-b7c1-64baca091945",
+          "row": 0
+        },
+        "aaf3aa22-8dd8-4b6d-8745-0bf450df235b": {
+          "siteId": "7c117d82-f995-4458-b7c1-64baca091945",
+          "row": 0
+        },
+        "baf74e12-f47f-4f8c-906f-f5d4a646b875": {
+          "siteId": "7c117d82-f995-4458-b7c1-64baca091945",
+          "row": 0
+        },
+        "cace060a-0b1f-411d-812f-df1f4a28bfba": {
+          "siteId": "7c117d82-f995-4458-b7c1-64baca091945",
+          "row": 0
+        },
+        "38e4d521-bb5b-4b34-ab81-c917f81a1bc8": {
+          "siteId": "7c117d82-f995-4458-b7c1-64baca091945",
+          "row": 0
+        },
+        "03486af7-558e-4cc3-a833-ec521b700aa1": {
+          "siteId": "7c117d82-f995-4458-b7c1-64baca091945",
+          "row": 0
+        },
+        "b87cbb80-5241-4a83-ac29-7517a5efe07d": {
+          "siteId": "7c117d82-f995-4458-b7c1-64baca091945",
+          "row": 0
+        },
+        "bdc69726-fd5f-4dda-89f4-082760d848e5": {
+          "siteId": "7c117d82-f995-4458-b7c1-64baca091945",
+          "row": 0
+        },
+        "3eebdcb0-7c21-4329-88bd-b2206e8e6b76": {
+          "siteId": "1639a2e8-aa35-49b8-bc28-d1d0ce39506f",
+          "row": 0
+        },
+        "2468650f-7bf2-436a-a258-bc41056e362f": {
+          "siteId": "1639a2e8-aa35-49b8-bc28-d1d0ce39506f",
+          "row": 0
+        },
+        "d5d4b67b-2dc8-46fd-958c-ed76024a7c92": {
+          "siteId": "1639a2e8-aa35-49b8-bc28-d1d0ce39506f",
+          "row": 0
+        },
+        "978688ab-a187-465b-bafc-173981989b53": {
+          "siteId": "1639a2e8-aa35-49b8-bc28-d1d0ce39506f",
+          "row": 0
+        },
+        "d8c5c1d9-252b-4b12-8804-73adde7181a3": {
+          "siteId": "1639a2e8-aa35-49b8-bc28-d1d0ce39506f",
+          "row": 0
+        },
+        "d406ed15-b33f-48d2-90d3-4d01507ee790": {
+          "siteId": "1639a2e8-aa35-49b8-bc28-d1d0ce39506f",
+          "row": 0
+        },
+        "71821946-48b1-4e09-966d-d06d7c51db6b": {
+          "siteId": "1639a2e8-aa35-49b8-bc28-d1d0ce39506f",
+          "row": 0
+        },
+        "4bf3a716-6c19-4629-ba28-484cc36d00e9": {
+          "siteId": "1639a2e8-aa35-49b8-bc28-d1d0ce39506f",
+          "row": 0
+        },
+        "e34594ac-8722-4802-9aca-69bd5ca24c61": {
+          "siteId": "51c36219-099c-494e-b15c-12367de3b13c",
+          "row": 0
+        },
+        "67c1b9ab-daf5-44b1-b5a3-ee4e2f4f448a": {
+          "siteId": "51c36219-099c-494e-b15c-12367de3b13c",
+          "row": 0
+        },
+        "d30568f0-22c4-49e2-9939-c66c33f18997": {
+          "siteId": "51c36219-099c-494e-b15c-12367de3b13c",
+          "row": 0
+        },
+        "37a2712d-3a14-4752-8967-0ff293dcd4a6": {
+          "siteId": "51c36219-099c-494e-b15c-12367de3b13c",
+          "row": 0
+        },
+        "651234f4-cd29-4ec3-8b35-82819f2e36b2": {
+          "siteId": "51c36219-099c-494e-b15c-12367de3b13c",
+          "row": 0
+        },
+        "0c3e1b09-c8ff-4e79-8087-e2f69c9eeb1b": {
+          "siteId": "51c36219-099c-494e-b15c-12367de3b13c",
+          "row": 0
+        }
+      },
+      "defaultRowOrder": [
+        "d73f5445-2bb9-4b60-8e6a-6c09b09f9e01::0",
+        "short_track::0",
+        "short_track::1",
+        "lj_pit_1::0",
+        "e70e2d18-6134-48d7-99e5-3996e00208be::0",
+        "discus_ring::0",
+        "discus_cage::0",
+        "7c117d82-f995-4458-b7c1-64baca091945::0",
+        "1639a2e8-aa35-49b8-bc28-d1d0ce39506f::0",
+        "51c36219-099c-494e-b15c-12367de3b13c::0",
+        "41839de0-e64e-47bb-95d6-a35a179ed296::0",
+        "faf6b24c-7842-4d1b-9ca9-85c3c92d5c42::0"
+      ],
+      "headerColor": "#ffd9d9"
+    },
+    {
+      "id": "1d1c923d-5225-4d48-aa94-a24cd7a9786e",
+      "name": "Programme 2",
+      "eventIds": [
+        "7a6cac6e-7994-4d2c-b238-df02f6051d36",
+        "e2e5f9fc-e4ce-4ff6-9425-ef593eecaf04",
+        "bc83059d-5bf1-4848-b923-a37cacf27ac3",
+        "cf78c00e-fbe7-4952-b055-61860f2d6598",
+        "bff6ac70-854f-4a06-9986-4371dfc05d84",
+        "07f81724-f9fc-439a-89b6-c987367a1e33",
+        "5b0bed29-8647-450b-8026-07a45a0e8223",
+        "acaa6606-1b61-47a7-a13d-853d7dec7aab",
+        "146f9b22-303e-48c6-a7c3-ca3088725e24",
+        "67c86636-23b5-472d-abae-3d5825e9b702",
+        "3741ad3b-cb08-4297-990a-25ced27f24f5",
+        "7bbe03a0-251c-4d1b-9075-c75968d59254",
+        "2e0ac064-3083-4a5a-a1c5-df077c022aa9",
+        "f6bce247-1602-45d7-89c9-8ae4de74aaca",
+        "9e8946ca-b185-46eb-acd3-e11638b576df",
+        "2f5f5a4d-193b-43af-85ee-c9a7bec7bc49",
+        "e4a10000-282f-4c48-9eae-bc7d6c0b86ec",
+        "a17cda71-a240-4276-bd86-bf9e2e8dd226",
+        "60881e2a-b4c9-4383-b58e-6db3ee01d79a",
+        "2fb8df6d-4d7e-4722-a3bc-0089aea88284",
+        "b576ca74-1d48-4b0f-a124-d17c0f17ae40",
+        "4d1c3469-824c-49c1-aeb4-6643268d054a",
+        "1ce81e7c-49ca-497f-8bd1-91a8d2c9c279",
+        "ef3e94b3-3d13-4627-aa1b-ba3a58e7545e",
+        "1929de2b-f07d-40c6-9dc5-25b5167c1da2",
+        "f8f0d3c3-c32f-46e8-a454-0b1b465257ec",
+        "0a7031db-4283-47ce-915b-96acfbf7acb0",
+        "7e8cb206-f7f8-4be6-9877-b4c83edd60d6",
+        "d5952273-3827-4352-aedb-7a4e37dd7793",
+        "fb5b2216-f094-4b1e-b5de-ead448abc6ac",
+        "0bee3942-2d58-4a27-b846-71845af5df9e",
+        "77e68f32-49b8-4d71-8110-11f3594bce87",
+        "5cb27c1f-30fb-4a1f-b289-fe893edb2408",
+        "d1c14d2f-a91a-4ba3-aa43-3ed1a9c7f7e8",
+        "6825aa6f-4a22-4fce-8451-3b867bf8b893",
+        "387a88ca-9bad-49a8-9247-166b8edff283",
+        "93f70add-e68d-493f-a29e-97b435a427a7",
+        "b36cdade-e688-49fc-bde8-baf6d6569bc2",
+        "e6af76e7-aeb6-4a64-bfea-54245ce05bd3",
+        "efaff252-b915-4fbf-ae2a-a1856cf80f73",
+        "b60520db-8c5b-4ae9-a378-00961a0134e3",
+        "3bd04fe6-14ba-404a-8bf4-b56264e507bd",
+        "b3c4cd69-4415-405b-90bf-ecd125d441cb",
+        "f700df51-6f39-40f4-8249-1a08473dc789",
+        "1501e6e6-9200-4683-9bd8-7c49eb0fae51",
+        "c1287211-a2f7-4875-9a37-cf7463355fa8",
+        "31b39c5e-6894-44d4-a3de-c1ac50587668",
+        "eab7eada-d5a0-47a2-8bb4-d71b93064891",
+        "e5807e44-d398-4f3f-82b1-65ee343c1d75",
+        "7af00441-13ba-4390-9537-ec7bfcf9b1e9",
+        "09f06030-55d0-4ea9-bd1d-4cf2f7f8bba2",
+        "b29ac397-9b89-4122-be98-ab9919322f71",
+        "1da3b59e-a71c-4efc-824f-00683c2bb01c",
+        "23ae48cf-0e5c-46fa-8c15-9a609fc4724f",
+        "b2ccdb56-494f-48ba-8c0f-ffeb596e74c1",
+        "1a8712d3-a7a7-4f9e-9e84-2f183712ec50",
+        "1a37d005-bd63-49c8-88d3-cb7a904d7f61",
+        "5506d0c4-3b52-4eec-93de-a48aa07ef987",
+        "78fa2100-8b23-402b-99a4-3c5cf255a767",
+        "fcaa63ee-6c5e-4b91-8df8-d077d4163b19",
+        "4b533e44-4969-4bf8-b0a5-cbc0c8708991",
+        "74ecfa48-68e7-471f-8f1d-40ee42914a65",
+        "498a85a8-7de4-4cf0-86a2-8cf6cfbcc400",
+        "72040646-4392-46f2-8b5f-0693eb8b12c3",
+        "cde5a01d-76d8-43a1-ad57-7ea640005652",
+        "de433c62-83af-45d1-9d2f-3400751fcbf0",
+        "0bb45872-d21a-4c47-90f0-cf13fca75a3e",
+        "99001ba4-38b5-4729-b807-8c17d5230095",
+        "ca2191be-8b39-4731-a744-30bc829281cd",
+        "09fdfb6e-0153-4b59-a215-ef1e77dfa264",
+        "196af8e2-52f5-4da1-99dd-63bedd4dead7",
+        "f058422f-5018-44e2-b47a-3f09098ae973",
+        "90015141-4ea6-4aa3-b4bc-2dee6b5331d4",
+        "fcac9c77-8a45-4b0b-944d-18253155a3a9",
+        "b1e24247-fb73-48f6-8f3d-06d3a34aee01",
+        "a1c64aaa-d433-4050-b3f7-96c0ff368567",
+        "d9de8a1d-cd37-49e3-a829-fb394a3341ae",
+        "63dde4b3-4dff-4ff7-8507-9be6db3e94e6",
+        "b0477a20-a2cf-487e-bac9-c0377a19f3f4",
+        "cd5e2946-ddc3-42bc-bbfe-fa922a816b76",
+        "b0776a44-76fe-4739-b5ab-3bc02b77574f",
+        "c4cf40ae-eb52-4551-81d1-cf70b60e997c",
+        "50ef7857-9bbd-466a-b944-0317ed2b8b66",
+        "fbc09b46-87a7-4da3-839b-cf0982d0948c",
+        "5c5e6f5d-e2b1-41f9-9228-6b4f2cec0b6f",
+        "27427100-717e-4e9e-8575-130e194d2294",
+        "902f037b-7f1c-456f-bd70-4c6886cbab82",
+        "20a2c3f5-a0a7-4811-893a-8e3b93106efa",
+        "ce13b2d5-bbfe-4daf-9676-2e7733bd45be",
+        "dee6705b-aed2-43ae-b7eb-48d52b897938",
+        "9eeab138-42f5-4771-a624-3f0ca55d30b0",
+        "66211bef-14a5-49fe-9586-7c6f93f6599a",
+        "5f805473-26f4-457b-b3cb-b96fceeee589",
+        "ade0024d-bc74-44aa-baf4-208532657418",
+        "451f415b-97df-4271-930f-2bd19350ae3d",
+        "fa77aa9c-0ebe-43b7-85b4-af2fd5c696b4",
+        "38595e96-c81e-4e93-bbef-4109f1c68574",
+        "4e45ffff-4b3b-4ad5-9f72-523527df0887",
+        "3dd7546e-bd45-485e-8041-3a94fd0c42dc",
+        "5608218c-f8e5-4bc4-b414-14b152f1a282",
+        "4f6eae5a-7556-464e-91c1-abfa195abd82",
+        "30760013-3027-4e4a-91d9-7b54851901cc",
+        "8cf1033c-3a06-475b-b9ba-cf23ee40d15d",
+        "fe57f66c-9077-46d6-8164-c8c41a5affa3"
+      ],
+      "defaultLayout": {
+        "7a6cac6e-7994-4d2c-b238-df02f6051d36": {
+          "siteId": "d73f5445-2bb9-4b60-8e6a-6c09b09f9e01",
+          "row": 2
+        },
+        "e2e5f9fc-e4ce-4ff6-9425-ef593eecaf04": {
+          "siteId": "d73f5445-2bb9-4b60-8e6a-6c09b09f9e01",
+          "row": 2
+        },
+        "bc83059d-5bf1-4848-b923-a37cacf27ac3": {
+          "siteId": "d73f5445-2bb9-4b60-8e6a-6c09b09f9e01",
+          "row": 2
+        },
+        "cf78c00e-fbe7-4952-b055-61860f2d6598": {
+          "siteId": "d73f5445-2bb9-4b60-8e6a-6c09b09f9e01",
+          "row": 2
+        },
+        "07f81724-f9fc-439a-89b6-c987367a1e33": {
+          "siteId": "d73f5445-2bb9-4b60-8e6a-6c09b09f9e01",
+          "row": 2
+        },
+        "bff6ac70-854f-4a06-9986-4371dfc05d84": {
+          "siteId": "d73f5445-2bb9-4b60-8e6a-6c09b09f9e01",
+          "row": 2
+        },
+        "5b0bed29-8647-450b-8026-07a45a0e8223": {
+          "siteId": "d73f5445-2bb9-4b60-8e6a-6c09b09f9e01",
+          "row": 2
+        },
+        "acaa6606-1b61-47a7-a13d-853d7dec7aab": {
+          "siteId": "d73f5445-2bb9-4b60-8e6a-6c09b09f9e01",
+          "row": 2
+        },
+        "67c86636-23b5-472d-abae-3d5825e9b702": {
+          "siteId": "d73f5445-2bb9-4b60-8e6a-6c09b09f9e01",
+          "row": 2
+        },
+        "7bbe03a0-251c-4d1b-9075-c75968d59254": {
+          "siteId": "d73f5445-2bb9-4b60-8e6a-6c09b09f9e01",
+          "row": 2
+        },
+        "f6bce247-1602-45d7-89c9-8ae4de74aaca": {
+          "siteId": "d73f5445-2bb9-4b60-8e6a-6c09b09f9e01",
+          "row": 2
+        },
+        "2f5f5a4d-193b-43af-85ee-c9a7bec7bc49": {
+          "siteId": "d73f5445-2bb9-4b60-8e6a-6c09b09f9e01",
+          "row": 2
+        },
+        "a17cda71-a240-4276-bd86-bf9e2e8dd226": {
+          "siteId": "d73f5445-2bb9-4b60-8e6a-6c09b09f9e01",
+          "row": 2
+        },
+        "146f9b22-303e-48c6-a7c3-ca3088725e24": {
+          "siteId": "d73f5445-2bb9-4b60-8e6a-6c09b09f9e01",
+          "row": 2
+        },
+        "3741ad3b-cb08-4297-990a-25ced27f24f5": {
+          "siteId": "d73f5445-2bb9-4b60-8e6a-6c09b09f9e01",
+          "row": 2
+        },
+        "2e0ac064-3083-4a5a-a1c5-df077c022aa9": {
+          "siteId": "d73f5445-2bb9-4b60-8e6a-6c09b09f9e01",
+          "row": 2
+        },
+        "9e8946ca-b185-46eb-acd3-e11638b576df": {
+          "siteId": "d73f5445-2bb9-4b60-8e6a-6c09b09f9e01",
+          "row": 2
+        },
+        "e4a10000-282f-4c48-9eae-bc7d6c0b86ec": {
+          "siteId": "d73f5445-2bb9-4b60-8e6a-6c09b09f9e01",
+          "row": 2
+        },
+        "1ce81e7c-49ca-497f-8bd1-91a8d2c9c279": {
+          "siteId": "d73f5445-2bb9-4b60-8e6a-6c09b09f9e01",
+          "row": 0
+        },
+        "ef3e94b3-3d13-4627-aa1b-ba3a58e7545e": {
+          "siteId": "d73f5445-2bb9-4b60-8e6a-6c09b09f9e01",
+          "row": 0
+        },
+        "1929de2b-f07d-40c6-9dc5-25b5167c1da2": {
+          "siteId": "d73f5445-2bb9-4b60-8e6a-6c09b09f9e01",
+          "row": 0
+        },
+        "f8f0d3c3-c32f-46e8-a454-0b1b465257ec": {
+          "siteId": "d73f5445-2bb9-4b60-8e6a-6c09b09f9e01",
+          "row": 0
+        },
+        "0a7031db-4283-47ce-915b-96acfbf7acb0": {
+          "siteId": "d73f5445-2bb9-4b60-8e6a-6c09b09f9e01",
+          "row": 0
+        },
+        "7e8cb206-f7f8-4be6-9877-b4c83edd60d6": {
+          "siteId": "d73f5445-2bb9-4b60-8e6a-6c09b09f9e01",
+          "row": 0
+        },
+        "d5952273-3827-4352-aedb-7a4e37dd7793": {
+          "siteId": "d73f5445-2bb9-4b60-8e6a-6c09b09f9e01",
+          "row": 0
+        },
+        "fb5b2216-f094-4b1e-b5de-ead448abc6ac": {
+          "siteId": "d73f5445-2bb9-4b60-8e6a-6c09b09f9e01",
+          "row": 0
+        },
+        "0bee3942-2d58-4a27-b846-71845af5df9e": {
+          "siteId": "d73f5445-2bb9-4b60-8e6a-6c09b09f9e01",
+          "row": 0
+        },
+        "77e68f32-49b8-4d71-8110-11f3594bce87": {
+          "siteId": "d73f5445-2bb9-4b60-8e6a-6c09b09f9e01",
+          "row": 0
+        },
+        "5cb27c1f-30fb-4a1f-b289-fe893edb2408": {
+          "siteId": "d73f5445-2bb9-4b60-8e6a-6c09b09f9e01",
+          "row": 0
+        },
+        "d1c14d2f-a91a-4ba3-aa43-3ed1a9c7f7e8": {
+          "siteId": "d73f5445-2bb9-4b60-8e6a-6c09b09f9e01",
+          "row": 0
+        },
+        "6825aa6f-4a22-4fce-8451-3b867bf8b893": {
+          "siteId": "d73f5445-2bb9-4b60-8e6a-6c09b09f9e01",
+          "row": 0
+        },
+        "387a88ca-9bad-49a8-9247-166b8edff283": {
+          "siteId": "d73f5445-2bb9-4b60-8e6a-6c09b09f9e01",
+          "row": 0
+        },
+        "93f70add-e68d-493f-a29e-97b435a427a7": {
+          "siteId": "d73f5445-2bb9-4b60-8e6a-6c09b09f9e01",
+          "row": 0
+        },
+        "b36cdade-e688-49fc-bde8-baf6d6569bc2": {
+          "siteId": "d73f5445-2bb9-4b60-8e6a-6c09b09f9e01",
+          "row": 0
+        },
+        "e6af76e7-aeb6-4a64-bfea-54245ce05bd3": {
+          "siteId": "d73f5445-2bb9-4b60-8e6a-6c09b09f9e01",
+          "row": 0
+        },
+        "efaff252-b915-4fbf-ae2a-a1856cf80f73": {
+          "siteId": "d73f5445-2bb9-4b60-8e6a-6c09b09f9e01",
+          "row": 0
+        },
+        "b60520db-8c5b-4ae9-a378-00961a0134e3": {
+          "siteId": "d73f5445-2bb9-4b60-8e6a-6c09b09f9e01",
+          "row": 0
+        },
+        "3bd04fe6-14ba-404a-8bf4-b56264e507bd": {
+          "siteId": "d73f5445-2bb9-4b60-8e6a-6c09b09f9e01",
+          "row": 0
+        },
+        "b3c4cd69-4415-405b-90bf-ecd125d441cb": {
+          "siteId": "d73f5445-2bb9-4b60-8e6a-6c09b09f9e01",
+          "row": 0
+        },
+        "f700df51-6f39-40f4-8249-1a08473dc789": {
+          "siteId": "d73f5445-2bb9-4b60-8e6a-6c09b09f9e01",
+          "row": 0
+        },
+        "1501e6e6-9200-4683-9bd8-7c49eb0fae51": {
+          "siteId": "d73f5445-2bb9-4b60-8e6a-6c09b09f9e01",
+          "row": 0
+        },
+        "c1287211-a2f7-4875-9a37-cf7463355fa8": {
+          "siteId": "d73f5445-2bb9-4b60-8e6a-6c09b09f9e01",
+          "row": 0
+        },
+        "60881e2a-b4c9-4383-b58e-6db3ee01d79a": {
+          "siteId": "d73f5445-2bb9-4b60-8e6a-6c09b09f9e01",
+          "row": 0
+        },
+        "2fb8df6d-4d7e-4722-a3bc-0089aea88284": {
+          "siteId": "d73f5445-2bb9-4b60-8e6a-6c09b09f9e01",
+          "row": 0
+        },
+        "4d1c3469-824c-49c1-aeb4-6643268d054a": {
+          "siteId": "d73f5445-2bb9-4b60-8e6a-6c09b09f9e01",
+          "row": 0
+        },
+        "b576ca74-1d48-4b0f-a124-d17c0f17ae40": {
+          "siteId": "d73f5445-2bb9-4b60-8e6a-6c09b09f9e01",
+          "row": 0
+        },
+        "31b39c5e-6894-44d4-a3de-c1ac50587668": {
+          "siteId": "d73f5445-2bb9-4b60-8e6a-6c09b09f9e01",
+          "row": 1
+        },
+        "eab7eada-d5a0-47a2-8bb4-d71b93064891": {
+          "siteId": "d73f5445-2bb9-4b60-8e6a-6c09b09f9e01",
+          "row": 1
+        },
+        "e5807e44-d398-4f3f-82b1-65ee343c1d75": {
+          "siteId": "d73f5445-2bb9-4b60-8e6a-6c09b09f9e01",
+          "row": 1
+        },
+        "7af00441-13ba-4390-9537-ec7bfcf9b1e9": {
+          "siteId": "d73f5445-2bb9-4b60-8e6a-6c09b09f9e01",
+          "row": 1
+        },
+        "09f06030-55d0-4ea9-bd1d-4cf2f7f8bba2": {
+          "siteId": "d73f5445-2bb9-4b60-8e6a-6c09b09f9e01",
+          "row": 1
+        },
+        "b29ac397-9b89-4122-be98-ab9919322f71": {
+          "siteId": "d73f5445-2bb9-4b60-8e6a-6c09b09f9e01",
+          "row": 1
+        },
+        "1da3b59e-a71c-4efc-824f-00683c2bb01c": {
+          "siteId": "d73f5445-2bb9-4b60-8e6a-6c09b09f9e01",
+          "row": 1
+        },
+        "23ae48cf-0e5c-46fa-8c15-9a609fc4724f": {
+          "siteId": "d73f5445-2bb9-4b60-8e6a-6c09b09f9e01",
+          "row": 1
+        },
+        "b2ccdb56-494f-48ba-8c0f-ffeb596e74c1": {
+          "siteId": "d73f5445-2bb9-4b60-8e6a-6c09b09f9e01",
+          "row": 1
+        },
+        "1a8712d3-a7a7-4f9e-9e84-2f183712ec50": {
+          "siteId": "d73f5445-2bb9-4b60-8e6a-6c09b09f9e01",
+          "row": 1
+        },
+        "1a37d005-bd63-49c8-88d3-cb7a904d7f61": {
+          "siteId": "d73f5445-2bb9-4b60-8e6a-6c09b09f9e01",
+          "row": 1
+        },
+        "5506d0c4-3b52-4eec-93de-a48aa07ef987": {
+          "siteId": "d73f5445-2bb9-4b60-8e6a-6c09b09f9e01",
+          "row": 1
+        },
+        "78fa2100-8b23-402b-99a4-3c5cf255a767": {
+          "siteId": "d73f5445-2bb9-4b60-8e6a-6c09b09f9e01",
+          "row": 1
+        },
+        "fcaa63ee-6c5e-4b91-8df8-d077d4163b19": {
+          "siteId": "d73f5445-2bb9-4b60-8e6a-6c09b09f9e01",
+          "row": 1
+        },
+        "4b533e44-4969-4bf8-b0a5-cbc0c8708991": {
+          "siteId": "lj_pit_1",
+          "row": 0
+        },
+        "498a85a8-7de4-4cf0-86a2-8cf6cfbcc400": {
+          "siteId": "lj_pit_1",
+          "row": 0
+        },
+        "cde5a01d-76d8-43a1-ad57-7ea640005652": {
+          "siteId": "lj_pit_1",
+          "row": 0
+        },
+        "99001ba4-38b5-4729-b807-8c17d5230095": {
+          "siteId": "lj_pit_1",
+          "row": 0
+        },
+        "ca2191be-8b39-4731-a744-30bc829281cd": {
+          "siteId": "lj_pit_1",
+          "row": 0
+        },
+        "74ecfa48-68e7-471f-8f1d-40ee42914a65": {
+          "siteId": "lj_pit_1",
+          "row": 0
+        },
+        "72040646-4392-46f2-8b5f-0693eb8b12c3": {
+          "siteId": "lj_pit_1",
+          "row": 0
+        },
+        "de433c62-83af-45d1-9d2f-3400751fcbf0": {
+          "siteId": "lj_pit_1",
+          "row": 0
+        },
+        "0bb45872-d21a-4c47-90f0-cf13fca75a3e": {
+          "siteId": "lj_pit_1",
+          "row": 0
+        },
+        "09fdfb6e-0153-4b59-a215-ef1e77dfa264": {
+          "siteId": "lj_pit_1",
+          "row": 0
+        },
+        "196af8e2-52f5-4da1-99dd-63bedd4dead7": {
+          "siteId": "41839de0-e64e-47bb-95d6-a35a179ed296",
+          "row": 0
+        },
+        "fcac9c77-8a45-4b0b-944d-18253155a3a9": {
+          "siteId": "41839de0-e64e-47bb-95d6-a35a179ed296",
+          "row": 0
+        },
+        "b1e24247-fb73-48f6-8f3d-06d3a34aee01": {
+          "siteId": "41839de0-e64e-47bb-95d6-a35a179ed296",
+          "row": 0
+        },
+        "d9de8a1d-cd37-49e3-a829-fb394a3341ae": {
+          "siteId": "41839de0-e64e-47bb-95d6-a35a179ed296",
+          "row": 0
+        },
+        "cd5e2946-ddc3-42bc-bbfe-fa922a816b76": {
+          "siteId": "faf6b24c-7842-4d1b-9ca9-85c3c92d5c42",
+          "row": 0
+        },
+        "f058422f-5018-44e2-b47a-3f09098ae973": {
+          "siteId": "faf6b24c-7842-4d1b-9ca9-85c3c92d5c42",
+          "row": 0
+        },
+        "a1c64aaa-d433-4050-b3f7-96c0ff368567": {
+          "siteId": "faf6b24c-7842-4d1b-9ca9-85c3c92d5c42",
+          "row": 0
+        },
+        "b0477a20-a2cf-487e-bac9-c0377a19f3f4": {
+          "siteId": "faf6b24c-7842-4d1b-9ca9-85c3c92d5c42",
+          "row": 0
+        },
+        "90015141-4ea6-4aa3-b4bc-2dee6b5331d4": {
+          "siteId": "faf6b24c-7842-4d1b-9ca9-85c3c92d5c42",
+          "row": 0
+        },
+        "63dde4b3-4dff-4ff7-8507-9be6db3e94e6": {
+          "siteId": "faf6b24c-7842-4d1b-9ca9-85c3c92d5c42",
+          "row": 0
+        },
+        "ce13b2d5-bbfe-4daf-9676-2e7733bd45be": {
+          "siteId": "7c117d82-f995-4458-b7c1-64baca091945",
+          "row": 0
+        },
+        "b0776a44-76fe-4739-b5ab-3bc02b77574f": {
+          "siteId": "7c117d82-f995-4458-b7c1-64baca091945",
+          "row": 0
+        },
+        "50ef7857-9bbd-466a-b944-0317ed2b8b66": {
+          "siteId": "7c117d82-f995-4458-b7c1-64baca091945",
+          "row": 0
+        },
+        "5c5e6f5d-e2b1-41f9-9228-6b4f2cec0b6f": {
+          "siteId": "7c117d82-f995-4458-b7c1-64baca091945",
+          "row": 0
+        },
+        "902f037b-7f1c-456f-bd70-4c6886cbab82": {
+          "siteId": "7c117d82-f995-4458-b7c1-64baca091945",
+          "row": 0
+        },
+        "dee6705b-aed2-43ae-b7eb-48d52b897938": {
+          "siteId": "7c117d82-f995-4458-b7c1-64baca091945",
+          "row": 0
+        },
+        "c4cf40ae-eb52-4551-81d1-cf70b60e997c": {
+          "siteId": "7c117d82-f995-4458-b7c1-64baca091945",
+          "row": 0
+        },
+        "fbc09b46-87a7-4da3-839b-cf0982d0948c": {
+          "siteId": "7c117d82-f995-4458-b7c1-64baca091945",
+          "row": 0
+        },
+        "27427100-717e-4e9e-8575-130e194d2294": {
+          "siteId": "7c117d82-f995-4458-b7c1-64baca091945",
+          "row": 0
+        },
+        "20a2c3f5-a0a7-4811-893a-8e3b93106efa": {
+          "siteId": "7c117d82-f995-4458-b7c1-64baca091945",
+          "row": 0
+        },
+        "9eeab138-42f5-4771-a624-3f0ca55d30b0": {
+          "siteId": "discus_ring",
+          "row": 0
+        },
+        "66211bef-14a5-49fe-9586-7c6f93f6599a": {
+          "siteId": "discus_ring",
+          "row": 0
+        },
+        "5f805473-26f4-457b-b3cb-b96fceeee589": {
+          "siteId": "discus_ring",
+          "row": 0
+        },
+        "ade0024d-bc74-44aa-baf4-208532657418": {
+          "siteId": "discus_ring",
+          "row": 0
+        },
+        "451f415b-97df-4271-930f-2bd19350ae3d": {
+          "siteId": "discus_ring",
+          "row": 0
+        },
+        "fa77aa9c-0ebe-43b7-85b4-af2fd5c696b4": {
+          "siteId": "discus_ring",
+          "row": 0
+        },
+        "4e45ffff-4b3b-4ad5-9f72-523527df0887": {
+          "siteId": "51c36219-099c-494e-b15c-12367de3b13c",
+          "row": 0
+        },
+        "38595e96-c81e-4e93-bbef-4109f1c68574": {
+          "siteId": "51c36219-099c-494e-b15c-12367de3b13c",
+          "row": 0
+        },
+        "3dd7546e-bd45-485e-8041-3a94fd0c42dc": {
+          "siteId": "51c36219-099c-494e-b15c-12367de3b13c",
+          "row": 0
+        },
+        "5608218c-f8e5-4bc4-b414-14b152f1a282": {
+          "siteId": "51c36219-099c-494e-b15c-12367de3b13c",
+          "row": 0
+        },
+        "fe57f66c-9077-46d6-8164-c8c41a5affa3": {
+          "siteId": "51c36219-099c-494e-b15c-12367de3b13c",
+          "row": 0
+        },
+        "8cf1033c-3a06-475b-b9ba-cf23ee40d15d": {
+          "siteId": "51c36219-099c-494e-b15c-12367de3b13c",
+          "row": 0
+        },
+        "30760013-3027-4e4a-91d9-7b54851901cc": {
+          "siteId": "51c36219-099c-494e-b15c-12367de3b13c",
+          "row": 0
+        },
+        "4f6eae5a-7556-464e-91c1-abfa195abd82": {
+          "siteId": "51c36219-099c-494e-b15c-12367de3b13c",
+          "row": 0
+        }
+      },
+      "defaultRowOrder": [
+        "short_track::0",
+        "d73f5445-2bb9-4b60-8e6a-6c09b09f9e01::2",
+        "d73f5445-2bb9-4b60-8e6a-6c09b09f9e01::0",
+        "d73f5445-2bb9-4b60-8e6a-6c09b09f9e01::1",
+        "lj_pit_1::0",
+        "e70e2d18-6134-48d7-99e5-3996e00208be::0",
+        "41839de0-e64e-47bb-95d6-a35a179ed296::0",
+        "faf6b24c-7842-4d1b-9ca9-85c3c92d5c42::0",
+        "7c117d82-f995-4458-b7c1-64baca091945::0",
+        "discus_ring::0",
+        "discus_cage::0",
+        "51c36219-099c-494e-b15c-12367de3b13c::0",
+        "1639a2e8-aa35-49b8-bc28-d1d0ce39506f::0"
+      ],
+      "headerColor": "#d9ffd9"
+    },
+    {
+      "id": "4cfa9385-480a-42ff-a1a9-5435001a4925",
+      "name": "Programme 3",
+      "eventIds": [
+        "65769498-838e-416f-8d53-13dad700633c",
+        "9fe8a80b-91c8-4a7c-9f8e-e43ea28084c8",
+        "9a7e64cc-b828-40ed-82bb-45401c9dae33",
+        "4f4abaee-2fc6-4e21-afb6-b5a197916864",
+        "1eeab699-3094-4752-89d0-ba6043f4ae48",
+        "e10eabc6-6c7d-47cb-b0aa-33a8cd0a6e3d",
+        "fd35642b-c74c-4986-8d4b-33e823d241d8",
+        "ce23e864-5f6e-4e01-8a3f-0d0813cec727",
+        "e7872c9c-8ec8-4ae2-94fa-9ebe3dbd7401",
+        "4ec24187-eb6e-459a-998f-48b4cbe3d08a",
+        "924e4f56-cbe8-4a43-b273-4eeb7ac83ea9",
+        "71cd948d-ed2a-4ece-aa35-8ac7c626bb9b",
+        "12801924-9b10-49b7-b0f0-1f76e2bb1be6",
+        "7fc5cbb2-2b23-494b-9350-40e14112b6cc",
+        "3dd4a174-0a99-4c6c-88a1-20c403038911",
+        "e951818b-2a80-4b2e-a126-2d05487a7798",
+        "01667bf5-a590-469c-8904-d614ee59a1bb",
+        "66e6b5f5-d958-45d5-b7c7-27f4319a678d",
+        "3de8c6b3-9eaf-4f5d-bbef-ea4e370c5193",
+        "2737a4f3-ebde-4641-975b-50c175511796",
+        "ca0ec53d-2761-46e6-be2f-2d0400d5f200",
+        "24fa2cb8-6d11-4712-b732-0aea771cdc82",
+        "948f229f-27f6-483f-ac64-8166ed2f0d51",
+        "e324b5c4-8d34-4395-b6d0-d5f615cc4a5b",
+        "ba38fb97-f7ac-481c-a48e-a4d47e656957",
+        "09a9acd8-443c-4f1b-bb1f-54ce7f931536",
+        "c5dafa07-4302-4b50-b697-48224fa87efb",
+        "73133b21-e16c-4a57-ac71-04a16494748b",
+        "a231f161-bde9-4298-8b7a-2a1afd9d1083",
+        "b8881a72-cf6f-489a-8658-471fdc0cf463",
+        "6efe30ef-2304-4a1e-bb12-ff1892c723c9",
+        "494bbbf4-c1e1-4421-80c5-c3eae0bd4585",
+        "54ce0dfc-9b20-4316-b7ee-b647f1a63caa",
+        "62492a83-361d-41d6-ba44-bdaa44501838",
+        "7fe9934e-cb0b-428a-9382-96c307d913a4",
+        "2ef0fe6b-1033-426b-a6b7-70be083de8fe",
+        "c42417e9-254f-47a8-aca1-05736f965688",
+        "9bc4c348-70fb-4539-a24a-67da49e82d2d",
+        "ce92421c-f47b-49de-9907-4172925ca06a",
+        "5746459c-fba5-4538-ac49-3e44614aea61",
+        "16d35dca-37b7-45c5-9514-93f96dd63a7a",
+        "e0df0447-a146-40c0-aaee-8469aef6ffea",
+        "04b8a5d8-f801-4fdb-ac05-b46e6dd3662e",
+        "8eacac9a-fc17-4f6e-9ce8-d47cdc4c42c1",
+        "7337229c-db35-43f1-a7d3-09a7cc089e5b",
+        "7081a385-09e4-4b86-892d-cabe60cc74a7",
+        "d4836b3e-7b6d-4360-a73c-61f14a91006c",
+        "c5e30787-5e61-4b18-bceb-105808b1ded0",
+        "09a6629a-cddb-4332-a600-0e5c3ade329d",
+        "06dbdae6-2bee-4869-ac8e-4cb5fc2e5b1b",
+        "18a6804b-1e08-440e-af0e-18a68e9a893a",
+        "3b9c61fe-6226-44f0-b211-89cce636b5ab",
+        "53f62870-f2d7-4323-ac48-8d168e3c101b",
+        "43b98308-79fe-4e70-ad49-5dc0cbfd4dac",
+        "181cca40-866f-4d90-a05f-e49c470b9b84",
+        "18be2b26-3199-4525-94f5-9d42765c88ea",
+        "787d94c4-a22e-42a5-9556-53a5399b2cbd",
+        "440d9bce-009c-4b3e-8062-3bd43c2a50b1",
+        "2705cab5-f7ab-4da4-a591-b36eab8fe548",
+        "4f52c275-6f55-472f-acfe-cf6758544191",
+        "218a0759-c77f-4893-a678-6fd44af88b4e",
+        "7ad03c66-f167-49f0-bfc1-3a3073f29573",
+        "4b21bca7-4ce6-4130-bebf-9fe9f2799378",
+        "f39bdda5-5c7a-4c20-b17d-295e804894e2",
+        "07386096-f0b4-4372-841d-eff73349d952",
+        "3c7c115c-33b4-4381-8ae3-e582f9556f48",
+        "c8d62371-0457-4f91-a5ee-f24f5245cd0a",
+        "65933a52-b245-44f2-b64c-5390a0e70b40",
+        "7834cbc9-e385-48bd-a322-d19ea4eb91ac",
+        "7774b6be-7ef0-401e-87d3-5f4a0e737f95",
+        "431037cb-9df9-4248-b452-477c7fd4309c",
+        "3b597724-3b47-47cb-b1d4-1ef2bf8f342f",
+        "24fb14d3-e433-4e07-b090-b2d255aeba3a",
+        "f954bc36-d9ab-4e52-93bb-bbd62bb870de",
+        "a92e4cbc-ea74-4b28-a127-69e83c4adab5",
+        "b72903ff-f774-4c52-80ae-a24ae00aaa03",
+        "65ced29f-1d99-4c8c-90bb-56bcbfe14d0f",
+        "f8add69a-7783-461f-b9cd-37e4c97e5f34",
+        "7efe9dfe-5d00-4afb-bb0c-52a576bf978f",
+        "51a90ced-5949-4294-aa86-73a47a516556",
+        "d7fc1950-351e-455f-b080-ab13d01b307f",
+        "19816c4a-d1b9-4238-9300-993baef64412",
+        "f5dcb0af-417d-4170-8afa-164df0b512bb",
+        "0aec7d2f-de62-4c53-9577-1584a0242322",
+        "c4fa7016-d3f5-4ed5-8727-734f2dac55ee",
+        "493834bd-63b1-4fcf-8b33-bb70cbe2058d",
+        "94f14260-96af-4938-9c4a-39d34e63f579",
+        "67efa64c-9463-4588-9ae5-39c4c8a74bb6",
+        "514e9c36-15ff-46ec-940d-5c4e23847f14",
+        "32deebb4-72ce-4a31-84d4-29a054ee21e4",
+        "7b0fa061-0ada-470e-b072-0c25532f32ef",
+        "dc584a28-0324-4294-aad3-ffd699158ee6",
+        "4d5688dc-a067-4008-8c85-7f954d554961",
+        "8f76d283-81d1-4eaf-9788-48f4bf6610c9",
+        "30d314ab-097c-41e2-ba54-54d02c540c08",
+        "42e868e7-8118-40f1-babd-1a6007851cd6",
+        "96c58d2d-095e-46d7-a5f0-3f4659f3e46c",
+        "0f01b821-62b7-4544-b966-1e483c40b537",
+        "36a2f965-c77a-4c8f-a8a0-0dd635e2fb5c",
+        "ba3e6c92-8cce-44fa-8018-4c9189d87b5a",
+        "7320337e-e619-4612-86e3-49c77e9a769a",
+        "d168b95c-7f65-4137-8508-86a889f9124e",
+        "1dccd67b-1bef-44df-b101-06f098e3e8fb",
+        "69eb9d1b-a3a1-4593-9e5b-adc870e1cee2",
+        "6b022404-d2b3-4474-b43a-d280efc0e5b7",
+        "393d6e3a-423d-4868-b04c-52dffe81650d",
+        "653f33dc-1018-4b3e-9935-e154125f8149",
+        "49e644eb-64dc-44d1-8161-ddb760d2ab9a",
+        "cd68e6ba-9a56-4f62-8b3b-df754dba7c39",
+        "75463c0c-accb-4352-90b5-37629d42bcde",
+        "edd6eb8c-b2aa-41ad-9ba7-1364e2ad0441",
+        "0e5f7a43-997f-40fa-b761-f43522cae627",
+        "bb491322-d152-41c8-b4b1-62be31e7a8f0",
+        "6709df40-e04a-48ef-aa19-17d7c1fad3bb",
+        "b03ede4d-abe4-418d-b804-8d4029f91525",
+        "803c85df-0b86-484b-885a-08a34c30b957",
+        "05f7be9a-f3a6-4718-b91e-c27660836544",
+        "8c42b6e5-0893-4b46-8e59-58c92c142eac"
+      ],
+      "defaultLayout": {
+        "65769498-838e-416f-8d53-13dad700633c": {
+          "siteId": "short_track",
+          "row": 0
+        },
+        "9fe8a80b-91c8-4a7c-9f8e-e43ea28084c8": {
+          "siteId": "short_track",
+          "row": 0
+        },
+        "9a7e64cc-b828-40ed-82bb-45401c9dae33": {
+          "siteId": "short_track",
+          "row": 0
+        },
+        "4f4abaee-2fc6-4e21-afb6-b5a197916864": {
+          "siteId": "short_track",
+          "row": 0
+        },
+        "1eeab699-3094-4752-89d0-ba6043f4ae48": {
+          "siteId": "short_track",
+          "row": 0
+        },
+        "e10eabc6-6c7d-47cb-b0aa-33a8cd0a6e3d": {
+          "siteId": "short_track",
+          "row": 0
+        },
+        "fd35642b-c74c-4986-8d4b-33e823d241d8": {
+          "siteId": "short_track",
+          "row": 0
+        },
+        "ce23e864-5f6e-4e01-8a3f-0d0813cec727": {
+          "siteId": "short_track",
+          "row": 0
+        },
+        "e7872c9c-8ec8-4ae2-94fa-9ebe3dbd7401": {
+          "siteId": "short_track",
+          "row": 0
+        },
+        "4ec24187-eb6e-459a-998f-48b4cbe3d08a": {
+          "siteId": "short_track",
+          "row": 0
+        },
+        "924e4f56-cbe8-4a43-b273-4eeb7ac83ea9": {
+          "siteId": "short_track",
+          "row": 0
+        },
+        "71cd948d-ed2a-4ece-aa35-8ac7c626bb9b": {
+          "siteId": "short_track",
+          "row": 0
+        },
+        "12801924-9b10-49b7-b0f0-1f76e2bb1be6": {
+          "siteId": "short_track",
+          "row": 0
+        },
+        "7fc5cbb2-2b23-494b-9350-40e14112b6cc": {
+          "siteId": "short_track",
+          "row": 0
+        },
+        "3dd4a174-0a99-4c6c-88a1-20c403038911": {
+          "siteId": "short_track",
+          "row": 0
+        },
+        "e951818b-2a80-4b2e-a126-2d05487a7798": {
+          "siteId": "short_track",
+          "row": 0
+        },
+        "01667bf5-a590-469c-8904-d614ee59a1bb": {
+          "siteId": "short_track",
+          "row": 0
+        },
+        "3de8c6b3-9eaf-4f5d-bbef-ea4e370c5193": {
+          "siteId": "short_track",
+          "row": 0
+        },
+        "ca0ec53d-2761-46e6-be2f-2d0400d5f200": {
+          "siteId": "short_track",
+          "row": 0
+        },
+        "66e6b5f5-d958-45d5-b7c7-27f4319a678d": {
+          "siteId": "short_track",
+          "row": 0
+        },
+        "2737a4f3-ebde-4641-975b-50c175511796": {
+          "siteId": "short_track",
+          "row": 0
+        },
+        "24fa2cb8-6d11-4712-b732-0aea771cdc82": {
+          "siteId": "short_track",
+          "row": 0
+        },
+        "948f229f-27f6-483f-ac64-8166ed2f0d51": {
+          "siteId": "short_track",
+          "row": 0
+        },
+        "e324b5c4-8d34-4395-b6d0-d5f615cc4a5b": {
+          "siteId": "short_track",
+          "row": 0
+        },
+        "ba38fb97-f7ac-481c-a48e-a4d47e656957": {
+          "siteId": "short_track",
+          "row": 0
+        },
+        "09a9acd8-443c-4f1b-bb1f-54ce7f931536": {
+          "siteId": "short_track",
+          "row": 0
+        },
+        "c5dafa07-4302-4b50-b697-48224fa87efb": {
+          "siteId": "short_track",
+          "row": 0
+        },
+        "73133b21-e16c-4a57-ac71-04a16494748b": {
+          "siteId": "short_track",
+          "row": 0
+        },
+        "7fe9934e-cb0b-428a-9382-96c307d913a4": {
+          "siteId": "d73f5445-2bb9-4b60-8e6a-6c09b09f9e01",
+          "row": 1
+        },
+        "2ef0fe6b-1033-426b-a6b7-70be083de8fe": {
+          "siteId": "d73f5445-2bb9-4b60-8e6a-6c09b09f9e01",
+          "row": 1
+        },
+        "9bc4c348-70fb-4539-a24a-67da49e82d2d": {
+          "siteId": "d73f5445-2bb9-4b60-8e6a-6c09b09f9e01",
+          "row": 1
+        },
+        "c42417e9-254f-47a8-aca1-05736f965688": {
+          "siteId": "d73f5445-2bb9-4b60-8e6a-6c09b09f9e01",
+          "row": 1
+        },
+        "a231f161-bde9-4298-8b7a-2a1afd9d1083": {
+          "siteId": "d73f5445-2bb9-4b60-8e6a-6c09b09f9e01",
+          "row": 1
+        },
+        "b8881a72-cf6f-489a-8658-471fdc0cf463": {
+          "siteId": "d73f5445-2bb9-4b60-8e6a-6c09b09f9e01",
+          "row": 1
+        },
+        "494bbbf4-c1e1-4421-80c5-c3eae0bd4585": {
+          "siteId": "d73f5445-2bb9-4b60-8e6a-6c09b09f9e01",
+          "row": 1
+        },
+        "62492a83-361d-41d6-ba44-bdaa44501838": {
+          "siteId": "d73f5445-2bb9-4b60-8e6a-6c09b09f9e01",
+          "row": 1
+        },
+        "6efe30ef-2304-4a1e-bb12-ff1892c723c9": {
+          "siteId": "d73f5445-2bb9-4b60-8e6a-6c09b09f9e01",
+          "row": 1
+        },
+        "54ce0dfc-9b20-4316-b7ee-b647f1a63caa": {
+          "siteId": "d73f5445-2bb9-4b60-8e6a-6c09b09f9e01",
+          "row": 1
+        },
+        "ce92421c-f47b-49de-9907-4172925ca06a": {
+          "siteId": "d73f5445-2bb9-4b60-8e6a-6c09b09f9e01",
+          "row": 0
+        },
+        "5746459c-fba5-4538-ac49-3e44614aea61": {
+          "siteId": "d73f5445-2bb9-4b60-8e6a-6c09b09f9e01",
+          "row": 0
+        },
+        "e0df0447-a146-40c0-aaee-8469aef6ffea": {
+          "siteId": "d73f5445-2bb9-4b60-8e6a-6c09b09f9e01",
+          "row": 0
+        },
+        "8eacac9a-fc17-4f6e-9ce8-d47cdc4c42c1": {
+          "siteId": "d73f5445-2bb9-4b60-8e6a-6c09b09f9e01",
+          "row": 0
+        },
+        "7081a385-09e4-4b86-892d-cabe60cc74a7": {
+          "siteId": "d73f5445-2bb9-4b60-8e6a-6c09b09f9e01",
+          "row": 0
+        },
+        "c5e30787-5e61-4b18-bceb-105808b1ded0": {
+          "siteId": "d73f5445-2bb9-4b60-8e6a-6c09b09f9e01",
+          "row": 0
+        },
+        "d4836b3e-7b6d-4360-a73c-61f14a91006c": {
+          "siteId": "d73f5445-2bb9-4b60-8e6a-6c09b09f9e01",
+          "row": 0
+        },
+        "7337229c-db35-43f1-a7d3-09a7cc089e5b": {
+          "siteId": "d73f5445-2bb9-4b60-8e6a-6c09b09f9e01",
+          "row": 0
+        },
+        "04b8a5d8-f801-4fdb-ac05-b46e6dd3662e": {
+          "siteId": "d73f5445-2bb9-4b60-8e6a-6c09b09f9e01",
+          "row": 0
+        },
+        "16d35dca-37b7-45c5-9514-93f96dd63a7a": {
+          "siteId": "d73f5445-2bb9-4b60-8e6a-6c09b09f9e01",
+          "row": 0
+        },
+        "09a6629a-cddb-4332-a600-0e5c3ade329d": {
+          "siteId": "d73f5445-2bb9-4b60-8e6a-6c09b09f9e01",
+          "row": 0
+        },
+        "06dbdae6-2bee-4869-ac8e-4cb5fc2e5b1b": {
+          "siteId": "d73f5445-2bb9-4b60-8e6a-6c09b09f9e01",
+          "row": 0
+        },
+        "3b9c61fe-6226-44f0-b211-89cce636b5ab": {
+          "siteId": "d73f5445-2bb9-4b60-8e6a-6c09b09f9e01",
+          "row": 0
+        },
+        "43b98308-79fe-4e70-ad49-5dc0cbfd4dac": {
+          "siteId": "d73f5445-2bb9-4b60-8e6a-6c09b09f9e01",
+          "row": 0
+        },
+        "18be2b26-3199-4525-94f5-9d42765c88ea": {
+          "siteId": "d73f5445-2bb9-4b60-8e6a-6c09b09f9e01",
+          "row": 0
+        },
+        "440d9bce-009c-4b3e-8062-3bd43c2a50b1": {
+          "siteId": "d73f5445-2bb9-4b60-8e6a-6c09b09f9e01",
+          "row": 0
+        },
+        "4f52c275-6f55-472f-acfe-cf6758544191": {
+          "siteId": "d73f5445-2bb9-4b60-8e6a-6c09b09f9e01",
+          "row": 0
+        },
+        "7ad03c66-f167-49f0-bfc1-3a3073f29573": {
+          "siteId": "d73f5445-2bb9-4b60-8e6a-6c09b09f9e01",
+          "row": 0
+        },
+        "18a6804b-1e08-440e-af0e-18a68e9a893a": {
+          "siteId": "d73f5445-2bb9-4b60-8e6a-6c09b09f9e01",
+          "row": 0
+        },
+        "53f62870-f2d7-4323-ac48-8d168e3c101b": {
+          "siteId": "d73f5445-2bb9-4b60-8e6a-6c09b09f9e01",
+          "row": 0
+        },
+        "181cca40-866f-4d90-a05f-e49c470b9b84": {
+          "siteId": "d73f5445-2bb9-4b60-8e6a-6c09b09f9e01",
+          "row": 0
+        },
+        "787d94c4-a22e-42a5-9556-53a5399b2cbd": {
+          "siteId": "d73f5445-2bb9-4b60-8e6a-6c09b09f9e01",
+          "row": 0
+        },
+        "2705cab5-f7ab-4da4-a591-b36eab8fe548": {
+          "siteId": "d73f5445-2bb9-4b60-8e6a-6c09b09f9e01",
+          "row": 0
+        },
+        "218a0759-c77f-4893-a678-6fd44af88b4e": {
+          "siteId": "d73f5445-2bb9-4b60-8e6a-6c09b09f9e01",
+          "row": 0
+        },
+        "1dccd67b-1bef-44df-b101-06f098e3e8fb": {
+          "siteId": "d73f5445-2bb9-4b60-8e6a-6c09b09f9e01",
+          "row": 0
+        },
+        "6b022404-d2b3-4474-b43a-d280efc0e5b7": {
+          "siteId": "d73f5445-2bb9-4b60-8e6a-6c09b09f9e01",
+          "row": 0
+        },
+        "69eb9d1b-a3a1-4593-9e5b-adc870e1cee2": {
+          "siteId": "d73f5445-2bb9-4b60-8e6a-6c09b09f9e01",
+          "row": 0
+        },
+        "393d6e3a-423d-4868-b04c-52dffe81650d": {
+          "siteId": "d73f5445-2bb9-4b60-8e6a-6c09b09f9e01",
+          "row": 0
+        },
+        "653f33dc-1018-4b3e-9935-e154125f8149": {
+          "siteId": "d73f5445-2bb9-4b60-8e6a-6c09b09f9e01",
+          "row": 2
+        },
+        "49e644eb-64dc-44d1-8161-ddb760d2ab9a": {
+          "siteId": "d73f5445-2bb9-4b60-8e6a-6c09b09f9e01",
+          "row": 2
+        },
+        "75463c0c-accb-4352-90b5-37629d42bcde": {
+          "siteId": "d73f5445-2bb9-4b60-8e6a-6c09b09f9e01",
+          "row": 2
+        },
+        "cd68e6ba-9a56-4f62-8b3b-df754dba7c39": {
+          "siteId": "d73f5445-2bb9-4b60-8e6a-6c09b09f9e01",
+          "row": 2
+        },
+        "edd6eb8c-b2aa-41ad-9ba7-1364e2ad0441": {
+          "siteId": "d73f5445-2bb9-4b60-8e6a-6c09b09f9e01",
+          "row": 2
+        },
+        "0e5f7a43-997f-40fa-b761-f43522cae627": {
+          "siteId": "d73f5445-2bb9-4b60-8e6a-6c09b09f9e01",
+          "row": 2
+        },
+        "4b21bca7-4ce6-4130-bebf-9fe9f2799378": {
+          "siteId": "d73f5445-2bb9-4b60-8e6a-6c09b09f9e01",
+          "row": 2
+        },
+        "07386096-f0b4-4372-841d-eff73349d952": {
+          "siteId": "d73f5445-2bb9-4b60-8e6a-6c09b09f9e01",
+          "row": 2
+        },
+        "f39bdda5-5c7a-4c20-b17d-295e804894e2": {
+          "siteId": "d73f5445-2bb9-4b60-8e6a-6c09b09f9e01",
+          "row": 2
+        },
+        "3c7c115c-33b4-4381-8ae3-e582f9556f48": {
+          "siteId": "d73f5445-2bb9-4b60-8e6a-6c09b09f9e01",
+          "row": 2
+        },
+        "c8d62371-0457-4f91-a5ee-f24f5245cd0a": {
+          "siteId": "e70e2d18-6134-48d7-99e5-3996e00208be",
+          "row": 0
+        },
+        "7774b6be-7ef0-401e-87d3-5f4a0e737f95": {
+          "siteId": "e70e2d18-6134-48d7-99e5-3996e00208be",
+          "row": 0
+        },
+        "3b597724-3b47-47cb-b1d4-1ef2bf8f342f": {
+          "siteId": "e70e2d18-6134-48d7-99e5-3996e00208be",
+          "row": 0
+        },
+        "7834cbc9-e385-48bd-a322-d19ea4eb91ac": {
+          "siteId": "e70e2d18-6134-48d7-99e5-3996e00208be",
+          "row": 0
+        },
+        "431037cb-9df9-4248-b452-477c7fd4309c": {
+          "siteId": "e70e2d18-6134-48d7-99e5-3996e00208be",
+          "row": 0
+        },
+        "65933a52-b245-44f2-b64c-5390a0e70b40": {
+          "siteId": "e70e2d18-6134-48d7-99e5-3996e00208be",
+          "row": 0
+        },
+        "a92e4cbc-ea74-4b28-a127-69e83c4adab5": {
+          "siteId": "faf6b24c-7842-4d1b-9ca9-85c3c92d5c42",
+          "row": 0
+        },
+        "7efe9dfe-5d00-4afb-bb0c-52a576bf978f": {
+          "siteId": "faf6b24c-7842-4d1b-9ca9-85c3c92d5c42",
+          "row": 0
+        },
+        "f954bc36-d9ab-4e52-93bb-bbd62bb870de": {
+          "siteId": "faf6b24c-7842-4d1b-9ca9-85c3c92d5c42",
+          "row": 0
+        },
+        "f8add69a-7783-461f-b9cd-37e4c97e5f34": {
+          "siteId": "faf6b24c-7842-4d1b-9ca9-85c3c92d5c42",
+          "row": 0
+        },
+        "24fb14d3-e433-4e07-b090-b2d255aeba3a": {
+          "siteId": "faf6b24c-7842-4d1b-9ca9-85c3c92d5c42",
+          "row": 0
+        },
+        "65ced29f-1d99-4c8c-90bb-56bcbfe14d0f": {
+          "siteId": "faf6b24c-7842-4d1b-9ca9-85c3c92d5c42",
+          "row": 0
+        },
+        "51a90ced-5949-4294-aa86-73a47a516556": {
+          "siteId": "faf6b24c-7842-4d1b-9ca9-85c3c92d5c42",
+          "row": 0
+        },
+        "b72903ff-f774-4c52-80ae-a24ae00aaa03": {
+          "siteId": "faf6b24c-7842-4d1b-9ca9-85c3c92d5c42",
+          "row": 0
+        },
+        "d7fc1950-351e-455f-b080-ab13d01b307f": {
+          "siteId": "7c117d82-f995-4458-b7c1-64baca091945",
+          "row": 0
+        },
+        "19816c4a-d1b9-4238-9300-993baef64412": {
+          "siteId": "7c117d82-f995-4458-b7c1-64baca091945",
+          "row": 0
+        },
+        "f5dcb0af-417d-4170-8afa-164df0b512bb": {
+          "siteId": "7c117d82-f995-4458-b7c1-64baca091945",
+          "row": 0
+        },
+        "0aec7d2f-de62-4c53-9577-1584a0242322": {
+          "siteId": "7c117d82-f995-4458-b7c1-64baca091945",
+          "row": 0
+        },
+        "c4fa7016-d3f5-4ed5-8727-734f2dac55ee": {
+          "siteId": "discus_ring",
+          "row": 0
+        },
+        "493834bd-63b1-4fcf-8b33-bb70cbe2058d": {
+          "siteId": "discus_ring",
+          "row": 0
+        },
+        "94f14260-96af-4938-9c4a-39d34e63f579": {
+          "siteId": "discus_ring",
+          "row": 0
+        },
+        "67efa64c-9463-4588-9ae5-39c4c8a74bb6": {
+          "siteId": "discus_ring",
+          "row": 0
+        },
+        "514e9c36-15ff-46ec-940d-5c4e23847f14": {
+          "siteId": "discus_ring",
+          "row": 0
+        },
+        "32deebb4-72ce-4a31-84d4-29a054ee21e4": {
+          "siteId": "discus_ring",
+          "row": 0
+        },
+        "7b0fa061-0ada-470e-b072-0c25532f32ef": {
+          "siteId": "discus_ring",
+          "row": 0
+        },
+        "dc584a28-0324-4294-aad3-ffd699158ee6": {
+          "siteId": "discus_ring",
+          "row": 0
+        },
+        "4d5688dc-a067-4008-8c85-7f954d554961": {
+          "siteId": "discus_ring",
+          "row": 0
+        },
+        "8f76d283-81d1-4eaf-9788-48f4bf6610c9": {
+          "siteId": "discus_ring",
+          "row": 0
+        },
+        "30d314ab-097c-41e2-ba54-54d02c540c08": {
+          "siteId": "discus_cage",
+          "row": 0
+        },
+        "42e868e7-8118-40f1-babd-1a6007851cd6": {
+          "siteId": "discus_cage",
+          "row": 0
+        },
+        "96c58d2d-095e-46d7-a5f0-3f4659f3e46c": {
+          "siteId": "discus_cage",
+          "row": 0
+        },
+        "0f01b821-62b7-4544-b966-1e483c40b537": {
+          "siteId": "discus_cage",
+          "row": 0
+        },
+        "36a2f965-c77a-4c8f-a8a0-0dd635e2fb5c": {
+          "siteId": "discus_cage",
+          "row": 0
+        },
+        "ba3e6c92-8cce-44fa-8018-4c9189d87b5a": {
+          "siteId": "discus_cage",
+          "row": 0
+        },
+        "7320337e-e619-4612-86e3-49c77e9a769a": {
+          "siteId": "discus_cage",
+          "row": 0
+        },
+        "d168b95c-7f65-4137-8508-86a889f9124e": {
+          "siteId": "discus_cage",
+          "row": 0
+        },
+        "bb491322-d152-41c8-b4b1-62be31e7a8f0": {
+          "siteId": "51c36219-099c-494e-b15c-12367de3b13c",
+          "row": 0
+        },
+        "6709df40-e04a-48ef-aa19-17d7c1fad3bb": {
+          "siteId": "51c36219-099c-494e-b15c-12367de3b13c",
+          "row": 0
+        },
+        "b03ede4d-abe4-418d-b804-8d4029f91525": {
+          "siteId": "51c36219-099c-494e-b15c-12367de3b13c",
+          "row": 0
+        },
+        "803c85df-0b86-484b-885a-08a34c30b957": {
+          "siteId": "51c36219-099c-494e-b15c-12367de3b13c",
+          "row": 0
+        },
+        "05f7be9a-f3a6-4718-b91e-c27660836544": {
+          "siteId": "51c36219-099c-494e-b15c-12367de3b13c",
+          "row": 0
+        },
+        "8c42b6e5-0893-4b46-8e59-58c92c142eac": {
+          "siteId": "51c36219-099c-494e-b15c-12367de3b13c",
+          "row": 0
+        }
+      },
+      "defaultRowOrder": [
+        "short_track::0",
+        "d73f5445-2bb9-4b60-8e6a-6c09b09f9e01::1",
+        "d73f5445-2bb9-4b60-8e6a-6c09b09f9e01::0",
+        "d73f5445-2bb9-4b60-8e6a-6c09b09f9e01::2",
+        "lj_pit_1::0",
+        "e70e2d18-6134-48d7-99e5-3996e00208be::0",
+        "faf6b24c-7842-4d1b-9ca9-85c3c92d5c42::0",
+        "7c117d82-f995-4458-b7c1-64baca091945::0",
+        "discus_ring::0",
+        "discus_cage::0",
+        "51c36219-099c-494e-b15c-12367de3b13c::0",
+        "1639a2e8-aa35-49b8-bc28-d1d0ce39506f::0",
+        "41839de0-e64e-47bb-95d6-a35a179ed296::0"
+      ],
+      "headerColor": "#d9d9ff"
+    }
+  ],
+  "schedulingRules": {
+    "firstToSecondCallSeconds": 60,
+    "secondCallEscalationSeconds": 90,
+    "defaultEnduranceCooldownMinutes": 10,
+    "agePriorityWeight": 10,
+    "durationWeight": 5,
+    "sequencingHints": [],
+    "maxHints": 4
+  }
+}

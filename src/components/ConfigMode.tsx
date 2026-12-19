@@ -2,9 +2,9 @@ import { useMemo, useRef, useState } from 'react';
 import type {
   AgeGroup,
   ClubConfig,
+  ClubRole,
   EventCategory,
   EventDefinition,
-  KeyPosition,
   Programme,
   Site,
 } from '../types/config';
@@ -16,10 +16,11 @@ import {
 } from '../config/folderAccess';
 import { planCascadeDelete, type DeletableSection } from '../config/cascadeDelete';
 import { CollapsibleCard } from './CollapsibleCard';
+import { SitePriorityList } from './SitePriorityList';
 
 type ConfigTab =
   | 'club'
-  | 'keyPositions'
+  | 'roles'
   | 'ageGroups'
   | 'sites'
   | 'eventCategories'
@@ -30,7 +31,7 @@ type ConfigTab =
 
 const TABS: { id: ConfigTab; label: string }[] = [
   { id: 'club', label: 'Club' },
-  { id: 'keyPositions', label: 'Key Positions' },
+  { id: 'roles', label: 'Roles' },
   { id: 'ageGroups', label: 'Age Groups' },
   { id: 'sites', label: 'Sites' },
   { id: 'eventCategories', label: 'Categories' },
@@ -73,24 +74,60 @@ interface CommaListInputProps {
 }
 
 function CommaListInput({ value, placeholder, onChange }: CommaListInputProps) {
-  const [raw, setRaw] = useState(() => joinList(value));
+  const [text, setText] = useState('');
+  const items = value ?? [];
+
+  function addItem() {
+    const trimmed = text.trim();
+    if (!trimmed) return;
+    if (!items.includes(trimmed)) {
+      onChange([...items, trimmed]);
+    }
+    setText('');
+  }
+
+  function removeItem(idx: number) {
+    const next = items.filter((_, i) => i !== idx);
+    onChange(next.length ? next : undefined);
+  }
 
   return (
-    <input
-      type="text"
-      placeholder={placeholder}
-      value={raw}
-      onChange={(e) => {
-        const text = e.target.value;
-        setRaw(text);
-        const list = splitList(text);
-        onChange(list.length ? list : undefined);
-      }}
-      onBlur={() => {
-        const list = splitList(raw);
-        setRaw(joinList(list));
-      }}
-    />
+    <div className="chip-input-wrap">
+      {items.length > 0 && (
+        <div className="chip-list">
+          {items.map((item, idx) => (
+            <span key={`${item}-${idx}`} className="chip">
+              {item}
+              <button
+                type="button"
+                className="chip-remove"
+                aria-label={`Remove ${item}`}
+                onClick={() => removeItem(idx)}
+              >
+                ×
+              </button>
+            </span>
+          ))}
+        </div>
+      )}
+      <div className="chip-add-row">
+        <input
+          type="text"
+          placeholder={placeholder}
+          value={text}
+          onChange={(e) => setText(e.target.value)}
+          onKeyDown={(e) => {
+            if (e.key === 'Enter') {
+              e.preventDefault();
+              addItem();
+            }
+          }}
+        />
+        <button type="button" className="small" onClick={addItem} disabled={!text.trim()}>
+          Add
+        </button>
+      </div>
+    </div>
   );
 }
 
@@ -116,7 +153,15 @@ export function ConfigMode({
   const [statusMessage, setStatusMessage] = useState<string | null>(null);
   const [expandedItemKey, setExpandedItemKey] = useState<string | null>(null);
   const [draggedAgeGroupIdx, setDraggedAgeGroupIdx] = useState<number | null>(null);
+  const [dragOverAgeGroupId, setDragOverAgeGroupId] = useState<string | null>(null);
   const [draggedCategoryIdx, setDraggedCategoryIdx] = useState<number | null>(null);
+  const [dragOverCategoryId, setDragOverCategoryId] = useState<string | null>(null);
+  const [draggedItem, setDraggedItem] = useState<{ section: string; id: string } | null>(null);
+  const [showResetConfirm, setShowResetConfirm] = useState(false);
+  const [duplicateSourceEvent, setDuplicateSourceEvent] = useState<EventDefinition | null>(null);
+  const [duplicateTargetAgIds, setDuplicateTargetAgIds] = useState<string[]>([]);
+  const [eventGroupBy, setEventGroupBy] = useState<'category' | 'ageGroup'>('category');
+  const [expandedEventGroups, setExpandedEventGroups] = useState<Record<string, boolean>>({});
   const [pendingDelete, setPendingDelete] = useState<{
     section: DeletableSection;
     id: string;
@@ -220,7 +265,7 @@ export function ConfigMode({
 
   function handleExport() {
     const text = tab === 'json' ? jsonText : JSON.stringify(draft, null, 2);
-    const filename = `${(draft.club.shortCode || 'club').toLowerCase()}-config.json`;
+    const filename = `${(draft.club.code || 'club').toLowerCase()}-config.json`;
     const blob = new Blob([text], { type: 'application/json' });
     const url = URL.createObjectURL(blob);
     const link = document.createElement('a');
@@ -251,14 +296,27 @@ export function ConfigMode({
     event.target.value = '';
   }
 
+  function moveById<T extends { id: string }>(list: T[], fromId: string, toId: string): T[] {
+    if (fromId === toId) return list;
+    const fromIdx = list.findIndex((item) => item.id === fromId);
+    const toIdx = list.findIndex((item) => item.id === toId);
+    if (fromIdx === -1 || toIdx === -1) return list;
+    const next = list.slice();
+    const [moved] = next.splice(fromIdx, 1);
+    next.splice(toIdx, 0, moved);
+    return next;
+  }
+
   function handleReset() {
-    if (!window.confirm('Reset configuration back to the built-in sample config?')) {
-      return;
-    }
+    setShowResetConfirm(true);
+  }
+
+  function confirmReset() {
     onReset();
     setDraft(SAMPLE_CONFIG);
     setJsonText(JSON.stringify(SAMPLE_CONFIG, null, 2));
     setStatusMessage('Reset to sample config.');
+    setShowResetConfirm(false);
   }
 
   function fieldError(path: string): string | undefined {
@@ -329,7 +387,6 @@ export function ConfigMode({
           </button>
           <button
             type="button"
-            className="primary"
             disabled={!validation.valid || !isDirty}
             onClick={handleSave}
           >
@@ -375,11 +432,11 @@ export function ConfigMode({
                   <span>Short Code</span>
                   <input
                     type="text"
-                    value={draft.club.shortCode}
+                    value={draft.club.code}
                     onChange={(e) =>
                       updateDraft((p) => ({
                         ...p,
-                        club: { ...p.club, shortCode: e.target.value },
+                        club: { ...p.club, code: e.target.value },
                       }))
                     }
                   />
@@ -590,18 +647,21 @@ export function ConfigMode({
             </div>
           )}
 
-          {tab === 'keyPositions' && (
-            <div className="form-section">
+          {tab === 'roles' && (
+            <div className="form-section" onDragOver={(e) => e.preventDefault()}>
               <div className="section-bar">
-                <h2>Key Positions</h2>
+                <div>
+                  <h2>Roles</h2>
+                  <p className="field-hint">Drag rows (⋮⋮) to reorder.</p>
+                </div>
                 <button
                   type="button"
                   onClick={() => {
                     const newId = generateId();
                     updateDraft((p) => ({
                       ...p,
-                      keyPositions: [
-                        ...p.keyPositions,
+                      roles: [
+                        ...p.roles,
                         {
                           id: newId,
                           title: '',
@@ -609,37 +669,60 @@ export function ConfigMode({
                         },
                       ],
                     }));
-                    setExpandedItemKey(`keyPositions:${newId}`);
+                    setExpandedItemKey(`roles:${newId}`);
                   }}
                 >
-                  + Add Position
+                  + Add Role
                 </button>
               </div>
-              {draft.keyPositions.map((pos, idx) => {
-                const updatePos = (patch: Partial<KeyPosition>) =>
+              {draft.roles.map((pos, idx) => {
+                const updatePos = (patch: Partial<ClubRole>) =>
                   updateDraft((p) => ({
                     ...p,
-                    keyPositions: p.keyPositions.map((item, i) =>
+                    roles: p.roles.map((item, i) =>
                       i === idx ? { ...item, ...patch } : item,
                     ),
                   }));
-                const itemKey = `keyPositions:${pos.id}`;
+                const itemKey = `roles:${pos.id}`;
                 const isExpanded = expandedItemKey === itemKey;
                 const hasPosError = Boolean(
-                  fieldError(`keyPositions[${idx}].title`) ||
-                    fieldError(`keyPositions[${idx}].name`),
+                  fieldError(`roles[${idx}].title`) ||
+                    fieldError(`roles[${idx}].name`),
                 );
                 return (
+                  <div
+                    key={pos.id}
+                    onDragOver={(e) => e.preventDefault()}
+                    onDragEnter={() => {
+                      if (
+                        draggedItem?.section === 'roles' &&
+                        draggedItem.id !== pos.id
+                      ) {
+                        updateDraft((p) => ({
+                          ...p,
+                          roles: moveById(p.roles, draggedItem.id, pos.id),
+                        }));
+                      }
+                    }}
+                    onDrop={() => setDraggedItem(null)}
+                    className={`${
+                      draggedItem?.section === 'roles' && draggedItem.id === pos.id
+                        ? 'dragging'
+                        : ''
+                    }`}
+                  >
                   <CollapsibleCard
-                    key={idx}
-                    title={pos.title || '(Untitled position)'}
+                    title={`⋮⋮ ${pos.title || '(Untitled role)'}`}
                     subtitle={pos.name || 'No person assigned'}
                     isExpanded={isExpanded}
                     hasError={hasPosError}
+                    headerDraggable
+                    onHeaderDragStart={() => setDraggedItem({ section: 'roles', id: pos.id })}
+                    onHeaderDragEnd={() => setDraggedItem(null)}
                     onToggle={() => setExpandedItemKey(isExpanded ? null : itemKey)}
                   >
                         <div className="form-grid">
-                      <label className={fieldError(`keyPositions[${idx}].title`) ? 'has-error' : ''}>
+                      <label className={fieldError(`roles[${idx}].title`) ? 'has-error' : ''}>
                         <span>Title *</span>
                         <input
                           type="text"
@@ -647,11 +730,11 @@ export function ConfigMode({
                           value={pos.title}
                           onChange={(e) => updatePos({ title: e.target.value })}
                         />
-                        {fieldError(`keyPositions[${idx}].title`) && (
+                        {fieldError(`roles[${idx}].title`) && (
                           <span className="field-error">Required</span>
                         )}
                       </label>
-                      <label className={fieldError(`keyPositions[${idx}].name`) ? 'has-error' : ''}>
+                      <label className={fieldError(`roles[${idx}].name`) ? 'has-error' : ''}>
                         <span>Name *</span>
                         <input
                           type="text"
@@ -659,7 +742,7 @@ export function ConfigMode({
                           value={pos.name}
                           onChange={(e) => updatePos({ name: e.target.value })}
                         />
-                        {fieldError(`keyPositions[${idx}].name`) && (
+                        {fieldError(`roles[${idx}].name`) && (
                           <span className="field-error">Required</span>
                         )}
                       </label>
@@ -673,9 +756,9 @@ export function ConfigMode({
                         />
                       </label>
                       <label className="span-2">
-                        <span>Responsibilities (comma-separated)</span>
+                        <span>Responsibilities</span>
                         <CommaListInput
-                          placeholder="registrations, uniforms"
+                          placeholder="e.g. registrations"
                           value={pos.responsibilities}
                           onChange={(list) => updatePos({ responsibilities: list })}
                         />
@@ -699,7 +782,7 @@ export function ConfigMode({
                             onClick={() => {
                               updateDraft((p) => ({
                                 ...p,
-                                keyPositions: p.keyPositions.filter((_, i) => i !== idx),
+                                roles: p.roles.filter((_, i) => i !== idx),
                               }));
                               if (expandedItemKey === itemKey) {
                                 setExpandedItemKey(null);
@@ -710,6 +793,7 @@ export function ConfigMode({
                           </button>
                         </div>
                   </CollapsibleCard>
+                  </div>
                 );
               })}
             </div>
@@ -733,7 +817,6 @@ export function ConfigMode({
                         {
                           id: newId,
                           label: '',
-                          sortOrder: p.ageGroups.length + 1,
                           priority: p.ageGroups.length + 1,
                         },
                       ],
@@ -744,11 +827,7 @@ export function ConfigMode({
                   + Add Age Group
                 </button>
               </div>
-              {draft.ageGroups
-                .slice()
-                .sort((a, b) => a.sortOrder - b.sortOrder)
-                .map((ag) => {
-                const idx = draft.ageGroups.findIndex((item) => item.id === ag.id);
+              {draft.ageGroups.map((ag, idx) => {
                 const updateAg = (patch: Partial<AgeGroup>) =>
                   updateDraft((p) => ({
                     ...p,
@@ -761,27 +840,14 @@ export function ConfigMode({
                 const hasError = Boolean(fieldError(`ageGroups[${idx}].label`));
                 const moveAgeGroup = (fromId: string, toId: string) => {
                   if (fromId === toId) return;
-                  updateDraft((p) => {
-                    const ordered = p.ageGroups
-                      .slice()
-                      .sort((a, b) => a.sortOrder - b.sortOrder);
-                    const fromPos = ordered.findIndex((a) => a.id === fromId);
-                    const toPos = ordered.findIndex((a) => a.id === toId);
-                    if (fromPos === -1 || toPos === -1) return p;
-                    const [moved] = ordered.splice(fromPos, 1);
-                    ordered.splice(toPos, 0, moved);
-                    const renumbered = ordered.map((item, i) => ({
-                      ...item,
-                      sortOrder: i + 1,
-                    }));
-                    return { ...p, ageGroups: renumbered };
-                  });
+                  updateDraft((p) => ({
+                    ...p,
+                    ageGroups: moveById(p.ageGroups, fromId, toId),
+                  }));
                 };
                 return (
                   <div
                     key={ag.id}
-                    draggable
-                    onDragStart={() => setDraggedAgeGroupIdx(idx)}
                     onDragOver={(e) => e.preventDefault()}
                     onDragEnter={() => {
                       if (draggedAgeGroupIdx !== null && draggedAgeGroupIdx !== idx) {
@@ -792,15 +858,28 @@ export function ConfigMode({
                         }
                       }
                     }}
-                    onDrop={() => setDraggedAgeGroupIdx(null)}
-                    onDragEnd={() => setDraggedAgeGroupIdx(null)}
-                    className={`draggable-row${draggedAgeGroupIdx === idx ? ' dragging' : ''}`}
+                    onDrop={() => {
+                      setDragOverAgeGroupId(null);
+                      setDraggedAgeGroupIdx(null);
+                    }}
+                    className={`${draggedAgeGroupIdx === idx ? 'dragging' : ''}${
+                      dragOverAgeGroupId === ag.id && draggedAgeGroupIdx !== idx ? ' card-drop-target' : ''
+                    }`}
                   >
                   <CollapsibleCard
                     title={`⋮⋮ ${ag.label || '(Untitled age group)'}`}
                     subtitle={`Priority ${ag.priority}`}
                     isExpanded={isExpanded}
                     hasError={hasError}
+                    headerDraggable
+                    onHeaderDragStart={() => {
+                      setDragOverAgeGroupId(null);
+                      setDraggedAgeGroupIdx(idx);
+                    }}
+                    onHeaderDragEnd={() => {
+                      setDragOverAgeGroupId(null);
+                      setDraggedAgeGroupIdx(null);
+                    }}
                     errorLabel={
                       fieldError(`ageGroups[${idx}].label`)?.toLowerCase().includes('duplicate')
                         ? 'Duplicate'
@@ -854,9 +933,12 @@ export function ConfigMode({
           )}
 
           {tab === 'sites' && (
-            <div className="form-section">
+            <div className="form-section" onDragOver={(e) => e.preventDefault()}>
               <div className="section-bar">
-                <h2>Sites / Resources</h2>
+                <div>
+                  <h2>Sites / Resources</h2>
+                  <p className="field-hint">Drag rows (⋮⋮) to set the default grid row order.</p>
+                </div>
                 <button
                   type="button"
                   onClick={() => {
@@ -887,12 +969,32 @@ export function ConfigMode({
                 const isExpanded = expandedItemKey === itemKey;
                 const hasError = Boolean(fieldError(`sites[${idx}].name`));
                 return (
+                  <div
+                    key={site.id}
+                    onDragOver={(e) => e.preventDefault()}
+                    onDragEnter={() => {
+                      if (draggedItem?.section === 'sites' && draggedItem.id !== site.id) {
+                        updateDraft((p) => ({
+                          ...p,
+                          sites: moveById(p.sites, draggedItem.id, site.id),
+                        }));
+                      }
+                    }}
+                    onDrop={() => setDraggedItem(null)}
+                    className={`${
+                      draggedItem?.section === 'sites' && draggedItem.id === site.id
+                        ? 'dragging'
+                        : ''
+                    }`}
+                  >
                   <CollapsibleCard
-                    key={idx}
-                    title={site.name || '(Untitled site)'}
+                    title={`⋮⋮ ${site.name || '(Untitled site)'}`}
                     subtitle={site.description || undefined}
                     isExpanded={isExpanded}
                     hasError={hasError}
+                    headerDraggable
+                    onHeaderDragStart={() => setDraggedItem({ section: 'sites', id: site.id })}
+                    onHeaderDragEnd={() => setDraggedItem(null)}
                     errorLabel={
                       fieldError(`sites[${idx}].name`)?.toLowerCase().includes('duplicate')
                         ? 'Duplicate'
@@ -901,7 +1003,7 @@ export function ConfigMode({
                     onToggle={() => setExpandedItemKey(isExpanded ? null : itemKey)}
                   >
                     <div className="form-grid">
-                      <label className={fieldError(`sites[${idx}].name`) ? 'has-error' : ''}>
+                      <label className={`span-2${fieldError(`sites[${idx}].name`) ? ' has-error' : ''}`}>
                         <span>Name *</span>
                         <input
                           type="text"
@@ -917,7 +1019,7 @@ export function ConfigMode({
                           </span>
                         )}
                       </label>
-                      <label>
+                      <label className="span-2">
                         <span>Description (optional)</span>
                         <input
                           type="text"
@@ -928,6 +1030,94 @@ export function ConfigMode({
                           }
                         />
                       </label>
+                      <div className="checklist span-2">
+                        <div className="section-bar">
+                          <span className="pane-label">Roles</span>
+                          <button
+                            type="button"
+                            className="small"
+                            onClick={() =>
+                              updateSite({
+                                keyOfficials: [
+                                  ...(site.keyOfficials ?? []),
+                                  { role: '', personName: '', notes: '' },
+                                ],
+                              })
+                            }
+                          >
+                            + Add Role
+                          </button>
+                        </div>
+                        {(site.keyOfficials ?? []).map((official, offIdx) => (
+                          <div key={offIdx} className="sub-card">
+                            <div className="form-grid" style={{ gridTemplateColumns: '1fr' }}>
+                              <label>
+                                <span>Role</span>
+                                <input
+                                  type="text"
+                                  placeholder="e.g. Chief Throw Official"
+                                  value={official.role}
+                                  onChange={(e) => {
+                                    const next = (site.keyOfficials ?? []).map((o, i) =>
+                                      i === offIdx ? { ...o, role: e.target.value } : o,
+                                    );
+                                    updateSite({ keyOfficials: next });
+                                  }}
+                                />
+                              </label>
+                              <label>
+                                <span>Official Pool</span>
+                                <CommaListInput
+                                  placeholder="e.g. Jacob"
+                                  value={
+                                    official.candidates ??
+                                    (official.personName ? [official.personName] : undefined)
+                                  }
+                                  onChange={(list) => {
+                                    const next = (site.keyOfficials ?? []).map((o, i) =>
+                                      i === offIdx
+                                        ? { ...o, candidates: list, personName: undefined }
+                                        : o,
+                                    );
+                                    updateSite({ keyOfficials: next });
+                                  }}
+                                />
+                              </label>
+                              <label>
+                                <span>Notes</span>
+                                <div style={{ display: 'flex', gap: '0.5rem' }}>
+                                  <input
+                                    type="text"
+                                    style={{ flex: 1 }}
+                                    placeholder="e.g. Unavailable before 11:00"
+                                    value={official.notes ?? ''}
+                                    onChange={(e) => {
+                                      const next = (site.keyOfficials ?? []).map((o, i) =>
+                                        i === offIdx
+                                          ? { ...o, notes: e.target.value || undefined }
+                                          : o,
+                                      );
+                                      updateSite({ keyOfficials: next });
+                                    }}
+                                  />
+                                  <button
+                                    type="button"
+                                    className="danger small"
+                                    onClick={() => {
+                                      const next = (site.keyOfficials ?? []).filter(
+                                        (_, i) => i !== offIdx,
+                                      );
+                                      updateSite({ keyOfficials: next.length ? next : undefined });
+                                    }}
+                                  >
+                                    Remove
+                                  </button>
+                                </div>
+                              </label>
+                            </div>
+                          </div>
+                        ))}
+                      </div>
                     </div>
                     <div className="item-actions">
                       <span className="readonly-id" title={site.id}>
@@ -942,6 +1132,7 @@ export function ConfigMode({
                       </button>
                     </div>
                   </CollapsibleCard>
+                  </div>
                 );
               })}
             </div>
@@ -966,7 +1157,6 @@ export function ConfigMode({
                           id: newId,
                           name: '',
                           abbreviation: '',
-                          sortOrder: p.eventCategories.length + 1,
                           priority: 1,
                           siteIds: [],
                         },
@@ -978,11 +1168,7 @@ export function ConfigMode({
                   + Add Category
                 </button>
               </div>
-              {draft.eventCategories
-                .slice()
-                .sort((a, b) => a.sortOrder - b.sortOrder)
-                .map((cat) => {
-                const idx = draft.eventCategories.findIndex((item) => item.id === cat.id);
+              {draft.eventCategories.map((cat, idx) => {
                 const updateCat = (patch: Partial<EventCategory>) =>
                   updateDraft((p) => ({
                     ...p,
@@ -998,27 +1184,14 @@ export function ConfigMode({
                 );
                 const moveCategory = (fromId: string, toId: string) => {
                   if (fromId === toId) return;
-                  updateDraft((p) => {
-                    const ordered = p.eventCategories
-                      .slice()
-                      .sort((a, b) => a.sortOrder - b.sortOrder);
-                    const fromPos = ordered.findIndex((c) => c.id === fromId);
-                    const toPos = ordered.findIndex((c) => c.id === toId);
-                    if (fromPos === -1 || toPos === -1) return p;
-                    const [moved] = ordered.splice(fromPos, 1);
-                    ordered.splice(toPos, 0, moved);
-                    const renumbered = ordered.map((item, i) => ({
-                      ...item,
-                      sortOrder: i + 1,
-                    }));
-                    return { ...p, eventCategories: renumbered };
-                  });
+                  updateDraft((p) => ({
+                    ...p,
+                    eventCategories: moveById(p.eventCategories, fromId, toId),
+                  }));
                 };
                 return (
                   <div
                     key={cat.id}
-                    draggable
-                    onDragStart={() => setDraggedCategoryIdx(idx)}
                     onDragOver={(e) => e.preventDefault()}
                     onDragEnter={() => {
                       if (draggedCategoryIdx !== null && draggedCategoryIdx !== idx) {
@@ -1029,9 +1202,13 @@ export function ConfigMode({
                         }
                       }
                     }}
-                    onDrop={() => setDraggedCategoryIdx(null)}
-                    onDragEnd={() => setDraggedCategoryIdx(null)}
-                    className={`draggable-row${draggedCategoryIdx === idx ? ' dragging' : ''}`}
+                    onDrop={() => {
+                      setDragOverCategoryId(null);
+                      setDraggedCategoryIdx(null);
+                    }}
+                    className={`${draggedCategoryIdx === idx ? 'dragging' : ''}${
+                      dragOverCategoryId === cat.id && draggedCategoryIdx !== idx ? ' card-drop-target' : ''
+                    }`}
                   >
                   <CollapsibleCard
                     title={`⋮⋮ ${
@@ -1044,6 +1221,15 @@ export function ConfigMode({
                     subtitle={`Priority ${cat.priority}${cat.agePriorityDirection === 'reverse' ? ' (reverse age)' : ''} · ${cat.siteIds.length} site(s)`}
                     isExpanded={isExpanded}
                     hasError={hasError}
+                    headerDraggable
+                    onHeaderDragStart={() => {
+                      setDragOverCategoryId(null);
+                      setDraggedCategoryIdx(idx);
+                    }}
+                    onHeaderDragEnd={() => {
+                      setDragOverCategoryId(null);
+                      setDraggedCategoryIdx(null);
+                    }}
                     errorLabel={
                       fieldError(`eventCategories[${idx}].name`)?.toLowerCase().includes('duplicate')
                         ? 'Duplicate'
@@ -1103,29 +1289,23 @@ export function ConfigMode({
                           <option value="reverse">Reverse (oldest first)</option>
                         </select>
                       </label>
-                      <div className="checklist span-2">
-                        <span className="pane-label">Allowed Sites</span>
-                        <div className="checklist-grid">
-                          {draft.sites.map((site) => {
-                            const checked = cat.siteIds.includes(site.id);
-                            return (
-                              <label key={site.id} className="checkbox-row">
-                                <input
-                                  type="checkbox"
-                                  checked={checked}
-                                  onChange={(e) => {
-                                    const nextIds = e.target.checked
-                                      ? [...cat.siteIds, site.id]
-                                      : cat.siteIds.filter((id) => id !== site.id);
-                                    updateCat({ siteIds: nextIds });
-                                  }}
-                                />
-                                <span>{site.name || '(Untitled site)'}</span>
-                              </label>
-                            );
-                          })}
-                        </div>
-                      </div>
+                      <label className="checkbox-row span-2">
+                        <input
+                          type="checkbox"
+                          checked={Boolean(cat.isEndurance)}
+                          onChange={(e) =>
+                            updateCat({ isEndurance: e.target.checked || undefined })
+                          }
+                        />
+                        <span>Endurance category (applies cooldown)</span>
+                      </label>
+                      <SitePriorityList
+                        label="Potential Sites"
+                        availableSites={draft.sites}
+                        selectedIds={cat.siteIds}
+                        allowReorder={false}
+                        onChange={(nextIds) => updateCat({ siteIds: nextIds })}
+                      />
                     </div>
                     <div className="item-actions">
                       <span className="readonly-id" title={cat.id}>
@@ -1149,65 +1329,140 @@ export function ConfigMode({
           {tab === 'events' && (
             <div className="form-section">
               <div className="section-bar">
-                <h2>Events (Age-Specific)</h2>
-                <button
-                  type="button"
-                  onClick={() => {
-                    const newId = generateId();
-                    updateDraft((p) => ({
-                      ...p,
-                      events: [
-                        ...p.events,
-                        {
-                          id: newId,
-                          eventCategoryId: p.eventCategories[0]?.id ?? '',
-                          ageGroupId: p.ageGroups[0]?.id ?? '',
-                          estimatedMinutes: 15,
-                          isEndurance: false,
-                        },
-                      ],
-                    }));
-                    setExpandedItemKey(`events:${newId}`);
-                  }}
-                >
-                  + Add Event
-                </button>
-              </div>
-              {draft.events.map((ev, idx) => {
-                const updateEv = (patch: Partial<EventDefinition>) =>
-                  updateDraft((p) => ({
-                    ...p,
-                    events: p.events.map((item, i) => (i === idx ? { ...item, ...patch } : item)),
-                  }));
-                const agLabel =
-                  draft.ageGroups.find((a) => a.id === ev.ageGroupId)?.label ?? ev.ageGroupId;
-                const catName =
-                  draft.eventCategories.find((c) => c.id === ev.eventCategoryId)?.name ??
-                  ev.eventCategoryId;
-                const itemKey = `events:${ev.id}`;
-                const isExpanded = expandedItemKey === itemKey;
-                return (
-                  <CollapsibleCard
-                    key={idx}
-                    title={`${agLabel || '?'} — ${catName || '?'}`}
-                    subtitle={`${ev.estimatedMinutes} min${ev.isEndurance ? ' · endurance' : ''}`}
-                    isExpanded={isExpanded}
-                    onToggle={() => setExpandedItemKey(isExpanded ? null : itemKey)}
+                <div>
+                  <h2>Events (Age-Specific)</h2>
+                  <p className="field-hint">
+                    Grouped and ordered automatically using your Categories and Age Groups order.
+                  </p>
+                </div>
+                <div style={{ display: 'flex', gap: '0.5rem', alignItems: 'center' }}>
+                  <button
+                    type="button"
+                    className={`small${eventGroupBy === 'category' ? ' toolbar-active' : ''}`}
+                    onClick={() => setEventGroupBy('category')}
                   >
-                    <div className="form-grid">
-                      <label>
-                        <span>Event Category</span>
-                        <select
-                          value={ev.eventCategoryId}
-                          onChange={(e) => updateEv({ eventCategoryId: e.target.value })}
+                    Group by Category
+                  </button>
+                  <button
+                    type="button"
+                    className={`small${eventGroupBy === 'ageGroup' ? ' toolbar-active' : ''}`}
+                    onClick={() => setEventGroupBy('ageGroup')}
+                  >
+                    Group by Age Group
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      const newId = generateId();
+                      const defaultCat = draft.eventCategories[0];
+                      const defaultSiteIds =
+                        defaultCat && defaultCat.siteIds.length > 0
+                          ? [defaultCat.siteIds[0]]
+                          : undefined;
+                      updateDraft((p) => ({
+                        ...p,
+                        events: [
+                          ...p.events,
+                          {
+                            id: newId,
+                            eventCategoryId: p.eventCategories[0]?.id ?? '',
+                            ageGroupId: p.ageGroups[0]?.id ?? '',
+                            estimatedMinutes: 15,
+                            siteIds: defaultSiteIds,
+                          },
+                        ],
+                      }));
+                      setExpandedItemKey(`events:${newId}`);
+                      const gKey =
+                        eventGroupBy === 'category'
+                          ? (draft.eventCategories[0]?.id ?? '')
+                          : (draft.ageGroups[0]?.id ?? '');
+                      if (gKey) {
+                        setExpandedEventGroups((prev) => ({ ...prev, [gKey]: true }));
+                      }
+                    }}
+                  >
+                    + Add Event
+                  </button>
+                </div>
+              </div>
+              {(() => {
+                const groups =
+                  eventGroupBy === 'category'
+                    ? draft.eventCategories.map((cat) => ({
+                        key: cat.id,
+                        title: cat.name || '(Untitled category)',
+                        items: draft.events
+                          .filter((ev) => ev.eventCategoryId === cat.id)
+                          .sort(
+                            (a, b) =>
+                              draft.ageGroups.findIndex((g) => g.id === a.ageGroupId) -
+                              draft.ageGroups.findIndex((g) => g.id === b.ageGroupId),
+                          ),
+                      }))
+                    : draft.ageGroups.map((ag) => ({
+                        key: ag.id,
+                        title: ag.label || '(Untitled age group)',
+                        items: draft.events
+                          .filter((ev) => ev.ageGroupId === ag.id)
+                          .sort(
+                            (a, b) =>
+                              draft.eventCategories.findIndex((c) => c.id === a.eventCategoryId) -
+                              draft.eventCategories.findIndex((c) => c.id === b.eventCategoryId),
+                          ),
+                      }));
+
+                return groups
+                  .filter((g) => g.items.length > 0)
+                  .map((group) => {
+                    const groupOpen = Boolean(expandedEventGroups[group.key]);
+                    return (
+                      <div key={group.key} className="item-card collapsible">
+                        <button
+                          type="button"
+                          className="collapse-header"
+                          aria-expanded={groupOpen}
+                          onClick={() =>
+                            setExpandedEventGroups((prev) => ({
+                              ...prev,
+                              [group.key]: !prev[group.key],
+                            }))
+                          }
                         >
-                          {draft.eventCategories.map((cat) => (
-                            <option key={cat.id} value={cat.id}>
-                              {cat.name} ({cat.abbreviation})
-                            </option>
-                          ))}
-                        </select>
-                      </label>
+                          <span className="collapse-title">
+                            <strong>{group.title}</strong>
+                            <span className="collapse-sub">{group.items.length} event(s)</span>
+                          </span>
+                          <span className="collapse-chevron">{groupOpen ? '▾' : '▸'}</span>
+                        </button>
+                        {groupOpen && (
+                          <div style={{ display: 'flex', flexDirection: 'column', gap: '0.5rem', padding: '0.75rem' }}>
+                            {group.items.map((ev) => {
+                              const idx = draft.events.findIndex((e) => e.id === ev.id);
+                              const updateEv = (patch: Partial<EventDefinition>) =>
+                                updateDraft((p) => ({
+                                  ...p,
+                                  events: p.events.map((item, i) =>
+                                    i === idx ? { ...item, ...patch } : item,
+                                  ),
+                                }));
+                              const agLabel =
+                                draft.ageGroups.find((a) => a.id === ev.ageGroupId)?.label ??
+                                ev.ageGroupId;
+                              const catName =
+                                draft.eventCategories.find((c) => c.id === ev.eventCategoryId)
+                                  ?.name ?? ev.eventCategoryId;
+                              const itemKey = `events:${ev.id}`;
+                              const isExpanded = expandedItemKey === itemKey;
+                              return (
+                                <CollapsibleCard
+                                  key={ev.id}
+                                  title={`${agLabel || '?'} — ${catName || '?'}`}
+                                  subtitle={`${ev.estimatedMinutes} min`}
+                                  isExpanded={isExpanded}
+                                  onToggle={() => setExpandedItemKey(isExpanded ? null : itemKey)}
+                                >
+                    <div className="form-grid">
                       <label>
                         <span>Age Group</span>
                         <select
@@ -1222,6 +1477,27 @@ export function ConfigMode({
                         </select>
                       </label>
                       <label>
+                        <span>Event Category</span>
+                        <select
+                          value={ev.eventCategoryId}
+                          onChange={(e) => {
+                            const nextCatId = e.target.value;
+                            const nextCat = draft.eventCategories.find((c) => c.id === nextCatId);
+                            const nextSiteIds =
+                              nextCat && nextCat.siteIds.length > 0
+                                ? [nextCat.siteIds[0]]
+                                : undefined;
+                            updateEv({ eventCategoryId: nextCatId, siteIds: nextSiteIds });
+                          }}
+                        >
+                          {draft.eventCategories.map((cat) => (
+                            <option key={cat.id} value={cat.id}>
+                              {cat.name} ({cat.abbreviation})
+                            </option>
+                          ))}
+                        </select>
+                      </label>
+                      <label>
                         <span>Est. Minutes</span>
                         <input
                           type="number"
@@ -1230,57 +1506,114 @@ export function ConfigMode({
                           onChange={(e) => updateEv({ estimatedMinutes: Number(e.target.value) })}
                         />
                       </label>
-                      <label className="checkbox-row">
-                        <input
-                          type="checkbox"
-                          checked={ev.isEndurance}
-                          onChange={(e) => updateEv({ isEndurance: e.target.checked })}
-                        />
-                        <span>Endurance event (applies cooldown)</span>
-                      </label>
-                      <div className="checklist span-2">
-                        <span className="pane-label">
-                          Allowed Sites Override (optional — defaults to category sites)
-                        </span>
-                        <div className="checklist-grid">
-                          {(() => {
-                            const cat = draft.eventCategories.find(
-                              (c) => c.id === ev.eventCategoryId,
-                            );
-                            const candidateSites = draft.sites.filter((s) =>
-                              cat ? cat.siteIds.includes(s.id) : true,
-                            );
-                            if (candidateSites.length === 0) {
-                              return (
-                                <span className="field-hint">
-                                  No sites assigned to this category yet.
-                                </span>
-                              );
-                            }
-                            return candidateSites.map((site) => {
-                              const current = ev.siteIds ?? [];
-                              const checked = current.includes(site.id);
-                              return (
-                                <label key={site.id} className="checkbox-row">
-                                  <input
-                                    type="checkbox"
-                                    checked={checked}
-                                    onChange={(e) => {
-                                      const nextIds = e.target.checked
-                                        ? [...current, site.id]
-                                        : current.filter((id) => id !== site.id);
-                                      updateEv({
-                                        siteIds: nextIds.length > 0 ? nextIds : undefined,
-                                      });
-                                    }}
-                                  />
-                                  <span>{site.name || '(Untitled site)'}</span>
-                                </label>
-                              );
-                            });
-                          })()}
-                        </div>
-                      </div>
+                      {(() => {
+                        const cat = draft.eventCategories.find((c) => c.id === ev.eventCategoryId);
+                        const candidateSites = draft.sites.filter((s) =>
+                          cat ? cat.siteIds.includes(s.id) : true,
+                        );
+                        const currentSiteIds =
+                          ev.siteIds && ev.siteIds.length > 0
+                            ? ev.siteIds
+                            : candidateSites[0]
+                              ? [candidateSites[0].id]
+                              : [''];
+                        const hasUnusedSite = currentSiteIds.length < candidateSites.length;
+                        return (
+                          <div className="checklist span-2">
+                            <div className="section-bar">
+                              <span className="pane-label">Sites (in priority order) *</span>
+                              {hasUnusedSite && (
+                                <button
+                                  type="button"
+                                  className="small"
+                                  onClick={() => {
+                                    const nextUnused = candidateSites.find(
+                                      (s) => !currentSiteIds.includes(s.id),
+                                    );
+                                    if (!nextUnused) return;
+                                    updateEv({ siteIds: [...currentSiteIds, nextUnused.id] });
+                                  }}
+                                >
+                                  + Add Alternate Site
+                                </button>
+                              )}
+                            </div>
+                            {candidateSites.length === 0 ? (
+                              <span className="field-hint">
+                                No potential sites assigned to this category yet.
+                              </span>
+                            ) : (
+                              <div className="form-grid" style={{ gridTemplateColumns: '1fr' }}>
+                                {currentSiteIds.map((selectedId, siteIdx) => {
+                                  const isInvalidForCategory =
+                                    selectedId !== '' &&
+                                    !candidateSites.some((s) => s.id === selectedId);
+                                  const invalidSiteName = isInvalidForCategory
+                                    ? (draft.sites.find((s) => s.id === selectedId)?.name ??
+                                      selectedId)
+                                    : undefined;
+                                  const options = candidateSites.filter(
+                                    (s) => s.id === selectedId || !currentSiteIds.includes(s.id),
+                                  );
+                                  return (
+                                    <label
+                                      key={siteIdx}
+                                      className={isInvalidForCategory ? 'has-error' : ''}
+                                    >
+                                      <span>
+                                        {siteIdx === 0
+                                          ? 'Primary Site *'
+                                          : `Alternate Site #${siteIdx + 1}`}
+                                      </span>
+                                      <div style={{ display: 'flex', gap: '0.5rem' }}>
+                                        <select
+                                          style={{ flex: 1 }}
+                                          value={selectedId}
+                                          onChange={(e) => {
+                                            const next = currentSiteIds.slice();
+                                            next[siteIdx] = e.target.value;
+                                            updateEv({ siteIds: next });
+                                          }}
+                                        >
+                                          {isInvalidForCategory && (
+                                            <option value={selectedId}>
+                                              {invalidSiteName} (not allowed for category)
+                                            </option>
+                                          )}
+                                          {options.map((site) => (
+                                            <option key={site.id} value={site.id}>
+                                              {site.name || '(Untitled site)'}
+                                            </option>
+                                          ))}
+                                        </select>
+                                        {siteIdx > 0 && (
+                                          <button
+                                            type="button"
+                                            className="danger small"
+                                            onClick={() => {
+                                              const next = currentSiteIds.filter(
+                                                (_, i) => i !== siteIdx,
+                                              );
+                                              updateEv({ siteIds: next });
+                                            }}
+                                          >
+                                            Remove
+                                          </button>
+                                        )}
+                                      </div>
+                                      {isInvalidForCategory && (
+                                        <span className="field-error">
+                                          Pick a potential site from this category.
+                                        </span>
+                                      )}
+                                    </label>
+                                  );
+                                })}
+                              </div>
+                            )}
+                          </div>
+                        );
+                      })()}
                       <label className="span-2">
                         <span>Technical Notes (optional)</span>
                         <input
@@ -1292,29 +1625,123 @@ export function ConfigMode({
                           }
                         />
                       </label>
+                      <div className="sub-card span-2">
+                        <span className="pane-label" style={{ marginBottom: '0.4rem', display: 'block' }}>
+                          Club Record
+                        </span>
+                        <div className="form-grid three-col">
+                          <label>
+                            <span>Mark</span>
+                            <input
+                              type="text"
+                              placeholder="e.g. 12.34s"
+                              value={ev.record?.mark ?? ''}
+                              onChange={(e) => {
+                                const mark = e.target.value;
+                                if (!mark && !ev.record?.holder && !ev.record?.year) {
+                                  updateEv({ record: undefined });
+                                } else {
+                                  updateEv({
+                                    record: {
+                                      holder: ev.record?.holder ?? '',
+                                      mark,
+                                      year: ev.record?.year,
+                                    },
+                                  });
+                                }
+                              }}
+                            />
+                          </label>
+                          <label>
+                            <span>Holder</span>
+                            <input
+                              type="text"
+                              placeholder="e.g. Sam Jordan"
+                              value={ev.record?.holder ?? ''}
+                              onChange={(e) => {
+                                const holder = e.target.value;
+                                if (!holder && !ev.record?.mark && !ev.record?.year) {
+                                  updateEv({ record: undefined });
+                                } else {
+                                  updateEv({
+                                    record: {
+                                      holder,
+                                      mark: ev.record?.mark ?? '',
+                                      year: ev.record?.year,
+                                    },
+                                  });
+                                }
+                              }}
+                            />
+                          </label>
+                          <label>
+                            <span>Year</span>
+                            <input
+                              type="text"
+                              placeholder="e.g. 2024"
+                              value={ev.record?.year ?? ''}
+                              onChange={(e) => {
+                                const year = e.target.value || undefined;
+                                if (!year && !ev.record?.mark && !ev.record?.holder) {
+                                  updateEv({ record: undefined });
+                                } else {
+                                  updateEv({
+                                    record: {
+                                      holder: ev.record?.holder ?? '',
+                                      mark: ev.record?.mark ?? '',
+                                      year,
+                                    },
+                                  });
+                                }
+                              }}
+                            />
+                          </label>
+                        </div>
+                      </div>
                     </div>
                     <div className="item-actions">
                       <span className="readonly-id" title={ev.id}>
                         ID: {ev.id}
                       </span>
-                      <button
-                        type="button"
-                        className="danger small"
-                        onClick={() => handleCascadeRemove('events', ev.id)}
-                      >
-                        Remove
-                      </button>
+                      <div style={{ display: 'flex', gap: '0.45rem' }}>
+                        <button
+                          type="button"
+                          className="small"
+                          onClick={() => {
+                            setDuplicateSourceEvent(ev);
+                            setDuplicateTargetAgIds([]);
+                          }}
+                        >
+                          Duplicate to Age Groups
+                        </button>
+                        <button
+                          type="button"
+                          className="danger small"
+                          onClick={() => handleCascadeRemove('events', ev.id)}
+                        >
+                          Remove
+                        </button>
+                      </div>
                     </div>
-                  </CollapsibleCard>
-                );
-              })}
+                                </CollapsibleCard>
+                              );
+                            })}
+                          </div>
+                        )}
+                      </div>
+                    );
+                  });
+              })()}
             </div>
           )}
 
           {tab === 'programmes' && (
-            <div className="form-section">
+            <div className="form-section" onDragOver={(e) => e.preventDefault()}>
               <div className="section-bar">
-                <h2>Programmes</h2>
+                <div>
+                  <h2>Programmes</h2>
+                  <p className="field-hint">Drag rows (⋮⋮) to reorder.</p>
+                </div>
                 <button
                   type="button"
                   onClick={() => {
@@ -1348,12 +1775,32 @@ export function ConfigMode({
                 const isExpanded = expandedItemKey === itemKey;
                 const hasError = Boolean(fieldError(`programmes[${idx}].name`));
                 return (
+                  <div
+                    key={prog.id}
+                    onDragOver={(e) => e.preventDefault()}
+                    onDragEnter={() => {
+                      if (draggedItem?.section === 'programmes' && draggedItem.id !== prog.id) {
+                        updateDraft((p) => ({
+                          ...p,
+                          programmes: moveById(p.programmes, draggedItem.id, prog.id),
+                        }));
+                      }
+                    }}
+                    onDrop={() => setDraggedItem(null)}
+                    className={`${
+                      draggedItem?.section === 'programmes' && draggedItem.id === prog.id
+                        ? 'dragging'
+                        : ''
+                    }`}
+                  >
                   <CollapsibleCard
-                    key={idx}
-                    title={prog.name || '(Untitled programme)'}
+                    title={`⋮⋮ ${prog.name || '(Untitled programme)'}`}
                     subtitle={`${prog.eventIds.length} event(s)`}
                     isExpanded={isExpanded}
                     hasError={hasError}
+                    headerDraggable
+                    onHeaderDragStart={() => setDraggedItem({ section: 'programmes', id: prog.id })}
+                    onHeaderDragEnd={() => setDraggedItem(null)}
                     errorLabel={
                       fieldError(`programmes[${idx}].name`)?.toLowerCase().includes('duplicate')
                         ? 'Duplicate'
@@ -1378,30 +1825,96 @@ export function ConfigMode({
                           </span>
                         )}
                       </label>
+                      <label>
+                        <span>Header Colour (optional)</span>
+                        <div className="color-field">
+                          <input
+                            type="color"
+                            value={prog.headerColor ?? '#f1f5f9'}
+                            onChange={(e) => updateProg({ headerColor: e.target.value })}
+                          />
+                          <input
+                            type="text"
+                            placeholder="#f1f5f9"
+                            value={prog.headerColor ?? ''}
+                            onChange={(e) =>
+                              updateProg({ headerColor: e.target.value || undefined })
+                            }
+                          />
+                        </div>
+                      </label>
                     </div>
                     <div className="checklist">
                       <span className="pane-label">Included Events</span>
-                      <div className="checklist-grid">
-                        {draft.events.map((ev) => {
-                          const cat = draft.eventCategories.find((c) => c.id === ev.eventCategoryId);
-                          const ag = draft.ageGroups.find((a) => a.id === ev.ageGroupId);
-                          const checked = prog.eventIds.includes(ev.id);
+                      <div style={{ display: 'flex', flexDirection: 'column', gap: '0.5rem' }}>
+                        {draft.eventCategories.map((cat) => {
+                          const catEvents = draft.events
+                            .filter((ev) => ev.eventCategoryId === cat.id)
+                            .sort(
+                              (a, b) =>
+                                draft.ageGroups.findIndex((g) => g.id === a.ageGroupId) -
+                                draft.ageGroups.findIndex((g) => g.id === b.ageGroupId),
+                            );
+                          if (catEvents.length === 0) return null;
+                          const catEventIds = catEvents.map((ev) => ev.id);
+                          const selectedCount = catEventIds.filter((id) =>
+                            prog.eventIds.includes(id),
+                          ).length;
                           return (
-                            <label key={ev.id} className="checkbox-row">
-                              <input
-                                type="checkbox"
-                                checked={checked}
-                                onChange={(e) => {
-                                  const nextIds = e.target.checked
-                                    ? [...prog.eventIds, ev.id]
-                                    : prog.eventIds.filter((id) => id !== ev.id);
-                                  updateProg({ eventIds: nextIds });
-                                }}
-                              />
-                              <span>
-                                {ag?.label ?? ev.ageGroupId} — {cat?.name ?? ev.eventCategoryId}
-                              </span>
-                            </label>
+                            <div key={cat.id} className="sub-card" style={{ marginTop: 0 }}>
+                              <div className="section-bar" style={{ marginBottom: '0.45rem' }}>
+                                <span className="pane-label">
+                                  {cat.name} ({selectedCount}/{catEvents.length})
+                                </span>
+                                <div style={{ display: 'flex', gap: '0.35rem' }}>
+                                  <button
+                                    type="button"
+                                    className="small"
+                                    onClick={() => {
+                                      const merged = Array.from(
+                                        new Set([...prog.eventIds, ...catEventIds]),
+                                      );
+                                      updateProg({ eventIds: merged });
+                                    }}
+                                  >
+                                    All
+                                  </button>
+                                  <button
+                                    type="button"
+                                    className="small"
+                                    onClick={() => {
+                                      const nextIds = prog.eventIds.filter(
+                                        (id) => !catEventIds.includes(id),
+                                      );
+                                      updateProg({ eventIds: nextIds });
+                                    }}
+                                  >
+                                    None
+                                  </button>
+                                </div>
+                              </div>
+                              <div className="checklist-grid">
+                                {catEvents.map((ev) => {
+                                  const ag = draft.ageGroups.find((a) => a.id === ev.ageGroupId);
+                                  const checked = prog.eventIds.includes(ev.id);
+                                  return (
+                                    <label key={ev.id} className="checkbox-row">
+                                      <input
+                                        type="checkbox"
+                                        checked={checked}
+                                        onChange={(e) => {
+                                          const nextIds = e.target.checked
+                                            ? [...prog.eventIds, ev.id]
+                                            : prog.eventIds.filter((id) => id !== ev.id);
+                                          updateProg({ eventIds: nextIds });
+                                        }}
+                                      />
+                                      <span>{ag?.label ?? ev.ageGroupId}</span>
+                                    </label>
+                                  );
+                                })}
+                              </div>
+                            </div>
                           );
                         })}
                       </div>
@@ -1424,6 +1937,7 @@ export function ConfigMode({
                       </button>
                     </div>
                   </CollapsibleCard>
+                  </div>
                 );
               })}
             </div>
@@ -1445,24 +1959,6 @@ export function ConfigMode({
                         schedulingRules: {
                           ...p.schedulingRules,
                           firstToSecondCallSeconds: Number(e.target.value),
-                        },
-                      }))
-                    }
-                  />
-                </label>
-                <label>
-                  <span>Escalation Threshold (seconds)</span>
-                  <input
-                    type="number"
-                    min={0}
-                    value={draft.schedulingRules.secondCallEscalationSeconds ?? ''}
-                    onChange={(e) =>
-                      updateDraft((p) => ({
-                        ...p,
-                        schedulingRules: {
-                          ...p.schedulingRules,
-                          secondCallEscalationSeconds:
-                            e.target.value === '' ? undefined : Number(e.target.value),
                         },
                       }))
                     }
@@ -1517,6 +2013,25 @@ export function ConfigMode({
                     }
                   />
                 </label>
+                <label>
+                  <span>Number of Grid Hints</span>
+                  <input
+                    type="number"
+                    min={1}
+                    max={20}
+                    placeholder="3"
+                    value={draft.schedulingRules.maxHints ?? 3}
+                    onChange={(e) =>
+                      updateDraft((p) => ({
+                        ...p,
+                        schedulingRules: {
+                          ...p.schedulingRules,
+                          maxHints: e.target.value === '' ? undefined : Number(e.target.value),
+                        },
+                      }))
+                    }
+                  />
+                </label>
               </div>
             </div>
           )}
@@ -1552,7 +2067,7 @@ export function ConfigMode({
             const firstPath = validation.issues[0]?.path ?? '';
             const sectionLabels: Record<string, string> = {
               club: 'Club',
-              keyPositions: 'Key Positions',
+              roles: 'Roles',
               ageGroups: 'Age Groups',
               sites: 'Sites',
               eventCategories: 'Categories',
@@ -1575,11 +2090,11 @@ export function ConfigMode({
               <dl>
                 <div>
                   <dt>Short code</dt>
-                  <dd>{config.club.shortCode}</dd>
+                  <dd>{config.club.code}</dd>
                 </div>
                 <div>
-                  <dt>Key positions</dt>
-                  <dd>{config.keyPositions.length}</dd>
+                  <dt>Roles</dt>
+                  <dd>{config.roles.length}</dd>
                 </div>
                 <div>
                   <dt>Age groups</dt>
@@ -1614,6 +2129,146 @@ export function ConfigMode({
           )}
         </aside>
       </div>
+
+      {duplicateSourceEvent && (() => {
+        const cat = draft.eventCategories.find(
+          (c) => c.id === duplicateSourceEvent.eventCategoryId,
+        );
+        const srcAg = draft.ageGroups.find((a) => a.id === duplicateSourceEvent.ageGroupId);
+        const existingAgIds = new Set(
+          draft.events
+            .filter((e) => e.eventCategoryId === duplicateSourceEvent.eventCategoryId)
+            .map((e) => e.ageGroupId),
+        );
+        const availableAgeGroups = draft.ageGroups.filter((ag) => !existingAgIds.has(ag.id));
+
+        const handleCreateDuplicates = () => {
+          const newEvents: EventDefinition[] = duplicateTargetAgIds.map((agId) => ({
+            id: generateId(),
+            eventCategoryId: duplicateSourceEvent.eventCategoryId,
+            ageGroupId: agId,
+            estimatedMinutes: duplicateSourceEvent.estimatedMinutes,
+            cooldownMinutes: duplicateSourceEvent.cooldownMinutes,
+            siteIds: duplicateSourceEvent.siteIds
+              ? [...duplicateSourceEvent.siteIds]
+              : undefined,
+            technicalNotes: duplicateSourceEvent.technicalNotes,
+          }));
+          updateDraft((p) => ({
+            ...p,
+            events: [...p.events, ...newEvents],
+          }));
+          setStatusMessage(
+            `Created ${newEvents.length} duplicate ${cat?.name ?? 'event'}(s).`,
+          );
+          setDuplicateSourceEvent(null);
+          setDuplicateTargetAgIds([]);
+        };
+
+        return (
+          <div
+            className="modal-backdrop"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="duplicate-event-title"
+            onClick={() => setDuplicateSourceEvent(null)}
+          >
+            <div className="modal-card" onClick={(e) => e.stopPropagation()}>
+              <h2 id="duplicate-event-title">
+                Duplicate {srcAg?.label} — {cat?.name}
+              </h2>
+              <p className="muted">
+                Copies duration, endurance flag, sites, and technical notes (records stay blank).
+              </p>
+              {availableAgeGroups.length === 0 ? (
+                <p className="field-hint">
+                  Every age group already has an event for {cat?.name}.
+                </p>
+              ) : (
+                <>
+                  <div style={{ display: 'flex', gap: '0.5rem' }}>
+                    <button
+                      type="button"
+                      className="small"
+                      onClick={() =>
+                        setDuplicateTargetAgIds(availableAgeGroups.map((a) => a.id))
+                      }
+                    >
+                      Select All
+                    </button>
+                    <button
+                      type="button"
+                      className="small"
+                      onClick={() => setDuplicateTargetAgIds([])}
+                    >
+                      Select None
+                    </button>
+                  </div>
+                  <div className="checklist-grid">
+                    {availableAgeGroups.map((ag) => {
+                      const checked = duplicateTargetAgIds.includes(ag.id);
+                      return (
+                        <label key={ag.id} className="checkbox-row">
+                          <input
+                            type="checkbox"
+                            checked={checked}
+                            onChange={(e) => {
+                              setDuplicateTargetAgIds((prev) =>
+                                e.target.checked
+                                  ? [...prev, ag.id]
+                                  : prev.filter((id) => id !== ag.id),
+                              );
+                            }}
+                          />
+                          <span>{ag.label}</span>
+                        </label>
+                      );
+                    })}
+                  </div>
+                </>
+              )}
+              <div className="modal-actions">
+                <button type="button" onClick={() => setDuplicateSourceEvent(null)}>
+                  Cancel
+                </button>
+                <button
+                  type="button"
+                  className="primary"
+                  disabled={duplicateTargetAgIds.length === 0}
+                  onClick={handleCreateDuplicates}
+                >
+                  Create {duplicateTargetAgIds.length} Event(s)
+                </button>
+              </div>
+            </div>
+          </div>
+        );
+      })()}
+
+      {showResetConfirm && (
+        <div
+          className="modal-backdrop"
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="reset-config-title"
+          onClick={() => setShowResetConfirm(false)}
+        >
+          <div className="modal-card" onClick={(e) => e.stopPropagation()}>
+            <h2 id="reset-config-title">Reset configuration?</h2>
+            <p className="muted">
+              This will reset the configuration back to the built-in sample config.
+            </p>
+            <div className="modal-actions">
+              <button type="button" onClick={() => setShowResetConfirm(false)}>
+                Cancel
+              </button>
+              <button type="button" className="danger-solid" onClick={confirmReset}>
+                Reset Config
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
 
       {pendingDelete && (
         <div

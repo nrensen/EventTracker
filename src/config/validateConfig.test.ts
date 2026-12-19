@@ -7,7 +7,7 @@ describe('validateClubConfig', () => {
     const result = validateClubConfig(SAMPLE_CONFIG);
     expect(result.valid).toBe(true);
     expect(result.issues).toEqual([]);
-    expect(result.config?.club.shortCode).toBe('SAC');
+    expect(result.config?.club.code).toBe('SAC');
   });
 
   it('rejects invalid JSON syntax', () => {
@@ -43,8 +43,8 @@ describe('validateClubConfig', () => {
     const bad = {
       ...SAMPLE_CONFIG,
       ageGroups: [
-        { id: 'u7m', label: 'U7M', sortOrder: 1, priority: 1 },
-        { id: 'u7m', label: 'U7M dup', sortOrder: 2, priority: 1 },
+        { id: 'u7m', label: 'U7M', priority: 1 },
+        { id: 'u7m', label: 'U7M dup', priority: 1 },
       ],
     };
 
@@ -78,7 +78,7 @@ describe('validateClubConfig', () => {
       ...SAMPLE_CONFIG,
       ageGroups: [
         ...SAMPLE_CONFIG.ageGroups,
-        { id: 'u7m_dup_label', label: 'u7m', sortOrder: 99, priority: 1 },
+        { id: 'u7m_dup_label', label: 'u7m', priority: 1 },
       ],
       eventCategories: [
         ...SAMPLE_CONFIG.eventCategories,

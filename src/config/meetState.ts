@@ -5,6 +5,8 @@ export interface ScheduledState {
   firstCallAt?: number;
   activatedAt?: number;
   completedAt?: number;
+  siteId?: string;
+  officialName?: string;
 }
 
 export type MeetStateMap = Record<string, ScheduledState>;
@@ -82,6 +84,34 @@ export function clearPendingOrder(clubShortCode: string, programmeId: string): v
   }
 }
 
+export function assignedOfficialsStorageKey(clubShortCode: string, programmeId: string): string {
+  return `eventtracker:officials:${clubShortCode.toLowerCase()}:${programmeId}`;
+}
+
+export function loadAssignedOfficials(
+  clubShortCode: string,
+  programmeId: string,
+): Record<string, string> {
+  try {
+    const raw = localStorage.getItem(assignedOfficialsStorageKey(clubShortCode, programmeId));
+    return raw ? (JSON.parse(raw) as Record<string, string>) : {};
+  } catch {
+    return {};
+  }
+}
+
+export function saveAssignedOfficials(
+  clubShortCode: string,
+  programmeId: string,
+  map: Record<string, string>,
+): void {
+  try {
+    localStorage.setItem(assignedOfficialsStorageKey(clubShortCode, programmeId), JSON.stringify(map));
+  } catch {
+    // ignore storage errors
+  }
+}
+
 export function sortPendingEvents<
   TEv extends { id: string; ageGroupId: string; eventCategoryId: string },
   TAg extends { id: string; priority: number },
@@ -91,6 +121,7 @@ export function sortPendingEvents<
   ageGroups: TAg[],
   categories: TCat[],
   manualOrder: string[],
+  unavailableCategoryIds?: Set<string>,
 ): TEv[] {
   const rankMap = new Map<string, number>();
   manualOrder.forEach((id, idx) => rankMap.set(id, idx));
@@ -101,6 +132,10 @@ export function sortPendingEvents<
     if (rankA !== undefined && rankB !== undefined) return rankA - rankB;
     if (rankA !== undefined) return -1;
     if (rankB !== undefined) return 1;
+
+    const unavailA = unavailableCategoryIds?.has(a.eventCategoryId) ? 1 : 0;
+    const unavailB = unavailableCategoryIds?.has(b.eventCategoryId) ? 1 : 0;
+    if (unavailA !== unavailB) return unavailA - unavailB;
 
     const catA = categories.find((c) => c.id === a.eventCategoryId);
     const catB = categories.find((c) => c.id === b.eventCategoryId);

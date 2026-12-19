@@ -9,12 +9,12 @@ export interface ClubTheme {
 
 export interface ClubDetails {
   name: string;
-  shortCode: string;
+  code: string;
   dedication?: string;
   theme?: ClubTheme;
 }
 
-export interface KeyPosition {
+export interface ClubRole {
   id: string;
   title: string;
   name: string;
@@ -26,20 +26,21 @@ export interface KeyPosition {
 export interface AgeGroup {
   id: string;
   label: string;
-  sortOrder: number;
   priority: number;
+}
+
+export interface KeyOfficial {
+  role: string;
+  personName?: string;
+  candidates?: string[];
+  notes?: string;
 }
 
 export interface Site {
   id: string;
   name: string;
   description?: string;
-}
-
-export interface KeyOfficial {
-  role: string;
-  personName?: string;
-  notes?: string;
+  keyOfficials?: KeyOfficial[];
 }
 
 export type AgePriorityDirection = 'normal' | 'reverse';
@@ -48,11 +49,10 @@ export interface EventCategory {
   id: string;
   name: string;
   abbreviation: string;
-  sortOrder: number;
   priority: number;
   agePriorityDirection?: AgePriorityDirection;
+  isEndurance?: boolean;
   siteIds: string[];
-  keyOfficials?: KeyOfficial[];
 }
 
 export interface ClubRecord {
@@ -66,17 +66,24 @@ export interface EventDefinition {
   eventCategoryId: string;
   ageGroupId: string;
   estimatedMinutes: number;
-  isEndurance: boolean;
   cooldownMinutes?: number;
   siteIds?: string[];
   record?: ClubRecord;
   technicalNotes?: string;
 }
 
+export interface ProgrammeLayoutEntry {
+  siteId: string;
+  row: number;
+}
+
 export interface Programme {
   id: string;
   name: string;
+  headerColor?: string;
   eventIds: string[];
+  defaultLayout?: Record<string, ProgrammeLayoutEntry>;
+  defaultRowOrder?: string[];
 }
 
 export interface SequencingHint {
@@ -87,17 +94,17 @@ export interface SequencingHint {
 
 export interface SchedulingRules {
   firstToSecondCallSeconds: number;
-  secondCallEscalationSeconds?: number;
   defaultEnduranceCooldownMinutes: number;
   agePriorityWeight: number;
   durationWeight: number;
+  maxHints?: number;
   sequencingHints?: SequencingHint[];
 }
 
 export interface ClubConfig {
   schemaVersion: 2;
   club: ClubDetails;
-  keyPositions: KeyPosition[];
+  roles: ClubRole[];
   ageGroups: AgeGroup[];
   sites: Site[];
   eventCategories: EventCategory[];

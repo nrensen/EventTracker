@@ -6,6 +6,9 @@ interface CollapsibleCardProps {
   isExpanded: boolean;
   hasError?: boolean;
   errorLabel?: string;
+  headerDraggable?: boolean;
+  onHeaderDragStart?: () => void;
+  onHeaderDragEnd?: () => void;
   onToggle: () => void;
   children: ReactNode;
 }
@@ -16,6 +19,9 @@ export function CollapsibleCard({
   isExpanded,
   hasError,
   errorLabel = 'Incomplete',
+  headerDraggable,
+  onHeaderDragStart,
+  onHeaderDragEnd,
   onToggle,
   children,
 }: CollapsibleCardProps) {
@@ -25,6 +31,9 @@ export function CollapsibleCard({
         type="button"
         className="collapse-header"
         aria-expanded={isExpanded}
+        draggable={headerDraggable}
+        onDragStart={onHeaderDragStart}
+        onDragEnd={onHeaderDragEnd}
         onClick={onToggle}
       >
         <span className="collapse-title">

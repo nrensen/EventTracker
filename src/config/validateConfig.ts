@@ -59,29 +59,29 @@ export function validateClubConfig(raw: unknown): ValidationResult {
     if (!isNonEmptyString(raw.club.name)) {
       issues.push({ path: 'club.name', message: 'Must be a non-empty string.' });
     }
-    if (!isNonEmptyString(raw.club.shortCode)) {
-      issues.push({ path: 'club.shortCode', message: 'Must be a non-empty string.' });
+    if (!isNonEmptyString(raw.club.code)) {
+      issues.push({ path: 'club.code', message: 'Must be a non-empty string.' });
     }
   }
 
-  // keyPositions
-  if (!Array.isArray(raw.keyPositions)) {
-    issues.push({ path: 'keyPositions', message: 'Must be an array.' });
+  // roles
+  if (!Array.isArray(raw.roles)) {
+    issues.push({ path: 'roles', message: 'Must be an array.' });
   } else {
-    checkUniqueIds(raw.keyPositions, 'keyPositions', issues);
-    raw.keyPositions.forEach((pos, i) => {
+    checkUniqueIds(raw.roles, 'roles', issues);
+    raw.roles.forEach((pos, i) => {
       if (!isRecord(pos)) return;
       const label = isNonEmptyString(pos.title)
-        ? `Key Position "${pos.title}"`
+        ? `Role "${pos.title}"`
         : isNonEmptyString(pos.name)
-          ? `Key Position "${pos.name}"`
-          : `Key Position #${i + 1}`;
+          ? `Role "${pos.name}"`
+          : `Role #${i + 1}`;
       if (!isNonEmptyString(pos.title)) {
-        issues.push({ path: `keyPositions[${i}].title`, message: `${label}: title is required.` });
+        issues.push({ path: `roles[${i}].title`, message: `${label}: title is required.` });
       }
       if (!isNonEmptyString(pos.name)) {
         issues.push({
-          path: `keyPositions[${i}].name`,
+          path: `roles[${i}].name`,
           message: `${label}: name is required.`,
         });
       }
@@ -112,12 +112,6 @@ export function validateClubConfig(raw: unknown): ValidationResult {
         } else {
           ageGroupLabels.add(key);
         }
-      }
-      if (!isFiniteNumber(ag.sortOrder)) {
-        issues.push({
-          path: `ageGroups[${i}].sortOrder`,
-          message: `${label}: sort order must be a finite number.`,
-        });
       }
       if (!isFiniteNumber(ag.priority)) {
         issues.push({
@@ -158,6 +152,23 @@ export function validateClubConfig(raw: unknown): ValidationResult {
           message: 'Must be a string.',
         });
       }
+      if (site.keyOfficials !== undefined) {
+        if (!Array.isArray(site.keyOfficials)) {
+          issues.push({
+            path: `sites[${i}].keyOfficials`,
+            message: 'Must be an array.',
+          });
+        } else {
+          site.keyOfficials.forEach((official, j) => {
+            if (!isRecord(official) || !isNonEmptyString(official.role)) {
+              issues.push({
+                path: `sites[${i}].keyOfficials[${j}].role`,
+                message: 'Must be a non-empty string.',
+              });
+            }
+          });
+        }
+      }
     });
   }
 
@@ -191,12 +202,6 @@ export function validateClubConfig(raw: unknown): ValidationResult {
           message: 'Must be a non-empty string.',
         });
       }
-      if (!isFiniteNumber(cat.sortOrder)) {
-        issues.push({
-          path: `eventCategories[${i}].sortOrder`,
-          message: 'Must be a finite number.',
-        });
-      }
       if (!isFiniteNumber(cat.priority)) {
         issues.push({
           path: `eventCategories[${i}].priority`,
@@ -227,23 +232,6 @@ export function validateClubConfig(raw: unknown): ValidationResult {
             });
           }
         });
-      }
-      if (cat.keyOfficials !== undefined) {
-        if (!Array.isArray(cat.keyOfficials)) {
-          issues.push({
-            path: `eventCategories[${i}].keyOfficials`,
-            message: 'Must be an array.',
-          });
-        } else {
-          cat.keyOfficials.forEach((official, j) => {
-            if (!isRecord(official) || !isNonEmptyString(official.role)) {
-              issues.push({
-                path: `eventCategories[${i}].keyOfficials[${j}].role`,
-                message: 'Must be a non-empty string.',
-              });
-            }
-          });
-        }
       }
     });
   }
@@ -293,7 +281,7 @@ export function validateClubConfig(raw: unknown): ValidationResult {
           message: 'Must be a positive number.',
         });
       }
-      if (typeof ev.isEndurance !== 'boolean') {
+      if (ev.isEndurance !== undefined && typeof ev.isEndurance !== 'boolean') {
         issues.push({
           path: `events[${i}].isEndurance`,
           message: 'Must be a boolean.',
@@ -306,11 +294,39 @@ export function validateClubConfig(raw: unknown): ValidationResult {
             message: 'Must be an array of site IDs.',
           });
         } else {
+          const parentCat = Array.isArray(raw.eventCategories)
+            ? raw.eventCategories.find((c) => isRecord(c) && c.id === ev.eventCategoryId)
+            : undefined;
+          const catSiteIds =
+            parentCat && isRecord(parentCat) && Array.isArray(parentCat.siteIds)
+              ? (parentCat.siteIds as string[])
+              : [];
           ev.siteIds.forEach((sid, j) => {
             if (typeof sid !== 'string' || !siteIds.has(sid)) {
               issues.push({
                 path: `events[${i}].siteIds[${j}]`,
                 message: `Unknown siteId "${String(sid)}".`,
+              });
+            } else if (catSiteIds.length > 0 && !catSiteIds.includes(sid)) {
+              const siteObj = Array.isArray(raw.sites)
+                ? raw.sites.find((s) => isRecord(s) && s.id === sid)
+                : undefined;
+              const siteLabel =
+                siteObj && isRecord(siteObj) && isNonEmptyString(siteObj.name) ? siteObj.name : sid;
+              const agObj = Array.isArray(raw.ageGroups)
+                ? raw.ageGroups.find((g) => isRecord(g) && g.id === ev.ageGroupId)
+                : undefined;
+              const agLabel =
+                agObj && isRecord(agObj) && isNonEmptyString(agObj.label)
+                  ? agObj.label
+                  : String(ev.ageGroupId);
+              const catLabel =
+                parentCat && isRecord(parentCat) && isNonEmptyString(parentCat.name)
+                  ? parentCat.name
+                  : String(ev.eventCategoryId);
+              issues.push({
+                path: `events[${i}].siteIds[${j}]`,
+                message: `Event "${agLabel} — ${catLabel}": site "${siteLabel}" is not a potential site for category "${catLabel}".`,
               });
             }
           });

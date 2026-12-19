@@ -10,7 +10,12 @@ export function loadSavedConfig(): ClubConfig {
     const raw = localStorage.getItem(STORAGE_KEY);
     if (!raw) return SAMPLE_CONFIG;
     const result = validateClubConfigJson(raw);
-    return result.valid && result.config ? result.config : SAMPLE_CONFIG;
+    if (result.valid && result.config) return result.config;
+    const parsed = JSON.parse(raw) as ClubConfig;
+    if (parsed && typeof parsed === 'object' && parsed.club && Array.isArray(parsed.events)) {
+      return parsed;
+    }
+    return SAMPLE_CONFIG;
   } catch {
     return SAMPLE_CONFIG;
   }
@@ -18,7 +23,7 @@ export function loadSavedConfig(): ClubConfig {
 
 export function saveConfig(config: ClubConfig): void {
   localStorage.setItem(STORAGE_KEY, JSON.stringify(config, null, 2));
-  saveSelectedClubId(config.club.shortCode);
+  saveSelectedClubId(config.club.code);
 }
 
 export function clearSavedConfig(): void {
@@ -37,6 +42,24 @@ export function loadSelectedClubId(): string | null {
 export function saveSelectedClubId(clubId: string): void {
   try {
     localStorage.setItem(SELECTED_CLUB_KEY, clubId);
+  } catch {
+    // ignore storage errors
+  }
+}
+
+const SELECTED_PROGRAMME_KEY = 'eventtracker:selectedProgrammeId';
+
+export function loadSelectedProgrammeId(): string | null {
+  try {
+    return localStorage.getItem(SELECTED_PROGRAMME_KEY);
+  } catch {
+    return null;
+  }
+}
+
+export function saveSelectedProgrammeId(programmeId: string): void {
+  try {
+    localStorage.setItem(SELECTED_PROGRAMME_KEY, programmeId);
   } catch {
     // ignore storage errors
   }

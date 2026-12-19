@@ -128,7 +128,7 @@ Because browsers restrict silent filesystem access—even under `file://`—`Eve
 {
   "schemaVersion": 2,
   "club": { ... },
-  "keyPositions": [ ... ],
+  "roles": [ ... ],
   "ageGroups": [ ... ],
   "sites": [ ... ],
   "eventCategories": [ ... ],
@@ -142,7 +142,7 @@ Because browsers restrict silent filesystem access—even under `file://`—`Eve
 
 1. **`club` — Club Details**
    - `name` (`string`): Full club name.
-   - `shortCode` (`string`): Short identifier (e.g., 3–6 chars) for headers and exported files.
+   - `code` (`string`): Short identifier (e.g., 3–6 chars) for headers and exported files.
    - `dedication` (`string`, optional): Optional tribute line shown in the footer/about modal.
    - `theme` (`object`, optional): Club accent colours (e.g., `primary`, `secondary`).
    - *(Club logo is loaded from a standalone logo file in the club's config directory rather than inline JSON.)*

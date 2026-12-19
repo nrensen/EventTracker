@@ -3,7 +3,10 @@ import type { AppMode, ClubConfig } from './types/config';
 import { clearSavedConfig, loadSavedConfig, saveConfig } from './config/storage';
 import { SAMPLE_CONFIG } from './config/sampleConfig';
 import {
+  clearPersistedFolderHandle,
   openClubFolder,
+  persistFolderHandle,
+  restorePersistedClubFolder,
   revokeFolderAssetUrls,
   saveConfigToFolder,
   type OpenedClubFolder,
@@ -50,8 +53,24 @@ export function App() {
     return 'localStorage';
   }
 
+  useEffect(() => {
+    let cancelled = false;
+    void restorePersistedClubFolder().then((restored) => {
+      if (cancelled || !restored) return;
+      setClubFolder(restored);
+      if (restored.config) {
+        saveConfig(restored.config);
+        setConfig(restored.config);
+      }
+    });
+    return () => {
+      cancelled = true;
+    };
+  }, []);
+
   async function handleOpenClubFolder(): Promise<OpenedClubFolder> {
     const nextFolder = await openClubFolder(config);
+    await persistFolderHandle(nextFolder.handle);
     revokeFolderAssetUrls(clubFolder);
     setClubFolder(nextFolder);
     if (nextFolder.config) {
@@ -63,6 +82,7 @@ export function App() {
 
   function handleResetConfig() {
     clearSavedConfig();
+    void clearPersistedFolderHandle();
     revokeFolderAssetUrls(clubFolder);
     setClubFolder(null);
     setConfig(SAMPLE_CONFIG);
@@ -75,8 +95,7 @@ export function App() {
           {clubFolder?.logoUrl && (
             <img src={clubFolder.logoUrl} alt={`${config.club.name} logo`} className="brand-logo" />
           )}
-          <span className="brand-title">Tracker</span>
-          <span className="brand-club">{config.club.name}</span>
+          <span className="brand-title">{config.club.name} Event Tracker</span>
         </div>
         <div className="mode-tabs">
           <button
@@ -113,7 +132,7 @@ export function App() {
             onReset={handleResetConfig}
           />
         )}
-        {mode === 'grid' && <GridMode config={config} />}
+        {mode === 'grid' && <GridMode config={config} onSaveConfig={handleSaveConfig} />}
         {mode === 'list' && <ListMode config={config} />}
       </main>
     </div>
