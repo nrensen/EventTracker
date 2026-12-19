@@ -640,6 +640,25 @@ export function ConfigMode({
                     />
                   </div>
                 </label>
+                      <label className="checkbox-row span-2">
+                        <input
+                          type="checkbox"
+                          checked={Boolean(draft.club.theme?.wrapCellLabels)}
+                          onChange={(e) =>
+                            updateDraft((p) => ({
+                              ...p,
+                              club: {
+                                ...p.club,
+                                theme: {
+                                  ...p.club.theme,
+                                  wrapCellLabels: e.target.checked || undefined,
+                                },
+                              },
+                            }))
+                          }
+                        />
+                        <span>Wrap grid cell labels at spaces (e.g. &quot;200 P&quot; on 2 lines)</span>
+                      </label>
               </div>
               <p className="field-hint">
                 Club logo is loaded from the club&apos;s config directory (e.g. <code>logo.png</code>).

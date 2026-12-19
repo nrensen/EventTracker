@@ -5,6 +5,7 @@ export interface ClubTheme {
   firstCallOverdueColor?: string;
   activeColor?: string;
   completeColor?: string;
+  wrapCellLabels?: boolean;
 }
 
 export interface ClubDetails {

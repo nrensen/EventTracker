@@ -9,7 +9,8 @@
       "secondary": "#ff0000",
       "firstCallColor": "#fec87c",
       "firstCallOverdueColor": "#feb4b4",
-      "activeColor": "#90e472"
+      "activeColor": "#90e472",
+      "wrapCellLabels": true
     }
   },
   "roles": [
@@ -231,7 +232,7 @@
     },
     {
       "id": "lj_pit_1",
-      "name": "Long Jump Pit",
+      "name": "Long Jump",
       "description": "Near side (East)",
       "keyOfficials": [
         {
@@ -245,7 +246,7 @@
     },
     {
       "id": "e70e2d18-6134-48d7-99e5-3996e00208be",
-      "name": "Triple Jump Pit",
+      "name": "Triple Jump",
       "keyOfficials": [
         {
           "role": "KO",
@@ -283,7 +284,7 @@
     },
     {
       "id": "7c117d82-f995-4458-b7c1-64baca091945",
-      "name": "Shot Put",
+      "name": "Shot Put",
       "description": "Near the shed",
       "keyOfficials": [
         {
@@ -4067,13 +4068,9 @@
         "short_track::1",
         "lj_pit_1::0",
         "e70e2d18-6134-48d7-99e5-3996e00208be::0",
-        "discus_ring::0",
-        "discus_cage::0",
         "7c117d82-f995-4458-b7c1-64baca091945::0",
         "1639a2e8-aa35-49b8-bc28-d1d0ce39506f::0",
-        "51c36219-099c-494e-b15c-12367de3b13c::0",
-        "41839de0-e64e-47bb-95d6-a35a179ed296::0",
-        "faf6b24c-7842-4d1b-9ca9-85c3c92d5c42::0"
+        "51c36219-099c-494e-b15c-12367de3b13c::0"
       ],
       "headerColor": "#ffd9d9"
     },
@@ -4605,19 +4602,15 @@
         }
       },
       "defaultRowOrder": [
-        "short_track::0",
         "d73f5445-2bb9-4b60-8e6a-6c09b09f9e01::2",
         "d73f5445-2bb9-4b60-8e6a-6c09b09f9e01::0",
         "d73f5445-2bb9-4b60-8e6a-6c09b09f9e01::1",
         "lj_pit_1::0",
-        "e70e2d18-6134-48d7-99e5-3996e00208be::0",
         "41839de0-e64e-47bb-95d6-a35a179ed296::0",
         "faf6b24c-7842-4d1b-9ca9-85c3c92d5c42::0",
         "7c117d82-f995-4458-b7c1-64baca091945::0",
         "discus_ring::0",
-        "discus_cage::0",
-        "51c36219-099c-494e-b15c-12367de3b13c::0",
-        "1639a2e8-aa35-49b8-bc28-d1d0ce39506f::0"
+        "51c36219-099c-494e-b15c-12367de3b13c::0"
       ],
       "headerColor": "#d9ffd9"
     },
@@ -5223,15 +5216,12 @@
         "d73f5445-2bb9-4b60-8e6a-6c09b09f9e01::1",
         "d73f5445-2bb9-4b60-8e6a-6c09b09f9e01::0",
         "d73f5445-2bb9-4b60-8e6a-6c09b09f9e01::2",
-        "lj_pit_1::0",
         "e70e2d18-6134-48d7-99e5-3996e00208be::0",
         "faf6b24c-7842-4d1b-9ca9-85c3c92d5c42::0",
         "7c117d82-f995-4458-b7c1-64baca091945::0",
         "discus_ring::0",
         "discus_cage::0",
-        "51c36219-099c-494e-b15c-12367de3b13c::0",
-        "1639a2e8-aa35-49b8-bc28-d1d0ce39506f::0",
-        "41839de0-e64e-47bb-95d6-a35a179ed296::0"
+        "51c36219-099c-494e-b15c-12367de3b13c::0"
       ],
       "headerColor": "#d9d9ff"
     }

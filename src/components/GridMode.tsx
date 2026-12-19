@@ -823,24 +823,28 @@ export function GridMode({ config, onSaveConfig }: GridModeProps) {
                         setDraggedRowKey(null);
                       }}
                     >
-                      <span style={{ opacity: 0.45, marginRight: '0.25rem' }}>⋮⋮</span>
-                      {site.name}
-                      {subRow.cells.size === 0 && (
-                        <span className="row-header-actions">
-                          <button
-                            type="button"
-                            className="row-mini-btn"
-                            title={`Remove empty ${site.name} row`}
-                            aria-label={`Remove empty ${site.name} row`}
-                            onClick={(e) => {
-                              e.stopPropagation();
-                              removeEmptySubRow(site.id, subRow.row);
-                            }}
-                          >
-                            ×
-                          </button>
-                        </span>
-                      )}
+                      <div className="row-header-inner">
+                        <span className="row-grip" aria-hidden="true">⋮⋮</span>
+                        <div className="row-header-text">
+                          {site.name}
+                          {subRow.cells.size === 0 && (
+                            <span className="row-header-actions">
+                              <button
+                                type="button"
+                                className="row-mini-btn"
+                                title={`Remove empty ${site.name} row`}
+                                aria-label={`Remove empty ${site.name} row`}
+                                onClick={(e) => {
+                                  e.stopPropagation();
+                                  removeEmptySubRow(site.id, subRow.row);
+                                }}
+                              >
+                                ×
+                              </button>
+                            </span>
+                          )}
+                        </div>
+                      </div>
                     </th>
                     {visibleAgeGroups.map((ag) => {
                       const ev = subRow.cells.get(ag.id);
@@ -915,7 +919,15 @@ export function GridMode({ config, onSaveConfig }: GridModeProps) {
                                 {hintRank}
                               </span>
                             )}
-                            <span className="cell-abbr">{cat?.abbreviation ?? '?'}</span>
+                            <span className="cell-abbr">
+                              {config.club.theme?.wrapCellLabels
+                                ? (cat?.abbreviation ?? '?').split(/\s+/).map((part, i) => (
+                                    <span key={i} style={{ display: 'block' }}>
+                                      {part}
+                                    </span>
+                                  ))
+                                : (cat?.abbreviation ?? '?')}
+                            </span>
                             {timerRef && (
                               <span className="cell-timer">{formatElapsed(now - timerRef)}</span>
                             )}
