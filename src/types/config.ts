@@ -11,15 +11,22 @@ export interface ClubTheme {
 export interface ClubDetails {
   name: string;
   code: string;
+  logoFile?: string;
   dedication?: string;
   theme?: ClubTheme;
+}
+
+export interface Person {
+  id: string;
+  name: string;
+  photoFile?: string;
+  notes?: string;
 }
 
 export interface ClubRole {
   id: string;
   title: string;
-  name: string;
-  photoFile?: string;
+  personId?: string;
   responsibilities?: string[];
   notes?: string;
 }
@@ -32,8 +39,7 @@ export interface AgeGroup {
 
 export interface KeyOfficial {
   role: string;
-  personName?: string;
-  candidates?: string[];
+  personIds?: string[];
   notes?: string;
 }
 
@@ -56,12 +62,6 @@ export interface EventCategory {
   siteIds: string[];
 }
 
-export interface ClubRecord {
-  holder: string;
-  mark: string;
-  year?: number | string;
-}
-
 export interface EventDefinition {
   id: string;
   eventCategoryId: string;
@@ -69,7 +69,6 @@ export interface EventDefinition {
   estimatedMinutes: number;
   cooldownMinutes?: number;
   siteIds?: string[];
-  record?: ClubRecord;
   technicalNotes?: string;
 }
 
@@ -105,7 +104,9 @@ export interface SchedulingRules {
 export interface ClubConfig {
   schemaVersion: 2;
   club: ClubDetails;
+  people: Person[];
   roles: ClubRole[];
+  eventRoles?: string[];
   ageGroups: AgeGroup[];
   sites: Site[];
   eventCategories: EventCategory[];

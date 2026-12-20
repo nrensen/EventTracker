@@ -18,9 +18,10 @@ import { loadSelectedProgrammeId, saveSelectedProgrammeId } from '../config/stor
 
 interface ListModeProps {
   config: ClubConfig;
+  onResetMeet?: () => void;
 }
 
-export function ListMode({ config }: ListModeProps) {
+export function ListMode({ config, onResetMeet }: ListModeProps) {
   const [selectedProgrammeId, setSelectedProgrammeId] = useState<string>(() => {
     const saved = loadSelectedProgrammeId();
     if (saved && config.programmes.some((p) => p.id === saved)) return saved;
@@ -144,6 +145,7 @@ export function ListMode({ config }: ListModeProps) {
     setPendingOrder([]);
     saveMeetState(config.club.code, activeProgramme.id, {});
     clearPendingOrder(config.club.code, activeProgramme.id);
+    onResetMeet?.();
     setShowResetMeetConfirm(false);
   }
 
@@ -451,10 +453,17 @@ export function ListMode({ config }: ListModeProps) {
                       onChange={(e) => updateAssignedOfficial(site.id, e.target.value)}
                     />
                     <datalist id={listId}>
-                      {(site.keyOfficials ?? []).map((o, i) => {
-                        const val = o.personName || o.role;
-                        return <option key={i} value={val} />;
-                      })}
+                      {(() => {
+                        const poolIds = new Set(
+                          (site.keyOfficials ?? []).flatMap((o) => o.personIds ?? []),
+                        );
+                        const allPeople = config.people ?? [];
+                        const ordered = [
+                          ...allPeople.filter((pe) => poolIds.has(pe.id)),
+                          ...allPeople.filter((pe) => !poolIds.has(pe.id)),
+                        ];
+                        return ordered.map((pe) => <option key={pe.id} value={pe.name} />);
+                      })()}
                     </datalist>
                   </label>
                 );

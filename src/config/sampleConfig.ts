@@ -11,19 +11,30 @@ export const SAMPLE_CONFIG: ClubConfig = {
       secondary: '#f59e0b',
     },
   },
+  people: [
+    {
+      id: 'alex_taylor',
+      name: 'Alex Taylor',
+      photoFile: 'president.jpg',
+      notes: 'Usually near the announcer tent.',
+    },
+    {
+      id: 'sam_jordan',
+      name: 'Sam Jordan',
+    },
+  ],
   roles: [
     {
       id: 'president',
       title: 'President',
-      name: 'Alex Taylor',
-      photoFile: 'president.jpg',
+      personId: 'alex_taylor',
       responsibilities: ['general', 'complaints', 'policy'],
       notes: 'Usually near the announcer tent.',
     },
     {
       id: 'registrar',
       title: 'Registrar',
-      name: 'Sam Jordan',
+      personId: 'sam_jordan',
       responsibilities: ['registrations', 'age groups', 'transfers'],
     },
   ],

@@ -62,7 +62,11 @@ export async function openClubFolder(fallbackConfig: ClubConfig): Promise<Opened
   const validation = validateClubConfigJson(rawConfigJson);
 
   let logoUrl: string | undefined;
-  for (const candidate of LOGO_CANDIDATES) {
+  const configuredLogo = validation.config?.club.logoFile?.trim();
+  const logoCandidates = configuredLogo
+    ? [configuredLogo, ...LOGO_CANDIDATES.filter((c) => c !== configuredLogo)]
+    : LOGO_CANDIDATES;
+  for (const candidate of logoCandidates) {
     logoUrl = await tryReadFileAsObjectUrl(handle, candidate);
     if (logoUrl) break;
   }
@@ -71,11 +75,11 @@ export async function openClubFolder(fallbackConfig: ClubConfig): Promise<Opened
   if (validation.valid && validation.config) {
     try {
       const photosDir = await handle.getDirectoryHandle('photos');
-      for (const pos of validation.config.roles) {
-        if (!pos.photoFile) continue;
-        const url = await tryReadFileAsObjectUrl(photosDir, pos.photoFile);
+      for (const person of validation.config.people ?? []) {
+        if (!person.photoFile) continue;
+        const url = await tryReadFileAsObjectUrl(photosDir, person.photoFile);
         if (url) {
-          photoUrls[pos.photoFile] = url;
+          photoUrls[person.photoFile] = url;
         }
       }
     } catch {
@@ -196,7 +200,11 @@ export async function restorePersistedClubFolder(): Promise<OpenedClubFolder | n
     const validation = validateClubConfigJson(rawConfigJson);
 
     let logoUrl: string | undefined;
-    for (const candidate of LOGO_CANDIDATES) {
+    const configuredLogo = validation.config?.club.logoFile?.trim();
+    const logoCandidates = configuredLogo
+      ? [configuredLogo, ...LOGO_CANDIDATES.filter((c) => c !== configuredLogo)]
+      : LOGO_CANDIDATES;
+    for (const candidate of logoCandidates) {
       logoUrl = await tryReadFileAsObjectUrl(handle, candidate);
       if (logoUrl) break;
     }
@@ -205,10 +213,10 @@ export async function restorePersistedClubFolder(): Promise<OpenedClubFolder | n
     if (validation.valid && validation.config) {
       try {
         const photosDir = await handle.getDirectoryHandle('photos');
-        for (const pos of validation.config.roles) {
-          if (!pos.photoFile) continue;
-          const url = await tryReadFileAsObjectUrl(photosDir, pos.photoFile);
-          if (url) photoUrls[pos.photoFile] = url;
+        for (const person of validation.config.people ?? []) {
+          if (!person.photoFile) continue;
+          const url = await tryReadFileAsObjectUrl(photosDir, person.photoFile);
+          if (url) photoUrls[person.photoFile] = url;
         }
       } catch {
         // optional

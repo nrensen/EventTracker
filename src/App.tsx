@@ -12,6 +12,7 @@ import {
   type OpenedClubFolder,
 } from './config/folderAccess';
 import { ConfigMode } from './components/ConfigMode';
+import { CollapsibleCard } from './components/CollapsibleCard';
 import { GridMode } from './components/GridMode';
 import { ListMode } from './components/ListMode';
 
@@ -19,6 +20,38 @@ export function App() {
   const [config, setConfig] = useState<ClubConfig>(() => loadSavedConfig());
   const [mode, setMode] = useState<AppMode>('grid');
   const [clubFolder, setClubFolder] = useState<OpenedClubFolder | null>(null);
+  const [showRolesModal, setShowRolesModal] = useState(false);
+  const [showEventRolesModal, setShowEventRolesModal] = useState(false);
+  const [expandedRoleId, setExpandedRoleId] = useState<string | null>(null);
+  const [eventRoleAssignments, setEventRoleAssignments] = useState<Record<string, string>>(() => {
+    try {
+      const raw = localStorage.getItem('eventtracker:eventRoles');
+      return raw ? (JSON.parse(raw) as Record<string, string>) : {};
+    } catch {
+      return {};
+    }
+  });
+
+  function handleResetEventRoles() {
+    setEventRoleAssignments({});
+    try {
+      localStorage.removeItem('eventtracker:eventRoles');
+    } catch {
+      // ignore storage errors
+    }
+  }
+
+  function updateEventRoleAssignment(roleName: string, personName: string) {
+    setEventRoleAssignments((prev) => {
+      const next = { ...prev, [roleName]: personName };
+      try {
+        localStorage.setItem('eventtracker:eventRoles', JSON.stringify(next));
+      } catch {
+        // ignore storage errors
+      }
+      return next;
+    });
+  }
 
   useEffect(() => {
     const root = document.documentElement;
@@ -112,6 +145,12 @@ export function App() {
           >
             List
           </button>
+          <button type="button" onClick={() => setShowRolesModal(true)}>
+            Club Roles
+          </button>
+          <button type="button" onClick={() => setShowEventRolesModal(true)}>
+            Event Roles
+          </button>
           <button
             type="button"
             className={mode === 'config' ? 'active' : ''}
@@ -127,14 +166,187 @@ export function App() {
           <ConfigMode
             config={config}
             activeFolderName={clubFolder?.folderName}
+            photoUrls={clubFolder?.photoUrls ?? {}}
             onOpenFolder={handleOpenClubFolder}
             onSave={handleSaveConfig}
             onReset={handleResetConfig}
           />
         )}
-        {mode === 'grid' && <GridMode config={config} onSaveConfig={handleSaveConfig} />}
-        {mode === 'list' && <ListMode config={config} />}
+        {mode === 'grid' && (
+          <GridMode
+            config={config}
+            photoUrls={clubFolder?.photoUrls ?? {}}
+            onSaveConfig={handleSaveConfig}
+            onResetMeet={handleResetEventRoles}
+          />
+        )}
+        {mode === 'list' && <ListMode config={config} onResetMeet={handleResetEventRoles} />}
       </main>
+
+      {showEventRolesModal && (
+        <div
+          className="modal-backdrop"
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="event-roles-dir-title"
+          onMouseDown={(e) => {
+            if (e.target === e.currentTarget) setShowEventRolesModal(false);
+          }}
+        >
+          <div className="modal-card" onClick={(e) => e.stopPropagation()}>
+            <h2 id="event-roles-dir-title">Event Roles (Today)</h2>
+            <p className="muted">
+              Pick from your People directory or type any ad-hoc volunteer name for today.
+            </p>
+            {(config.eventRoles ?? []).length === 0 ? (
+              <p className="field-hint">
+                No event roles configured yet. Add them in Config → Event Roles.
+              </p>
+            ) : (
+              <div className="form-grid" style={{ gridTemplateColumns: '1fr' }}>
+                {(config.eventRoles ?? []).map((roleName) => {
+                  const listId = `event-role-people-${roleName.replace(/\s+/g, '-')}`;
+                  const value = eventRoleAssignments[roleName] ?? '';
+                  const matchedPerson = (config.people ?? []).find(
+                    (pe) => pe.name.trim().toLowerCase() === value.trim().toLowerCase(),
+                  );
+                  const matchedPhotoUrl = matchedPerson?.photoFile
+                    ? clubFolder?.photoUrls[matchedPerson.photoFile]
+                    : undefined;
+                  return (
+                    <label key={roleName}>
+                      <span>{roleName}</span>
+                      <div style={{ display: 'flex', gap: '0.5rem', alignItems: 'center' }}>
+                        {matchedPhotoUrl && (
+                          <img
+                            src={matchedPhotoUrl}
+                            alt={matchedPerson?.name}
+                            className="role-photo-preview"
+                            style={{ marginTop: 0, width: '40px', height: '40px', flexShrink: 0 }}
+                          />
+                        )}
+                        <input
+                          type="text"
+                          style={{ flex: 1 }}
+                          list={listId}
+                          placeholder="Pick or type volunteer name"
+                          value={value}
+                          onChange={(e) => updateEventRoleAssignment(roleName, e.target.value)}
+                        />
+                        {value && (
+                          <button
+                            type="button"
+                            className="small"
+                            title="Clear to see full list"
+                            aria-label={`Clear ${roleName}`}
+                            onClick={() => updateEventRoleAssignment(roleName, '')}
+                          >
+                            ×
+                          </button>
+                        )}
+                      </div>
+                      <datalist id={listId}>
+                        {(config.people ?? []).map((pe) => (
+                          <option key={pe.id} value={pe.name} />
+                        ))}
+                      </datalist>
+                    </label>
+                  );
+                })}
+              </div>
+            )}
+            <div className="modal-actions">
+              <button
+                type="button"
+                className="primary"
+                onClick={() => setShowEventRolesModal(false)}
+              >
+                Done
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {showRolesModal && (
+        <div
+          className="modal-backdrop"
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="roles-dir-title"
+          onClick={() => setShowRolesModal(false)}
+        >
+          <div
+            className="modal-card"
+            style={{ maxWidth: '720px' }}
+            onClick={(e) => e.stopPropagation()}
+          >
+            <h2 id="roles-dir-title">Club Roles</h2>
+            {config.roles.length === 0 ? (
+              <p className="muted">No roles configured yet. Add them in Config → Roles.</p>
+            ) : (
+              <div style={{ display: 'flex', flexDirection: 'column', gap: '0.5rem', maxHeight: '65vh', overflowY: 'auto' }}>
+                {config.roles.map((role) => {
+                  const person = (config.people ?? []).find((pe) => pe.id === role.personId);
+                  const photoUrl = person?.photoFile
+                    ? clubFolder?.photoUrls[person.photoFile]
+                    : undefined;
+                  const personName = person?.name ?? 'Unassigned';
+                  const isExpanded = expandedRoleId === role.id;
+                  return (
+                    <CollapsibleCard
+                      key={role.id}
+                      title={role.title}
+                      subtitle={personName}
+                      isExpanded={isExpanded}
+                      onToggle={() => setExpandedRoleId(isExpanded ? null : role.id)}
+                    >
+                      <div className="role-dir-card" style={{ border: 'none', borderTop: '1px solid #e2e8f0', borderRadius: 0 }}>
+                        {photoUrl ? (
+                          <img
+                            src={photoUrl}
+                            alt={personName}
+                            className="role-dir-photo"
+                            style={{ maxWidth: '320px', alignSelf: 'center' }}
+                          />
+                        ) : (
+                          <div
+                            className="role-dir-photo placeholder"
+                            style={{ maxWidth: '240px', alignSelf: 'center' }}
+                          >
+                            {(personName || role.title || '?').slice(0, 1).toUpperCase()}
+                          </div>
+                        )}
+                        <div className="role-dir-body">
+                          {role.responsibilities && role.responsibilities.length > 0 && (
+                            <div className="chip-list" style={{ marginTop: '0.25rem' }}>
+                              {role.responsibilities.map((r, i) => (
+                                <span key={i} className="chip">
+                                  {r}
+                                </span>
+                              ))}
+                            </div>
+                          )}
+                          {role.notes && <div className="field-hint">{role.notes}</div>}
+                        </div>
+                      </div>
+                    </CollapsibleCard>
+                  );
+                })}
+              </div>
+            )}
+            <div className="modal-actions">
+              <button
+                type="button"
+                className="primary"
+                onClick={() => setShowRolesModal(false)}
+              >
+                Close
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   );
 }

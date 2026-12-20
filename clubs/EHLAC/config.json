@@ -11,14 +11,45 @@
       "firstCallOverdueColor": "#feb4b4",
       "activeColor": "#90e472",
       "wrapCellLabels": true
-    }
+    },
+    "logoFile": "ehlac.png"
   },
+  "people": [
+    {
+      "id": "b4478b2d-96d4-40cf-817c-6d503b9e85cb",
+      "name": "Craig Harris",
+      "photoFile": "craigharris.png"
+    },
+    {
+      "id": "5d9701d5-e20c-4544-8c6a-6d9ea15bcacf",
+      "name": "Pete"
+    },
+    {
+      "id": "cfc5f45b-e293-4e7c-bded-583a91b61bc4",
+      "name": "Nathanael Rensen",
+      "photoFile": "nathanaelrensen.png"
+    },
+    {
+      "id": "b5e6ae17-b843-4031-b4d5-489c05d90a28",
+      "name": "Kristina Carver",
+      "photoFile": "kristinacarver.png"
+    },
+    {
+      "id": "6816135e-00f9-4f0c-8078-6fd11d02b98a",
+      "name": "Erin McKinlay",
+      "photoFile": "erinmckinlay.png"
+    },
+    {
+      "id": "63abbdeb-68f6-4efa-8593-ffc8d0d189ea",
+      "name": "Jacob Shelfhout",
+      "photoFile": "jacobshelfhout.png"
+    }
+  ],
   "roles": [
     {
       "id": "president",
       "title": "President",
-      "name": "Craig Harris",
-      "photoFile": "president.jpg",
+      "personId": "b4478b2d-96d4-40cf-817c-6d503b9e85cb",
       "responsibilities": [
         "Policy",
         "Dispute Resolution"
@@ -27,7 +58,7 @@
     {
       "id": "registrar",
       "title": "Arena Manager",
-      "name": "Craig Harris",
+      "personId": "b4478b2d-96d4-40cf-817c-6d503b9e85cb",
       "responsibilities": [
         "Event day coordination",
         "Event dispute resolution"
@@ -184,25 +215,21 @@
       "keyOfficials": [
         {
           "role": "Starter",
-          "notes": "",
-          "candidates": [
-            "Pete",
-            "Nathanael"
+          "personIds": [
+            "5d9701d5-e20c-4544-8c6a-6d9ea15bcacf",
+            "cfc5f45b-e293-4e7c-bded-583a91b61bc4"
           ]
         },
         {
           "role": "Timing Desk",
-          "personName": "Tiff",
-          "notes": ""
+          "personIds": []
         },
         {
           "role": "Hand Timer",
-          "notes": "",
-          "candidates": [
-            "Someone"
-          ]
+          "personIds": []
         }
-      ]
+      ],
+      "description": "110m 8 laned straight track on the Eastern side of oval"
     },
     {
       "id": "d73f5445-2bb9-4b60-8e6a-6c09b09f9e01",
@@ -210,37 +237,32 @@
       "keyOfficials": [
         {
           "role": "Starter",
-          "notes": "",
-          "candidates": [
-            "Craig",
-            "Nathanael"
+          "personIds": [
+            "cfc5f45b-e293-4e7c-bded-583a91b61bc4",
+            "b4478b2d-96d4-40cf-817c-6d503b9e85cb"
           ]
         },
         {
           "role": "Gate Operator",
-          "personName": "Christina",
-          "notes": ""
+          "personIds": [
+            "b5e6ae17-b843-4031-b4d5-489c05d90a28"
+          ]
         },
         {
           "role": "Hand Timer",
-          "notes": "",
-          "candidates": [
-            "Someone"
-          ]
+          "personIds": []
         }
-      ]
+      ],
+      "description": "400m 8 laned circular track running around the oval"
     },
     {
       "id": "lj_pit_1",
       "name": "Long Jump",
-      "description": "Near side (East)",
+      "description": "Near side Eastern pit",
       "keyOfficials": [
         {
           "role": "KO",
-          "candidates": [
-            "Aisha",
-            "Chris"
-          ]
+          "personIds": []
         }
       ]
     },
@@ -250,47 +272,48 @@
       "keyOfficials": [
         {
           "role": "KO",
-          "candidates": [
-            "Aisha",
-            "Chris"
-          ]
+          "personIds": []
         }
       ],
-      "description": "Far side (West)"
+      "description": "Far side Western pit"
     },
     {
       "id": "discus_ring",
       "name": "Discus Open",
-      "description": "Middle of Oval",
+      "description": "Middle of oval to the East of Javelin",
       "keyOfficials": [
         {
           "role": "KO",
-          "personName": "Erin",
-          "notes": ""
+          "personIds": [
+            "6816135e-00f9-4f0c-8078-6fd11d02b98a"
+          ]
         }
       ]
     },
     {
       "id": "discus_cage",
       "name": "Discus Cage",
-      "description": "South East corner",
+      "description": "South East corner of the oval",
       "keyOfficials": [
         {
           "role": "KO",
-          "notes": "Required for older groups.",
-          "personName": "Erin"
+          "personIds": [
+            "6816135e-00f9-4f0c-8078-6fd11d02b98a"
+          ],
+          "notes": "Required for older groups."
         }
       ]
     },
     {
       "id": "7c117d82-f995-4458-b7c1-64baca091945",
       "name": "Shot Put",
-      "description": "Near the shed",
+      "description": "In front of the shed",
       "keyOfficials": [
         {
           "role": "KO",
-          "personName": "Jacob",
-          "notes": ""
+          "personIds": [
+            "63abbdeb-68f6-4efa-8593-ffc8d0d189ea"
+          ]
         }
       ]
     },
@@ -301,21 +324,21 @@
       "keyOfficials": [
         {
           "role": "KO",
-          "personName": "Jacob",
-          "notes": ""
+          "personIds": [
+            "63abbdeb-68f6-4efa-8593-ffc8d0d189ea"
+          ]
         }
       ]
     },
     {
       "id": "1639a2e8-aa35-49b8-bc28-d1d0ce39506f",
       "name": "Vortex",
-      "description": "West of oval",
+      "description": "Western side of the oval outside the long track",
       "keyOfficials": [
         {
           "role": "KO",
-          "notes": "",
-          "candidates": [
-            "Erin"
+          "personIds": [
+            "6816135e-00f9-4f0c-8078-6fd11d02b98a"
           ]
         }
       ]
@@ -326,8 +349,9 @@
       "keyOfficials": [
         {
           "role": "KO",
-          "personName": "Erin",
-          "notes": ""
+          "personIds": [
+            "6816135e-00f9-4f0c-8078-6fd11d02b98a"
+          ]
         }
       ]
     },
@@ -337,8 +361,7 @@
       "keyOfficials": [
         {
           "role": "KO",
-          "personName": "Chris",
-          "notes": ""
+          "personIds": []
         }
       ]
     }
@@ -4666,8 +4689,6 @@
         "7081a385-09e4-4b86-892d-cabe60cc74a7",
         "d4836b3e-7b6d-4360-a73c-61f14a91006c",
         "c5e30787-5e61-4b18-bceb-105808b1ded0",
-        "09a6629a-cddb-4332-a600-0e5c3ade329d",
-        "06dbdae6-2bee-4869-ac8e-4cb5fc2e5b1b",
         "18a6804b-1e08-440e-af0e-18a68e9a893a",
         "3b9c61fe-6226-44f0-b211-89cce636b5ab",
         "53f62870-f2d7-4323-ac48-8d168e3c101b",
@@ -4729,13 +4750,15 @@
         "cd68e6ba-9a56-4f62-8b3b-df754dba7c39",
         "75463c0c-accb-4352-90b5-37629d42bcde",
         "edd6eb8c-b2aa-41ad-9ba7-1364e2ad0441",
-        "0e5f7a43-997f-40fa-b761-f43522cae627",
         "bb491322-d152-41c8-b4b1-62be31e7a8f0",
         "6709df40-e04a-48ef-aa19-17d7c1fad3bb",
         "b03ede4d-abe4-418d-b804-8d4029f91525",
         "803c85df-0b86-484b-885a-08a34c30b957",
         "05f7be9a-f3a6-4718-b91e-c27660836544",
-        "8c42b6e5-0893-4b46-8e59-58c92c142eac"
+        "8c42b6e5-0893-4b46-8e59-58c92c142eac",
+        "0e5f7a43-997f-40fa-b761-f43522cae627",
+        "09a6629a-cddb-4332-a600-0e5c3ade329d",
+        "06dbdae6-2bee-4869-ac8e-4cb5fc2e5b1b"
       ],
       "defaultLayout": {
         "65769498-838e-416f-8d53-13dad700633c": {
@@ -4775,10 +4798,6 @@
           "row": 0
         },
         "4ec24187-eb6e-459a-998f-48b4cbe3d08a": {
-          "siteId": "short_track",
-          "row": 0
-        },
-        "924e4f56-cbe8-4a43-b273-4eeb7ac83ea9": {
           "siteId": "short_track",
           "row": 0
         },
@@ -5234,5 +5253,13 @@
     "durationWeight": 5,
     "sequencingHints": [],
     "maxHints": 4
-  }
+  },
+  "eventRoles": [
+    "Arena Manager",
+    "First Aid Officer",
+    "BBQ Cook",
+    "Kitchen Manager",
+    "Kitchen Sales",
+    "Kitchen Hand"
+  ]
 }

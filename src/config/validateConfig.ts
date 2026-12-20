@@ -64,6 +64,22 @@ export function validateClubConfig(raw: unknown): ValidationResult {
     }
   }
 
+  // people
+  const personIds = new Set<string>();
+  if (!Array.isArray(raw.people)) {
+    issues.push({ path: 'people', message: 'Must be an array.' });
+  } else {
+    for (const id of checkUniqueIds(raw.people, 'people', issues)) {
+      personIds.add(id);
+    }
+    raw.people.forEach((person, i) => {
+      if (!isRecord(person)) return;
+      if (!isNonEmptyString(person.name)) {
+        issues.push({ path: `people[${i}].name`, message: `Person #${i + 1}: name is required.` });
+      }
+    });
+  }
+
   // roles
   if (!Array.isArray(raw.roles)) {
     issues.push({ path: 'roles', message: 'Must be an array.' });
@@ -71,18 +87,14 @@ export function validateClubConfig(raw: unknown): ValidationResult {
     checkUniqueIds(raw.roles, 'roles', issues);
     raw.roles.forEach((pos, i) => {
       if (!isRecord(pos)) return;
-      const label = isNonEmptyString(pos.title)
-        ? `Role "${pos.title}"`
-        : isNonEmptyString(pos.name)
-          ? `Role "${pos.name}"`
-          : `Role #${i + 1}`;
+      const label = isNonEmptyString(pos.title) ? `Role "${pos.title}"` : `Role #${i + 1}`;
       if (!isNonEmptyString(pos.title)) {
         issues.push({ path: `roles[${i}].title`, message: `${label}: title is required.` });
       }
-      if (!isNonEmptyString(pos.name)) {
+      if (pos.personId !== undefined && (typeof pos.personId !== 'string' || !personIds.has(pos.personId))) {
         issues.push({
-          path: `roles[${i}].name`,
-          message: `${label}: name is required.`,
+          path: `roles[${i}].personId`,
+          message: `${label}: unknown personId "${String(pos.personId)}".`,
         });
       }
     });

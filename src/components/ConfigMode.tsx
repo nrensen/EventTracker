@@ -5,6 +5,7 @@ import type {
   ClubRole,
   EventCategory,
   EventDefinition,
+  Person,
   Programme,
   Site,
 } from '../types/config';
@@ -20,7 +21,9 @@ import { SitePriorityList } from './SitePriorityList';
 
 type ConfigTab =
   | 'club'
+  | 'people'
   | 'roles'
+  | 'eventRoles'
   | 'ageGroups'
   | 'sites'
   | 'eventCategories'
@@ -31,7 +34,9 @@ type ConfigTab =
 
 const TABS: { id: ConfigTab; label: string }[] = [
   { id: 'club', label: 'Club' },
-  { id: 'roles', label: 'Roles' },
+  { id: 'people', label: 'People' },
+  { id: 'roles', label: 'Club Roles' },
+  { id: 'eventRoles', label: 'Event Roles' },
   { id: 'ageGroups', label: 'Age Groups' },
   { id: 'sites', label: 'Sites' },
   { id: 'eventCategories', label: 'Categories' },
@@ -44,6 +49,7 @@ const TABS: { id: ConfigTab; label: string }[] = [
 interface ConfigModeProps {
   config: ClubConfig;
   activeFolderName?: string;
+  photoUrls?: Record<string, string>;
   onOpenFolder: () => Promise<OpenedClubFolder>;
   onSave: (config: ClubConfig) => Promise<'folder' | 'localStorage'>;
   onReset: () => void;
@@ -143,6 +149,7 @@ function siteAttributesToString(attrs?: Site['attributes']): string {
 export function ConfigMode({
   config,
   activeFolderName,
+  photoUrls = {},
   onOpenFolder,
   onSave,
   onReset,
@@ -442,6 +449,20 @@ export function ConfigMode({
                   />
                 </label>
                 <label className="span-2">
+                  <span>Logo File (optional, in club folder)</span>
+                  <input
+                    type="text"
+                    placeholder="e.g. logo.png"
+                    value={draft.club.logoFile ?? ''}
+                    onChange={(e) =>
+                      updateDraft((p) => ({
+                        ...p,
+                        club: { ...p.club, logoFile: e.target.value || undefined },
+                      }))
+                    }
+                  />
+                </label>
+                <label className="span-2">
                   <span>Dedication (optional)</span>
                   <input
                     type="text"
@@ -660,9 +681,216 @@ export function ConfigMode({
                         <span>Wrap grid cell labels at spaces (e.g. &quot;200 P&quot; on 2 lines)</span>
                       </label>
               </div>
+            </div>
+          )}
+
+          {tab === 'people' && (
+            <div className="form-section" onDragOver={(e) => e.preventDefault()}>
+              <div className="section-bar">
+                <div>
+                  <h2>People</h2>
+                  <p className="field-hint">
+                    Central directory of club volunteers &amp; officials. Drag rows (⋮⋮) to reorder.
+                  </p>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => {
+                    const newId = generateId();
+                    updateDraft((p) => ({
+                      ...p,
+                      people: [...(p.people ?? []), { id: newId, name: '' }],
+                    }));
+                    setExpandedItemKey(`people:${newId}`);
+                  }}
+                >
+                  + Add Person
+                </button>
+              </div>
+              {(draft.people ?? []).map((person, idx) => {
+                const updatePerson = (patch: Partial<Person>) =>
+                  updateDraft((p) => ({
+                    ...p,
+                    people: (p.people ?? []).map((item, i) =>
+                      i === idx ? { ...item, ...patch } : item,
+                    ),
+                  }));
+                const itemKey = `people:${person.id}`;
+                const isExpanded = expandedItemKey === itemKey;
+                const hasError = Boolean(fieldError(`people[${idx}].name`));
+                return (
+                  <div
+                    key={person.id}
+                    onDragOver={(e) => e.preventDefault()}
+                    onDragEnter={() => {
+                      if (draggedItem?.section === 'people' && draggedItem.id !== person.id) {
+                        updateDraft((p) => ({
+                          ...p,
+                          people: moveById(p.people ?? [], draggedItem.id, person.id),
+                        }));
+                      }
+                    }}
+                    onDrop={() => setDraggedItem(null)}
+                    className={
+                      draggedItem?.section === 'people' && draggedItem.id === person.id
+                        ? 'dragging'
+                        : ''
+                    }
+                  >
+                    <CollapsibleCard
+                      title={`⋮⋮ ${person.name || '(Unnamed person)'}`}
+                      isExpanded={isExpanded}
+                      hasError={hasError}
+                      headerDraggable
+                      onHeaderDragStart={() => setDraggedItem({ section: 'people', id: person.id })}
+                      onHeaderDragEnd={() => setDraggedItem(null)}
+                      onToggle={() => setExpandedItemKey(isExpanded ? null : itemKey)}
+                    >
+                      <div className="form-grid" style={{ gridTemplateColumns: '1fr' }}>
+                        <div style={{ display: 'flex', gap: '1rem', alignItems: 'stretch' }}>
+                          <div style={{ flex: 1, display: 'flex', flexDirection: 'column', gap: '0.75rem' }}>
+                            <label className={fieldError(`people[${idx}].name`) ? 'has-error' : ''}>
+                              <span>Name *</span>
+                              <input
+                                type="text"
+                                placeholder="e.g. Alex Taylor"
+                                value={person.name}
+                                onChange={(e) => updatePerson({ name: e.target.value })}
+                              />
+                              {fieldError(`people[${idx}].name`) && (
+                                <span className="field-error">Required</span>
+                              )}
+                            </label>
+                            <label>
+                              <span>Photo File (in photos/)</span>
+                              <input
+                                type="text"
+                                placeholder="e.g. alex.jpg"
+                                value={person.photoFile ?? ''}
+                                onChange={(e) =>
+                                  updatePerson({ photoFile: e.target.value || undefined })
+                                }
+                              />
+                            </label>
+                          </div>
+                          {person.photoFile && photoUrls[person.photoFile] && (
+                            <img
+                              src={photoUrls[person.photoFile]}
+                              alt={person.name}
+                              className="role-photo-preview"
+                              style={{ marginTop: 0, width: 'auto', maxWidth: '140px', height: 'auto', maxHeight: '130px', alignSelf: 'stretch' }}
+                            />
+                          )}
+                        </div>
+                        <label>
+                          <span>Notes (optional)</span>
+                          <input
+                            type="text"
+                            placeholder="e.g. Usually near the announcer tent"
+                            value={person.notes ?? ''}
+                            onChange={(e) => updatePerson({ notes: e.target.value || undefined })}
+                          />
+                        </label>
+                        {(() => {
+                          const assignedClubRoles = draft.roles.filter(
+                            (r) => r.personId === person.id,
+                          );
+                          const assignedSiteRoles = draft.sites.flatMap((s) =>
+                            (s.keyOfficials ?? [])
+                              .filter((ko) => ko.personIds?.includes(person.id))
+                              .map((ko) => `${s.name} — ${ko.role}`),
+                          );
+                          if (assignedClubRoles.length === 0 && assignedSiteRoles.length === 0) {
+                            return null;
+                          }
+                          return (
+                            <div style={{ display: 'flex', flexDirection: 'column', gap: '0.45rem' }}>
+                              {assignedClubRoles.length > 0 && (
+                                <div>
+                                  <span className="field-hint" style={{ display: 'block', marginBottom: '0.2rem' }}>
+                                    Club Roles
+                                  </span>
+                                  <div className="chip-list">
+                                    {assignedClubRoles.map((r) => (
+                                      <span key={r.id} className="chip">
+                                        {r.title}
+                                      </span>
+                                    ))}
+                                  </div>
+                                </div>
+                              )}
+                              {assignedSiteRoles.length > 0 && (
+                                <div>
+                                  <span className="field-hint" style={{ display: 'block', marginBottom: '0.2rem' }}>
+                                    Site KO Roles
+                                  </span>
+                                  <div className="chip-list">
+                                    {assignedSiteRoles.map((label, i) => (
+                                      <span key={i} className="chip">
+                                        {label}
+                                      </span>
+                                    ))}
+                                  </div>
+                                </div>
+                              )}
+                            </div>
+                          );
+                        })()}
+                      </div>
+                      <div className="item-actions">
+                        <span className="readonly-id" title={person.id}>
+                          ID: {person.id}
+                        </span>
+                        <button
+                          type="button"
+                          className="danger small"
+                          onClick={() => {
+                            updateDraft((p) => ({
+                              ...p,
+                              people: (p.people ?? []).filter((_, i) => i !== idx),
+                              roles: p.roles.map((r) =>
+                                r.personId === person.id ? { ...r, personId: undefined } : r,
+                              ),
+                              sites: p.sites.map((s) => ({
+                                ...s,
+                                keyOfficials: s.keyOfficials?.map((ko) => ({
+                                  ...ko,
+                                  personIds: ko.personIds?.filter((pid) => pid !== person.id),
+                                })),
+                              })),
+                            }));
+                            if (expandedItemKey === itemKey) setExpandedItemKey(null);
+                          }}
+                        >
+                          Remove
+                        </button>
+                      </div>
+                    </CollapsibleCard>
+                  </div>
+                );
+              })}
+            </div>
+          )}
+
+          {tab === 'eventRoles' && (
+            <div className="form-card">
+              <h2>Event Roles</h2>
               <p className="field-hint">
-                Club logo is loaded from the club&apos;s config directory (e.g. <code>logo.png</code>).
+                Non-site roles filled on event day (e.g. Arena Manager, First Aid Officer, BBQ Cook).
               </p>
+              <label style={{ display: 'flex', flexDirection: 'column', gap: '0.35rem' }}>
+                <span className="pane-label">Event Day Roles</span>
+                <CommaListInput
+                  placeholder="e.g. Arena Manager"
+                  value={draft.eventRoles}
+                  onChange={(list) =>
+                    updateDraft((p) => ({
+                      ...p,
+                      eventRoles: list,
+                    }))
+                  }
+                />
+              </label>
             </div>
           )}
 
@@ -670,7 +898,7 @@ export function ConfigMode({
             <div className="form-section" onDragOver={(e) => e.preventDefault()}>
               <div className="section-bar">
                 <div>
-                  <h2>Roles</h2>
+                  <h2>Club Roles</h2>
                   <p className="field-hint">Drag rows (⋮⋮) to reorder.</p>
                 </div>
                 <button
@@ -684,7 +912,6 @@ export function ConfigMode({
                         {
                           id: newId,
                           title: '',
-                          name: '',
                         },
                       ],
                     }));
@@ -704,10 +931,8 @@ export function ConfigMode({
                   }));
                 const itemKey = `roles:${pos.id}`;
                 const isExpanded = expandedItemKey === itemKey;
-                const hasPosError = Boolean(
-                  fieldError(`roles[${idx}].title`) ||
-                    fieldError(`roles[${idx}].name`),
-                );
+                const assignedPerson = (draft.people ?? []).find((pe) => pe.id === pos.personId);
+                const hasPosError = Boolean(fieldError(`roles[${idx}].title`));
                 return (
                   <div
                     key={pos.id}
@@ -732,7 +957,7 @@ export function ConfigMode({
                   >
                   <CollapsibleCard
                     title={`⋮⋮ ${pos.title || '(Untitled role)'}`}
-                    subtitle={pos.name || 'No person assigned'}
+                    subtitle={assignedPerson?.name || 'No person assigned'}
                     isExpanded={isExpanded}
                     hasError={hasPosError}
                     headerDraggable
@@ -740,41 +965,53 @@ export function ConfigMode({
                     onHeaderDragEnd={() => setDraggedItem(null)}
                     onToggle={() => setExpandedItemKey(isExpanded ? null : itemKey)}
                   >
-                        <div className="form-grid">
-                      <label className={fieldError(`roles[${idx}].title`) ? 'has-error' : ''}>
-                        <span>Title *</span>
-                        <input
-                          type="text"
-                          placeholder="e.g. Club President"
-                          value={pos.title}
-                          onChange={(e) => updatePos({ title: e.target.value })}
-                        />
-                        {fieldError(`roles[${idx}].title`) && (
-                          <span className="field-error">Required</span>
+                        <div className="form-grid" style={{ gridTemplateColumns: '1fr' }}>
+                      <div style={{ display: 'flex', gap: '1rem', alignItems: 'stretch' }}>
+                        {assignedPerson?.photoFile && photoUrls[assignedPerson.photoFile] && (
+                          <img
+                            src={photoUrls[assignedPerson.photoFile]}
+                            alt={assignedPerson.name}
+                            className="role-photo-preview"
+                            style={{
+                              marginTop: 0,
+                              width: 'auto',
+                              maxWidth: '140px',
+                              height: 'auto',
+                              maxHeight: '130px',
+                              alignSelf: 'stretch',
+                            }}
+                          />
                         )}
-                      </label>
-                      <label className={fieldError(`roles[${idx}].name`) ? 'has-error' : ''}>
-                        <span>Name *</span>
-                        <input
-                          type="text"
-                          placeholder="e.g. Alex Taylor"
-                          value={pos.name}
-                          onChange={(e) => updatePos({ name: e.target.value })}
-                        />
-                        {fieldError(`roles[${idx}].name`) && (
-                          <span className="field-error">Required</span>
-                        )}
-                      </label>
+                        <div style={{ flex: 1, display: 'flex', flexDirection: 'column', gap: '0.75rem' }}>
+                          <label className={fieldError(`roles[${idx}].title`) ? 'has-error' : ''}>
+                            <span>Title *</span>
+                            <input
+                              type="text"
+                              placeholder="e.g. Club President"
+                              value={pos.title}
+                              onChange={(e) => updatePos({ title: e.target.value })}
+                            />
+                            {fieldError(`roles[${idx}].title`) && (
+                              <span className="field-error">Required</span>
+                            )}
+                          </label>
+                          <label>
+                            <span>Person (from People)</span>
+                            <select
+                              value={pos.personId ?? ''}
+                              onChange={(e) => updatePos({ personId: e.target.value || undefined })}
+                            >
+                              <option value="">(Unassigned)</option>
+                              {(draft.people ?? []).map((pe) => (
+                                <option key={pe.id} value={pe.id}>
+                                  {pe.name || '(Unnamed person)'}
+                                </option>
+                              ))}
+                            </select>
+                          </label>
+                        </div>
+                      </div>
                       <label>
-                        <span>Photo File (in photos/)</span>
-                        <input
-                          type="text"
-                          placeholder="president.jpg"
-                          value={pos.photoFile ?? ''}
-                          onChange={(e) => updatePos({ photoFile: e.target.value || undefined })}
-                        />
-                      </label>
-                      <label className="span-2">
                         <span>Responsibilities</span>
                         <CommaListInput
                           placeholder="e.g. registrations"
@@ -782,7 +1019,7 @@ export function ConfigMode({
                           onChange={(list) => updatePos({ responsibilities: list })}
                         />
                       </label>
-                      <label className="span-2">
+                      <label>
                         <span>Notes</span>
                         <input
                           type="text"
@@ -1086,21 +1323,43 @@ export function ConfigMode({
                               </label>
                               <label>
                                 <span>Official Pool</span>
-                                <CommaListInput
-                                  placeholder="e.g. Jacob"
-                                  value={
-                                    official.candidates ??
-                                    (official.personName ? [official.personName] : undefined)
-                                  }
-                                  onChange={(list) => {
-                                    const next = (site.keyOfficials ?? []).map((o, i) =>
-                                      i === offIdx
-                                        ? { ...o, candidates: list, personName: undefined }
-                                        : o,
-                                    );
-                                    updateSite({ keyOfficials: next });
-                                  }}
-                                />
+                                {(draft.people ?? []).length === 0 ? (
+                                  <span className="field-hint">
+                                    Add people in the People tab to build this pool.
+                                  </span>
+                                ) : (
+                                  <div className="checklist-grid">
+                                    {(draft.people ?? []).map((pe) => {
+                                      const selected = official.personIds ?? [];
+                                      const checked = selected.includes(pe.id);
+                                      return (
+                                        <label key={pe.id} className="checkbox-row">
+                                          <input
+                                            type="checkbox"
+                                            checked={checked}
+                                            onChange={(e) => {
+                                              const nextIds = e.target.checked
+                                                ? [...selected, pe.id]
+                                                : selected.filter((id) => id !== pe.id);
+                                              const next = (site.keyOfficials ?? []).map((o, i) =>
+                                                i === offIdx
+                                                  ? {
+                                                      ...o,
+                                                      personIds: nextIds.length
+                                                        ? nextIds
+                                                        : undefined,
+                                                    }
+                                                  : o,
+                                              );
+                                              updateSite({ keyOfficials: next });
+                                            }}
+                                          />
+                                          <span>{pe.name || '(Unnamed person)'}</span>
+                                        </label>
+                                      );
+                                    })}
+                                  </div>
+                                )}
                               </label>
                               <label>
                                 <span>Notes</span>
@@ -1644,79 +1903,6 @@ export function ConfigMode({
                           }
                         />
                       </label>
-                      <div className="sub-card span-2">
-                        <span className="pane-label" style={{ marginBottom: '0.4rem', display: 'block' }}>
-                          Club Record
-                        </span>
-                        <div className="form-grid three-col">
-                          <label>
-                            <span>Mark</span>
-                            <input
-                              type="text"
-                              placeholder="e.g. 12.34s"
-                              value={ev.record?.mark ?? ''}
-                              onChange={(e) => {
-                                const mark = e.target.value;
-                                if (!mark && !ev.record?.holder && !ev.record?.year) {
-                                  updateEv({ record: undefined });
-                                } else {
-                                  updateEv({
-                                    record: {
-                                      holder: ev.record?.holder ?? '',
-                                      mark,
-                                      year: ev.record?.year,
-                                    },
-                                  });
-                                }
-                              }}
-                            />
-                          </label>
-                          <label>
-                            <span>Holder</span>
-                            <input
-                              type="text"
-                              placeholder="e.g. Sam Jordan"
-                              value={ev.record?.holder ?? ''}
-                              onChange={(e) => {
-                                const holder = e.target.value;
-                                if (!holder && !ev.record?.mark && !ev.record?.year) {
-                                  updateEv({ record: undefined });
-                                } else {
-                                  updateEv({
-                                    record: {
-                                      holder,
-                                      mark: ev.record?.mark ?? '',
-                                      year: ev.record?.year,
-                                    },
-                                  });
-                                }
-                              }}
-                            />
-                          </label>
-                          <label>
-                            <span>Year</span>
-                            <input
-                              type="text"
-                              placeholder="e.g. 2024"
-                              value={ev.record?.year ?? ''}
-                              onChange={(e) => {
-                                const year = e.target.value || undefined;
-                                if (!year && !ev.record?.mark && !ev.record?.holder) {
-                                  updateEv({ record: undefined });
-                                } else {
-                                  updateEv({
-                                    record: {
-                                      holder: ev.record?.holder ?? '',
-                                      mark: ev.record?.mark ?? '',
-                                      year,
-                                    },
-                                  });
-                                }
-                              }}
-                            />
-                          </label>
-                        </div>
-                      </div>
                     </div>
                     <div className="item-actions">
                       <span className="readonly-id" title={ev.id}>

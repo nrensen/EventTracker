@@ -28,7 +28,9 @@ type MeetStateMap = Record<string, ScheduledState>;
 
 interface GridModeProps {
   config: ClubConfig;
+  photoUrls?: Record<string, string>;
   onSaveConfig: (next: ClubConfig) => Promise<'folder' | 'localStorage'>;
+  onResetMeet?: () => void;
 }
 
 const STATUS_LABELS: Record<EventStatus, string> = {
@@ -83,7 +85,7 @@ function formatClock(timestamp?: number): string {
   });
 }
 
-export function GridMode({ config, onSaveConfig }: GridModeProps) {
+export function GridMode({ config, photoUrls = {}, onSaveConfig, onResetMeet }: GridModeProps) {
   const [selectedProgrammeId, setSelectedProgrammeId] = useState<string>(() => {
     const saved = loadSelectedProgrammeId();
     if (saved && config.programmes.some((p) => p.id === saved)) return saved;
@@ -102,6 +104,29 @@ export function GridMode({ config, onSaveConfig }: GridModeProps) {
     selectedProgrammeId ? loadAssignedOfficials(config.club.code, selectedProgrammeId) : {},
   );
   const [showResetMeetConfirm, setShowResetMeetConfirm] = useState(false);
+  const [showSaveModal, setShowSaveModal] = useState(false);
+  const [saveMode, setSaveMode] = useState<'layout' | 'replace' | 'new'>('layout');
+  const [newProgrammeName, setNewProgrammeName] = useState('');
+  const [ephemeralAddedIds, setEphemeralAddedIds] = useState<string[]>(() => {
+    try {
+      const raw = localStorage.getItem(
+        `eventtracker:addedEvents:${config.club.code.toLowerCase()}:${selectedProgrammeId}`,
+      );
+      return raw ? (JSON.parse(raw) as string[]) : [];
+    } catch {
+      return [];
+    }
+  });
+  const [ephemeralRemovedIds, setEphemeralRemovedIds] = useState<string[]>(() => {
+    try {
+      const raw = localStorage.getItem(
+        `eventtracker:removedEvents:${config.club.code.toLowerCase()}:${selectedProgrammeId}`,
+      );
+      return raw ? (JSON.parse(raw) as string[]) : [];
+    } catch {
+      return [];
+    }
+  });
   const [showAddRowModal, setShowAddRowModal] = useState(false);
   const [editingOfficialSiteId, setEditingOfficialSiteId] = useState<string | null>(null);
   const [addEventSlot, setAddEventSlot] = useState<{
@@ -137,6 +162,19 @@ export function GridMode({ config, onSaveConfig }: GridModeProps) {
     setPendingOrder(loadPendingOrder(config.club.code, activeProgramme.id));
     setAssignedOfficials(loadAssignedOfficials(config.club.code, activeProgramme.id));
     setRowOrder(activeProgramme.defaultRowOrder ?? []);
+    try {
+      const addedRaw = localStorage.getItem(
+        `eventtracker:addedEvents:${config.club.code.toLowerCase()}:${activeProgramme.id}`,
+      );
+      setEphemeralAddedIds(addedRaw ? (JSON.parse(addedRaw) as string[]) : []);
+      const removedRaw = localStorage.getItem(
+        `eventtracker:removedEvents:${config.club.code.toLowerCase()}:${activeProgramme.id}`,
+      );
+      setEphemeralRemovedIds(removedRaw ? (JSON.parse(removedRaw) as string[]) : []);
+    } catch {
+      setEphemeralAddedIds([]);
+      setEphemeralRemovedIds([]);
+    }
   }, [config.club.code, activeProgramme]);
 
   useEffect(() => {
@@ -147,14 +185,15 @@ export function GridMode({ config, onSaveConfig }: GridModeProps) {
   const programmeEventMap = useMemo(() => {
     const map = new Map<string, EventDefinition>();
     if (!activeProgramme) return map;
-    const allowedIds = new Set(activeProgramme.eventIds);
+    const removedSet = new Set(ephemeralRemovedIds);
+    const allowedIds = new Set([...activeProgramme.eventIds, ...ephemeralAddedIds]);
     for (const ev of config.events) {
-      if (allowedIds.has(ev.id)) {
+      if (allowedIds.has(ev.id) && !removedSet.has(ev.id)) {
         map.set(`${ev.ageGroupId}::${ev.eventCategoryId}`, ev);
       }
     }
     return map;
-  }, [activeProgramme, config.events]);
+  }, [activeProgramme, config.events, ephemeralAddedIds, ephemeralRemovedIds]);
 
   const sortedAgeGroups = config.ageGroups;
 
@@ -338,7 +377,7 @@ export function GridMode({ config, onSaveConfig }: GridModeProps) {
     setLayoutSavedMessage(null);
   }
 
-  async function handleSaveDefaultLayout() {
+  async function performSave(includeEvents: boolean) {
     if (!activeProgramme) return;
     const defaultLayout: Record<string, ProgrammeLayoutEntry> = {};
     for (const r of siteSubRows) {
@@ -346,12 +385,16 @@ export function GridMode({ config, onSaveConfig }: GridModeProps) {
         defaultLayout[ev.id] = { siteId: r.siteId, row: r.row };
       }
     }
+    const nextEventIds = includeEvents
+      ? Array.from(programmeEventMap.values()).map((ev) => ev.id)
+      : activeProgramme.eventIds;
     const nextConfig: ClubConfig = {
       ...config,
       programmes: config.programmes.map((p) =>
         p.id === activeProgramme.id
           ? {
               ...p,
+              eventIds: nextEventIds,
               defaultLayout,
               defaultRowOrder: siteSubRows.map((r) => r.key),
             }
@@ -359,12 +402,81 @@ export function GridMode({ config, onSaveConfig }: GridModeProps) {
       ),
     };
     const target = await onSaveConfig(nextConfig);
+    if (includeEvents) {
+      setEphemeralAddedIds([]);
+      setEphemeralRemovedIds([]);
+      try {
+        localStorage.removeItem(
+          `eventtracker:addedEvents:${config.club.code.toLowerCase()}:${activeProgramme.id}`,
+        );
+        localStorage.removeItem(
+          `eventtracker:removedEvents:${config.club.code.toLowerCase()}:${activeProgramme.id}`,
+        );
+      } catch {
+        // ignore
+      }
+    }
+    setShowSaveModal(false);
     setLayoutSavedMessage(
-      target === 'folder'
-        ? 'Default layout saved to config.json!'
-        : 'Default layout saved to localStorage!',
+      includeEvents
+        ? target === 'folder'
+          ? 'Full programme saved to config.json!'
+          : 'Full programme saved to localStorage!'
+        : target === 'folder'
+          ? 'Layout saved to config.json!'
+          : 'Layout saved to localStorage!',
     );
     window.setTimeout(() => setLayoutSavedMessage(null), 3000);
+  }
+
+  async function handleSaveAsNewProgramme() {
+    if (!activeProgramme) return;
+    const trimmed = newProgrammeName.trim();
+    if (!trimmed) return;
+    const defaultLayout: Record<string, ProgrammeLayoutEntry> = {};
+    for (const r of siteSubRows) {
+      for (const ev of r.cells.values()) {
+        defaultLayout[ev.id] = { siteId: r.siteId, row: r.row };
+      }
+    }
+    const newId =
+      typeof crypto !== 'undefined' && typeof crypto.randomUUID === 'function'
+        ? crypto.randomUUID()
+        : `prog-${Date.now()}`;
+    const newProg = {
+      id: newId,
+      name: trimmed,
+      headerColor: activeProgramme.headerColor,
+      eventIds: Array.from(programmeEventMap.values()).map((ev) => ev.id),
+      defaultLayout,
+      defaultRowOrder: siteSubRows.map((r) => r.key),
+    };
+    const nextConfig: ClubConfig = {
+      ...config,
+      programmes: [...config.programmes, newProg],
+    };
+    const target = await onSaveConfig(nextConfig);
+    setSelectedProgrammeId(newId);
+    saveSelectedProgrammeId(newId);
+    setNewProgrammeName('');
+    setShowSaveModal(false);
+    setLayoutSavedMessage(
+      target === 'folder'
+        ? `Saved "${trimmed}" to config.json!`
+        : `Saved "${trimmed}" to localStorage!`,
+    );
+    window.setTimeout(() => setLayoutSavedMessage(null), 3000);
+  }
+
+  async function handleSaveDefaultLayout() {
+    if (!activeProgramme) return;
+    if (ephemeralAddedIds.length > 0 || ephemeralRemovedIds.length > 0) {
+      setSaveMode('layout');
+      setNewProgrammeName(`${activeProgramme.name} Copy`);
+      setShowSaveModal(true);
+      return;
+    }
+    await performSave(false);
   }
 
   function transitionEvent(ev: EventDefinition, nextStatus: EventStatus) {
@@ -373,11 +485,17 @@ export function GridMode({ config, onSaveConfig }: GridModeProps) {
     const timestamp = Date.now();
     let nextEntry: ScheduledState;
     if (nextStatus === 'pending') {
-      nextEntry = { status: 'pending' };
+      nextEntry = {
+        status: 'pending',
+        siteId: current.siteId,
+        row: current.row,
+      };
     } else if (nextStatus === 'first_call') {
       nextEntry = {
         status: 'first_call',
         firstCallAt: current.firstCallAt ?? timestamp,
+        siteId: current.siteId,
+        row: current.row,
       };
     } else if (nextStatus === 'active') {
       const targetSiteId = current.siteId ?? getEventSiteId(ev);
@@ -387,6 +505,7 @@ export function GridMode({ config, onSaveConfig }: GridModeProps) {
         firstCallAt: current.firstCallAt,
         activatedAt: current.activatedAt ?? timestamp,
         siteId: targetSiteId,
+        row: current.row,
         officialName: current.officialName ?? assignedOfficial,
       };
     } else {
@@ -398,6 +517,7 @@ export function GridMode({ config, onSaveConfig }: GridModeProps) {
         activatedAt: current.activatedAt,
         completedAt: timestamp,
         siteId: targetSiteId,
+        row: current.row,
         officialName: current.officialName ?? assignedOfficial,
       };
     }
@@ -440,22 +560,31 @@ export function GridMode({ config, onSaveConfig }: GridModeProps) {
     setMeetState(nextState);
     saveMeetState(config.club.code, activeProgramme.id, nextState);
 
-    const nextConfig: ClubConfig = {
-      ...config,
-      programmes: config.programmes.map((p) => {
-        if (p.id !== activeProgramme.id) return p;
-        const nextLayout = p.defaultLayout ? { ...p.defaultLayout } : undefined;
-        if (nextLayout) delete nextLayout[ev.id];
-        return {
-          ...p,
-          eventIds: p.eventIds.filter((id) => id !== ev.id),
-          defaultLayout: nextLayout,
-        };
-      }),
-    };
-    void onSaveConfig(nextConfig);
+    const nextAdded = ephemeralAddedIds.filter((id) => id !== ev.id);
+    setEphemeralAddedIds(nextAdded);
+    try {
+      localStorage.setItem(
+        `eventtracker:addedEvents:${config.club.code.toLowerCase()}:${activeProgramme.id}`,
+        JSON.stringify(nextAdded),
+      );
+    } catch {
+      // ignore
+    }
+
+    if (activeProgramme.eventIds.includes(ev.id) && !ephemeralRemovedIds.includes(ev.id)) {
+      const nextRemoved = [...ephemeralRemovedIds, ev.id];
+      setEphemeralRemovedIds(nextRemoved);
+      try {
+        localStorage.setItem(
+          `eventtracker:removedEvents:${config.club.code.toLowerCase()}:${activeProgramme.id}`,
+          JSON.stringify(nextRemoved),
+        );
+      } catch {
+        // ignore
+      }
+    }
     setInspectedEventId(null);
-    setLayoutSavedMessage('Event removed from programme.');
+    setLayoutSavedMessage('Event removed for today (Reset restores it).');
     window.setTimeout(() => setLayoutSavedMessage(null), 2500);
   }
 
@@ -470,19 +599,33 @@ export function GridMode({ config, onSaveConfig }: GridModeProps) {
       },
     };
     setMeetState(nextState);
-    saveMeetState(config.club.shortCode, activeProgramme.id, nextState);
+    saveMeetState(config.club.code, activeProgramme.id, nextState);
 
-    if (!activeProgramme.eventIds.includes(ev.id)) {
-      const nextConfig: ClubConfig = {
-        ...config,
-        programmes: config.programmes.map((p) =>
-          p.id === activeProgramme.id ? { ...p, eventIds: [...p.eventIds, ev.id] } : p,
-        ),
-      };
-      void onSaveConfig(nextConfig);
+    const nextRemoved = ephemeralRemovedIds.filter((id) => id !== ev.id);
+    setEphemeralRemovedIds(nextRemoved);
+    try {
+      localStorage.setItem(
+        `eventtracker:removedEvents:${config.club.code.toLowerCase()}:${activeProgramme.id}`,
+        JSON.stringify(nextRemoved),
+      );
+    } catch {
+      // ignore
+    }
+
+    if (!activeProgramme.eventIds.includes(ev.id) && !ephemeralAddedIds.includes(ev.id)) {
+      const nextAdded = [...ephemeralAddedIds, ev.id];
+      setEphemeralAddedIds(nextAdded);
+      try {
+        localStorage.setItem(
+          `eventtracker:addedEvents:${config.club.code.toLowerCase()}:${activeProgramme.id}`,
+          JSON.stringify(nextAdded),
+        );
+      } catch {
+        // ignore
+      }
     }
     setAddEventSlot(null);
-    setLayoutSavedMessage('Event added to slot.');
+    setLayoutSavedMessage('Event added for today (Reset restores configured programme).');
     window.setTimeout(() => setLayoutSavedMessage(null), 2500);
   }
 
@@ -497,6 +640,21 @@ export function GridMode({ config, onSaveConfig }: GridModeProps) {
     setPendingOrder([]);
     saveMeetState(config.club.code, activeProgramme.id, {});
     clearPendingOrder(config.club.code, activeProgramme.id);
+    setEphemeralAddedIds([]);
+    setEphemeralRemovedIds([]);
+    setExtraSiteRows({});
+    setRowOrder(activeProgramme.defaultRowOrder ?? []);
+    try {
+      localStorage.removeItem(
+        `eventtracker:addedEvents:${config.club.code.toLowerCase()}:${activeProgramme.id}`,
+      );
+      localStorage.removeItem(
+        `eventtracker:removedEvents:${config.club.code.toLowerCase()}:${activeProgramme.id}`,
+      );
+    } catch {
+      // ignore
+    }
+    onResetMeet?.();
     setShowResetMeetConfirm(false);
   }
 
@@ -713,9 +871,9 @@ export function GridMode({ config, onSaveConfig }: GridModeProps) {
           <button
             type="button"
             onClick={handleSaveDefaultLayout}
-            title="Save the current event-to-site row arrangement as this programme's default layout"
+            title="Save layout (or full programme if events were added/removed)"
           >
-            Save Layout
+            Save
           </button>
         </div>
       </div>
@@ -1026,22 +1184,21 @@ export function GridMode({ config, onSaveConfig }: GridModeProps) {
                   <datalist id={`officials-list-${ev.id}`}>
                     {(ev.siteIds ?? cat?.siteIds ?? [])
                       .flatMap((sid) => config.sites.find((s) => s.id === sid)?.keyOfficials ?? [])
-                      .map((o, i) => {
-                        const val = o.personName || o.role;
-                        return <option key={i} value={val} />;
-                      })}
+                      .flatMap((o) =>
+                        (o.personIds ?? []).map(
+                          (pid) => (config.people ?? []).find((pe) => pe.id === pid)?.name,
+                        ),
+                      )
+                      .filter((n): n is string => Boolean(n))
+                      .map((name, i) => (
+                        <option key={i} value={name} />
+                      ))}
                   </datalist>
                 </label>
               </div>
               {ev.technicalNotes && (
                 <p className="field-hint">
                   <strong>Notes:</strong> {ev.technicalNotes}
-                </p>
-              )}
-              {ev.record && (
-                <p className="field-hint">
-                  <strong>Record:</strong> {ev.record.mark} ({ev.record.holder}
-                  {ev.record.year ? `, ${ev.record.year}` : ''})
                 </p>
               )}
               <div className="modal-actions">
@@ -1225,6 +1382,97 @@ export function GridMode({ config, onSaveConfig }: GridModeProps) {
         </div>
       )}
 
+      {showSaveModal && (
+        <div
+          className="modal-backdrop"
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="save-grid-modal-title"
+          onMouseDown={(e) => {
+            if (e.target === e.currentTarget) setShowSaveModal(false);
+          }}
+        >
+          <div className="modal-card" onClick={(e) => e.stopPropagation()}>
+            <h2 id="save-grid-modal-title">Save {activeProgramme.name}</h2>
+            <p className="muted">
+              Today&apos;s grid has{' '}
+              <strong>{ephemeralAddedIds.length} added</strong> and{' '}
+              <strong>{ephemeralRemovedIds.length} removed</strong> event(s). What would you like
+              to save?
+            </p>
+            <div style={{ display: 'flex', flexDirection: 'column', gap: '0.65rem' }}>
+              <label className="checkbox-row">
+                <input
+                  type="radio"
+                  name="save-grid-mode"
+                  checked={saveMode === 'layout'}
+                  onChange={() => setSaveMode('layout')}
+                />
+                <span>Save layout only</span>
+              </label>
+              <label className="checkbox-row">
+                <input
+                  type="radio"
+                  name="save-grid-mode"
+                  checked={saveMode === 'replace'}
+                  onChange={() => setSaveMode('replace')}
+                />
+                <span>Replace existing {activeProgramme.name}</span>
+              </label>
+              <label className="checkbox-row">
+                <input
+                  type="radio"
+                  name="save-grid-mode"
+                  checked={saveMode === 'new'}
+                  onChange={() => setSaveMode('new')}
+                />
+                <span>Save programme as</span>
+              </label>
+              <input
+                type="text"
+                placeholder="e.g. Programme 1 (Wet Weather)"
+                value={newProgrammeName}
+                disabled={saveMode !== 'new'}
+                onChange={(e) => setNewProgrammeName(e.target.value)}
+                style={{
+                  marginLeft: '1.5rem',
+                  padding: '0.5rem 0.65rem',
+                  border: '1px solid var(--border)',
+                  borderRadius: '6px',
+                  fontSize: '0.92rem',
+                  fontFamily: 'inherit',
+                  opacity: saveMode === 'new' ? 1 : 0.6,
+                }}
+              />
+            </div>
+            <div className="modal-actions">
+              <button type="button" onClick={() => setShowSaveModal(false)}>
+                Cancel
+              </button>
+              <button
+                type="button"
+                className="primary"
+                disabled={
+                  saveMode === 'new' &&
+                  (!newProgrammeName.trim() ||
+                    config.programmes.some(
+                      (p) =>
+                        p.name.trim().toLowerCase() === newProgrammeName.trim().toLowerCase(),
+                    ))
+                }
+                onClick={() => {
+                  if (saveMode === 'layout') void performSave(false);
+                  else if (saveMode === 'replace') void performSave(true);
+                  else void handleSaveAsNewProgramme();
+                }}
+              >
+                Save
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+
       {showResetMeetConfirm && (
         <div
           className="modal-backdrop"
@@ -1266,7 +1514,9 @@ export function GridMode({ config, onSaveConfig }: GridModeProps) {
             role="dialog"
             aria-modal="true"
             aria-labelledby="site-ko-modal-title"
-            onClick={() => setEditingOfficialSiteId(null)}
+            onMouseDown={(e) => {
+              if (e.target === e.currentTarget) setEditingOfficialSiteId(null);
+            }}
           >
             <div className="modal-card" onClick={(e) => e.stopPropagation()}>
               <h2 id="site-ko-modal-title">Key Officials — {site.name}</h2>
@@ -1280,47 +1530,148 @@ export function GridMode({ config, onSaveConfig }: GridModeProps) {
                     const listId = `site-officials-${site.id}-${idx}`;
                     const slotValue = currentParts[idx] ?? '';
                     const slotMissing = isMissing && !slotValue.trim();
-                    const pool =
-                      official.candidates && official.candidates.length > 0
-                        ? official.candidates
-                        : official.personName
-                          ? [official.personName]
-                          : [];
-                    return (
-                      <label key={idx} className={slotMissing ? 'has-error' : ''}>
-                        <span>
-                          {official.role}
-                          {official.notes ? ` — ${official.notes}` : ''}
-                        </span>
-                        <input
-                          type="text"
-                          autoFocus={idx === 0}
-                          list={listId}
-                          placeholder={
-                            pool.length > 0
-                              ? `e.g. ${pool[0]}`
-                              : 'Pick or type name (blank = unavailable)'
+                    const poolIds = official.personIds ?? [];
+                    const poolNames = poolIds
+                      .map((pid) => (config.people ?? []).find((pe) => pe.id === pid)?.name)
+                      .filter((n): n is string => Boolean(n));
+                    const otherNames = (config.people ?? [])
+                      .filter((pe) => !poolIds.includes(pe.id))
+                      .map((pe) => pe.name)
+                      .filter(Boolean);
+                    const pool = [...poolNames, ...otherNames];
+                    const matchedPerson = (config.people ?? []).find(
+                      (pe) => pe.name.trim().toLowerCase() === slotValue.trim().toLowerCase(),
+                    );
+                    const matchedPhotoUrl = matchedPerson?.photoFile
+                      ? photoUrls[matchedPerson.photoFile]
+                      : undefined;
+                    // Check if this person is already assigned to another site/role
+                    const normalizedSlot = slotValue.trim().toLowerCase();
+                    let conflictLocation: string | undefined;
+                    if (normalizedSlot) {
+                      for (const otherSite of config.sites) {
+                        const otherParts = (assignedOfficials[otherSite.id] ?? '')
+                          .split(',')
+                          .map((s) => s.trim());
+                        const otherRoles = otherSite.keyOfficials ?? [];
+                        for (let oi = 0; oi < otherParts.length; oi++) {
+                          if (otherSite.id === site.id && oi === idx) continue;
+                          if (otherParts[oi]?.toLowerCase() === normalizedSlot) {
+                            const otherRole = otherRoles[oi]?.role ?? 'Official';
+                            conflictLocation = `${otherSite.name} — ${otherRole}`;
+                            break;
                           }
-                          value={slotValue}
-                          onChange={(e) => {
-                            const nextParts = configuredOfficials.map((_, i) =>
-                              i === idx ? e.target.value : (currentParts[i] ?? ''),
-                            );
-                            const joined = nextParts
-                              .map((s) => s.trim())
-                              .filter(Boolean)
-                              .join(', ');
-                            updateAssignedOfficial(site.id, joined);
-                          }}
-                        />
-                        {pool.length > 0 && (
-                          <datalist id={listId}>
-                            {pool.map((name) => (
-                              <option key={name} value={name} />
-                            ))}
-                          </datalist>
+                        }
+                        if (conflictLocation) break;
+                      }
+                    }
+                    return (
+                      <div
+                        key={idx}
+                        className={`sub-card${slotMissing || conflictLocation ? ' card-error' : ''}`}
+                        style={{ marginTop: 0, display: 'flex', gap: '0.75rem', alignItems: 'stretch' }}
+                      >
+                        {matchedPhotoUrl && (
+                          <img
+                            src={matchedPhotoUrl}
+                            alt={matchedPerson?.name}
+                            className="role-photo-preview"
+                            style={{
+                              marginTop: 0,
+                              width: '76px',
+                              height: 'auto',
+                              objectFit: 'cover',
+                              flexShrink: 0,
+                            }}
+                          />
                         )}
-                      </label>
+                        <label
+                          className={slotMissing || conflictLocation ? 'has-error' : ''}
+                          style={{ flex: 1, margin: 0 }}
+                        >
+                          <span>
+                            {official.role}
+                            {official.notes ? ` — ${official.notes}` : ''}
+                          </span>
+                          <div style={{ display: 'flex', gap: '0.4rem', alignItems: 'center' }}>
+                            <input
+                              type="text"
+                              style={{ flex: 1 }}
+                              autoFocus={idx === 0}
+                              list={listId}
+                              placeholder={
+                                pool.length > 0
+                                  ? `e.g. ${pool[0]}`
+                                  : 'Pick or type name (blank = unavailable)'
+                              }
+                              value={slotValue}
+                              onChange={(e) => {
+                                const nextParts = configuredOfficials.map((_, i) =>
+                                  i === idx ? e.target.value : (currentParts[i] ?? ''),
+                                );
+                                updateAssignedOfficial(
+                                  site.id,
+                                  nextParts.map((s) => s.trim()).join(', '),
+                                );
+                              }}
+                            />
+                            {slotValue && (
+                              <button
+                                type="button"
+                                className="small"
+                                title="Clear to see full list"
+                                aria-label="Clear official"
+                                onClick={() => {
+                                  const nextParts = configuredOfficials.map((_, i) =>
+                                    i === idx ? '' : (currentParts[i] ?? ''),
+                                  );
+                                  updateAssignedOfficial(
+                                    site.id,
+                                    nextParts.map((s) => s.trim()).join(', '),
+                                  );
+                                }}
+                              >
+                                ×
+                              </button>
+                            )}
+                          </div>
+                          {conflictLocation && (
+                            <span className="field-error">
+                              Already assigned to {conflictLocation}
+                            </span>
+                          )}
+                          {pool.length > 0 && (
+                            <datalist id={listId}>
+                              {pool.map((name) => (
+                                <option key={name} value={name} />
+                              ))}
+                            </datalist>
+                          )}
+                          {poolNames.length > 0 && (
+                            <div className="chip-list" style={{ marginTop: '0.25rem' }}>
+                              {poolNames.map((name) => (
+                                <button
+                                  key={name}
+                                  type="button"
+                                  className="small"
+                                  style={{ fontWeight: 700 }}
+                                  onClick={() => {
+                                    const nextParts = configuredOfficials.map((_, i) =>
+                                      i === idx ? name : (currentParts[i] ?? ''),
+                                    );
+                                    updateAssignedOfficial(
+                                      site.id,
+                                      nextParts.map((s) => s.trim()).join(', '),
+                                    );
+                                  }}
+                                >
+                                  {name}
+                                </button>
+                              ))}
+                            </div>
+                          )}
+                        </label>
+                      </div>
                     );
                   })
                 ) : (
