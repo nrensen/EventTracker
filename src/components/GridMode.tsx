@@ -1,4 +1,4 @@
-﻿import { useEffect, useMemo, useState } from 'react';
+﻿import { useEffect, useMemo, useRef, useState } from 'react';
 import type { ClubConfig, AgeEvent, ProgrammeLayoutEntry } from '../types/config';
 import {
   clearPendingOrder,
@@ -140,6 +140,26 @@ export function GridMode({ config, photoUrls = {}, onSaveConfig, onResetMeet }: 
   const [hoveredCell, setHoveredCell] = useState<{ rowKey: string; ageGroupId: string } | null>(
     null,
   );
+  const longPressTimerRef = useRef<number | null>(null);
+  const didLongPressRef = useRef(false);
+
+  function startLongPress(eventId: string) {
+    didLongPressRef.current = false;
+    if (longPressTimerRef.current !== null) {
+      window.clearTimeout(longPressTimerRef.current);
+    }
+    longPressTimerRef.current = window.setTimeout(() => {
+      didLongPressRef.current = true;
+      setInspectedEventId(eventId);
+    }, 450);
+  }
+
+  function cancelLongPress() {
+    if (longPressTimerRef.current !== null) {
+      window.clearTimeout(longPressTimerRef.current);
+      longPressTimerRef.current = null;
+    }
+  }
   const [rowOrder, setRowOrder] = useState<string[]>(
     () =>
       config.programmes.find((p) => p.id === selectedProgrammeId)?.defaultRowOrder ??
@@ -812,6 +832,31 @@ export function GridMode({ config, photoUrls = {}, onSaveConfig, onResetMeet }: 
               </option>
             ))}
           </select>
+          {draggedEventId && (
+            <div
+              onDragOver={(e) => e.preventDefault()}
+              onDrop={() => {
+                const ev = config.ageEvents.find((e) => e.id === draggedEventId);
+                if (ev) removeEventFromProgramme(ev);
+                setDraggedEventId(null);
+              }}
+              style={{
+                height: '2.35rem',
+                padding: '0 0.85rem',
+                display: 'inline-flex',
+                alignItems: 'center',
+                gap: '0.35rem',
+                borderRadius: '6px',
+                border: '2px dashed #dc2626',
+                background: '#fee2e2',
+                color: '#991b1b',
+                fontWeight: 700,
+                fontSize: '0.85rem',
+              }}
+            >
+              🗑 Drop to Remove
+            </div>
+          )}
         </div>
 
         <div className="grid-toolbar-group">
@@ -1066,7 +1111,16 @@ export function GridMode({ config, photoUrls = {}, onSaveConfig, onResetMeet }: 
                                     ? ' (click to activate)'
                                     : ' (click for details & actions)'
                             }`}
+                            onPointerDown={() => startLongPress(ev.id)}
+                            onPointerUp={cancelLongPress}
+                            onPointerLeave={cancelLongPress}
+                            onPointerCancel={cancelLongPress}
+                            onDragStart={cancelLongPress}
                             onClick={() => {
+                              if (didLongPressRef.current) {
+                                didLongPressRef.current = false;
+                                return;
+                              }
                               if (state.status === 'pending') {
                                 transitionEvent(ev, 'first_call');
                               } else if (state.status === 'first_call') {
@@ -1222,69 +1276,49 @@ export function GridMode({ config, photoUrls = {}, onSaveConfig, onResetMeet }: 
                   <strong>Notes:</strong> {ev.technicalNotes}
                 </p>
               )}
-              <div className="modal-actions" style={{ justifyContent: 'space-between', flexWrap: 'wrap' }}>
-                <div style={{ display: 'flex', gap: '0.45rem', flexWrap: 'wrap' }}>
-                  {state.status === 'active' && (
-                    <>
-                      <button
-                        type="button"
-                        className="danger small"
-                        onClick={() => transitionEvent(ev, 'pending')}
-                      >
-                        Reset
-                      </button>
-                      <button
-                        type="button"
-                        className="small"
-                        onClick={() => transitionEvent(ev, 'first_call')}
-                      >
-                        1st Call
-                      </button>
-                    </>
-                  )}
-                  {state.status === 'complete' && (
-                    <>
-                      <button
-                        type="button"
-                        className="danger small"
-                        onClick={() => transitionEvent(ev, 'pending')}
-                      >
-                        Reset
-                      </button>
-                      <button
-                        type="button"
-                        className="small"
-                        onClick={() => transitionEvent(ev, 'active')}
-                      >
-                        Reopen
-                      </button>
-                    </>
-                  )}
+              <div className="modal-actions" style={{ gap: '0.45rem', flexWrap: 'wrap' }}>
+                {state.status !== 'pending' && (
                   <button
                     type="button"
                     className="danger small"
-                    onClick={() => removeEventFromProgramme(ev)}
+                    onClick={() => transitionEvent(ev, 'pending')}
                   >
-                    Remove
+                    Pending
                   </button>
-                </div>
-                <div style={{ display: 'flex', gap: '0.45rem' }}>
-                  {state.status === 'active' && (
-                    <button
-                      type="button"
-                      className="primary"
-                      onClick={() => transitionEvent(ev, 'complete')}
-                    >
-                      Mark Complete
-                    </button>
-                  )}
+                )}
+                {(state.status === 'pending' || state.status === 'active') && (
                   <button
                     type="button"
-                    onClick={() => setInspectedEventId(null)}
+                    className={state.status === 'pending' ? 'primary' : 'small'}
+                    onClick={() => transitionEvent(ev, 'first_call')}
                   >
-                    Close
+                    1st Call
                   </button>
-                </div>
+                )}
+                {(state.status === 'first_call' || state.status === 'complete') && (
+                  <button
+                    type="button"
+                    className={state.status === 'first_call' ? 'primary' : 'small'}
+                    onClick={() => transitionEvent(ev, 'active')}
+                  >
+                    Active
+                  </button>
+                )}
+                {state.status === 'active' && (
+                  <button
+                    type="button"
+                    className="primary"
+                    onClick={() => transitionEvent(ev, 'complete')}
+                  >
+                    Complete
+                  </button>
+                )}
+                <button
+                  type="button"
+                  onClick={() => setInspectedEventId(null)}
+                >
+                  Close
+                </button>
               </div>
             </div>
           </div>
