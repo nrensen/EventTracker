@@ -1,5 +1,5 @@
-import { useEffect, useMemo, useState } from 'react';
-import type { ClubConfig, EventDefinition } from '../types/config';
+﻿import { useEffect, useMemo, useState } from 'react';
+import type { ClubConfig, AgeEvent } from '../types/config';
 import {
   clearPendingOrder,
   formatElapsed,
@@ -65,11 +65,11 @@ export function ListMode({ config, onResetMeet }: ListModeProps) {
 
   const programmeEvents = useMemo(() => {
     if (!activeProgramme) return [];
-    const allowedIds = new Set(activeProgramme.eventIds);
-    return config.events.filter((ev) => allowedIds.has(ev.id));
-  }, [activeProgramme, config.events]);
+    const allowedIds = new Set(activeProgramme.ageEventIds);
+    return config.ageEvents.filter((ev) => allowedIds.has(ev.id));
+  }, [activeProgramme, config.ageEvents]);
 
-  function transitionEvent(ev: EventDefinition, nextStatus: EventStatus) {
+  function transitionEvent(ev: AgeEvent, nextStatus: EventStatus) {
     if (!activeProgramme) return;
     const current = meetState[ev.id] ?? { status: 'pending' as EventStatus };
     const timestamp = Date.now();
@@ -125,14 +125,14 @@ export function ListMode({ config, onResetMeet }: ListModeProps) {
 
   const unavailableCategoryIds = useMemo(() => {
     const set = new Set<string>();
-    for (const cat of config.eventCategories) {
+    for (const cat of config.events) {
       if (cat.siteIds.length === 0) continue;
       if (!cat.siteIds.some((sid) => !unavailableSiteIds.has(sid))) {
         set.add(cat.id);
       }
     }
     return set;
-  }, [config.eventCategories, unavailableSiteIds]);
+  }, [config.events, unavailableSiteIds]);
 
   function handleResetMeet() {
     if (!activeProgramme) return;
@@ -149,16 +149,16 @@ export function ListMode({ config, onResetMeet }: ListModeProps) {
     setShowResetMeetConfirm(false);
   }
 
-  const getLabel = (ev: EventDefinition) => {
+  const getLabel = (ev: AgeEvent) => {
     const ag = config.ageGroups.find((a) => a.id === ev.ageGroupId)?.label ?? ev.ageGroupId;
-    const cat = config.eventCategories.find((c) => c.id === ev.eventCategoryId);
-    return { ag, catName: cat?.name ?? ev.eventCategoryId, abbr: cat?.abbreviation ?? '' };
+    const cat = config.events.find((c) => c.id === ev.eventId);
+    return { ag, catName: cat?.name ?? ev.eventId, abbr: cat?.abbreviation ?? '' };
   };
 
   const buckets = useMemo(() => {
-    const firstCall: EventDefinition[] = [];
-    const active: EventDefinition[] = [];
-    const pending: EventDefinition[] = [];
+    const firstCall: AgeEvent[] = [];
+    const active: AgeEvent[] = [];
+    const pending: AgeEvent[] = [];
     let complete = 0;
 
     for (const ev of programmeEvents) {
@@ -172,7 +172,7 @@ export function ListMode({ config, onResetMeet }: ListModeProps) {
     firstCall.sort((a, b) => (meetState[a.id]?.firstCallAt ?? 0) - (meetState[b.id]?.firstCallAt ?? 0));
     active.sort((a, b) => (meetState[a.id]?.activatedAt ?? 0) - (meetState[b.id]?.activatedAt ?? 0));
     const unavailableCategoryIds = new Set<string>();
-    for (const cat of config.eventCategories) {
+    for (const cat of config.events) {
       if (cat.keyOfficials && cat.keyOfficials.length > 0 && !assignedOfficials[cat.id]?.trim()) {
         unavailableCategoryIds.add(cat.id);
       }
@@ -181,13 +181,13 @@ export function ListMode({ config, onResetMeet }: ListModeProps) {
     const sortedPending = sortPendingEvents(
       pending,
       config.ageGroups,
-      config.eventCategories,
+      config.events,
       pendingOrder,
       unavailableCategoryIds,
     );
 
     return { firstCall, active, pending: sortedPending, complete, total: programmeEvents.length };
-  }, [programmeEvents, meetState, pendingOrder, assignedOfficials, config.ageGroups, config.eventCategories]);
+  }, [programmeEvents, meetState, pendingOrder, assignedOfficials, config.ageGroups, config.events]);
 
   function movePendingItem(fromId: string, toId: string) {
     if (!activeProgramme || fromId === toId) return;
@@ -206,7 +206,7 @@ export function ListMode({ config, onResetMeet }: ListModeProps) {
     return (
       <section className="placeholder-view">
         <h1>List Mode</h1>
-        <p className="muted">No programmes defined yet. Add one in Config Mode to view events.</p>
+        <p className="muted">No programmes defined yet. Add one in Config Mode to view ageEvents.</p>
       </section>
     );
   }
@@ -230,19 +230,6 @@ export function ListMode({ config, onResetMeet }: ListModeProps) {
               </option>
             ))}
           </select>
-          <button type="button" className="danger" onClick={handleResetMeet}>
-            Reset
-          </button>
-          <button
-            type="button"
-            onClick={() => setShowOfficialsModal(true)}
-            title="Assign or change today's key officials (supports ad-hoc names)"
-          >
-            Officials{unavailableSiteIds.size > 0 ? ` (${unavailableSiteIds.size} missing)` : ''}
-          </button>
-          <span className="grid-progress">
-            {buckets.complete}/{buckets.total} complete
-          </span>
         </div>
       </div>
 
@@ -252,7 +239,7 @@ export function ListMode({ config, onResetMeet }: ListModeProps) {
             1st Call / Marshalling <span>{buckets.firstCall.length}</span>
           </h2>
           {buckets.firstCall.length === 0 ? (
-            <p className="list-empty">No events currently at 1st call.</p>
+            <p className="list-empty">No ageEvents currently at 1st call.</p>
           ) : (
             buckets.firstCall.map((ev) => {
               const { ag, catName } = getLabel(ev);
@@ -296,7 +283,7 @@ export function ListMode({ config, onResetMeet }: ListModeProps) {
             Active / At Site <span>{buckets.active.length}</span>
           </h2>
           {buckets.active.length === 0 ? (
-            <p className="list-empty">No active events at site.</p>
+            <p className="list-empty">No active ageEvents at site.</p>
           ) : (
             buckets.active.map((ev) => {
               const { ag, catName } = getLabel(ev);
@@ -338,7 +325,7 @@ export function ListMode({ config, onResetMeet }: ListModeProps) {
             Pending (Drag to reorder) <span>{buckets.pending.length}</span>
           </h2>
           {buckets.pending.length === 0 ? (
-            <p className="list-empty">No pending events remaining.</p>
+            <p className="list-empty">No pending ageEvents remaining.</p>
           ) : (
             buckets.pending.map((ev) => {
               const { ag, catName } = getLabel(ev);

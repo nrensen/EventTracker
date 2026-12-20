@@ -1,4 +1,4 @@
-import { describe, expect, it } from 'vitest';
+﻿import { describe, expect, it } from 'vitest';
 import { SAMPLE_CONFIG } from './sampleConfig';
 import { validateClubConfig, validateClubConfigJson } from './validateConfig';
 
@@ -16,27 +16,27 @@ describe('validateClubConfig', () => {
     expect(result.issues[0]?.message).toContain('Invalid JSON');
   });
 
-  it('flags unknown foreign keys in events and programmes', () => {
+  it('flags unknown foreign keys in ageEvents and programmes', () => {
     const bad = {
       ...SAMPLE_CONFIG,
-      events: [
+      ageEvents: [
         {
           id: 'bad_ev',
-          eventCategoryId: 'missing_cat',
+          eventId: 'missing_cat',
           ageGroupId: 'missing_ag',
           estimatedMinutes: 10,
           isEndurance: false,
         },
       ],
-      programmes: [{ id: 'p1', name: 'P1', eventIds: ['missing_ev'] }],
+      programmes: [{ id: 'p1', name: 'P1', ageEventIds: ['missing_ev'] }],
     };
 
     const result = validateClubConfig(bad);
     expect(result.valid).toBe(false);
     const paths = result.issues.map((i) => i.path);
-    expect(paths).toContain('events[0].eventCategoryId');
-    expect(paths).toContain('events[0].ageGroupId');
-    expect(paths).toContain('programmes[0].eventIds[0]');
+    expect(paths).toContain('ageEvents[0].eventId');
+    expect(paths).toContain('ageEvents[0].ageGroupId');
+    expect(paths).toContain('programmes[0].ageEventIds[0]');
   });
 
   it('rejects duplicate IDs within a section', () => {
@@ -53,14 +53,14 @@ describe('validateClubConfig', () => {
     expect(result.issues.some((i) => i.message.includes('Duplicate id "u7m"'))).toBe(true);
   });
 
-  it('rejects duplicate ageGroup + eventCategory pairs in events', () => {
+  it('rejects duplicate ageGroup + eventCategory pairs in ageEvents', () => {
     const bad = {
       ...SAMPLE_CONFIG,
-      events: [
-        ...SAMPLE_CONFIG.events,
+      ageEvents: [
+        ...SAMPLE_CONFIG.ageEvents,
         {
           id: 'dup_u7m_100m',
-          eventCategoryId: '100m',
+          eventId: '100m',
           ageGroupId: 'u7m',
           estimatedMinutes: 8,
           isEndurance: false,
@@ -80,8 +80,8 @@ describe('validateClubConfig', () => {
         ...SAMPLE_CONFIG.ageGroups,
         { id: 'u7m_dup_label', label: 'u7m', priority: 1 },
       ],
-      eventCategories: [
-        ...SAMPLE_CONFIG.eventCategories,
+      events: [
+        ...SAMPLE_CONFIG.events,
         { id: 'discus_dup', name: 'discus', abbreviation: 'D2', priority: 1, siteIds: [] },
       ],
     };

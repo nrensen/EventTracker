@@ -1,4 +1,4 @@
-export type EventStatus = 'pending' | 'first_call' | 'active' | 'complete';
+﻿export type EventStatus = 'pending' | 'first_call' | 'active' | 'complete';
 
 export interface ScheduledState {
   status: EventStatus;
@@ -113,11 +113,11 @@ export function saveAssignedOfficials(
 }
 
 export function sortPendingEvents<
-  TEv extends { id: string; ageGroupId: string; eventCategoryId: string },
+  TEv extends { id: string; ageGroupId: string; eventId: string },
   TAg extends { id: string; priority: number },
   TCat extends { id: string; priority: number; agePriorityDirection?: 'normal' | 'reverse' },
 >(
-  events: TEv[],
+  ageEvents: TEv[],
   ageGroups: TAg[],
   categories: TCat[],
   manualOrder: string[],
@@ -126,19 +126,19 @@ export function sortPendingEvents<
   const rankMap = new Map<string, number>();
   manualOrder.forEach((id, idx) => rankMap.set(id, idx));
 
-  return events.slice().sort((a, b) => {
+  return ageEvents.slice().sort((a, b) => {
     const rankA = rankMap.get(a.id);
     const rankB = rankMap.get(b.id);
     if (rankA !== undefined && rankB !== undefined) return rankA - rankB;
     if (rankA !== undefined) return -1;
     if (rankB !== undefined) return 1;
 
-    const unavailA = unavailableCategoryIds?.has(a.eventCategoryId) ? 1 : 0;
-    const unavailB = unavailableCategoryIds?.has(b.eventCategoryId) ? 1 : 0;
+    const unavailA = unavailableCategoryIds?.has(a.eventId) ? 1 : 0;
+    const unavailB = unavailableCategoryIds?.has(b.eventId) ? 1 : 0;
     if (unavailA !== unavailB) return unavailA - unavailB;
 
-    const catA = categories.find((c) => c.id === a.eventCategoryId);
-    const catB = categories.find((c) => c.id === b.eventCategoryId);
+    const catA = categories.find((c) => c.id === a.eventId);
+    const catB = categories.find((c) => c.id === b.eventId);
     const catDiff = (catA?.priority ?? 999) - (catB?.priority ?? 999);
     if (catDiff !== 0) return catDiff;
 

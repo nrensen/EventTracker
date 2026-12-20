@@ -1,4 +1,4 @@
-import type { ClubConfig } from '../types/config';
+﻿import type { ClubConfig } from '../types/config';
 import { SAMPLE_CONFIG } from './sampleConfig';
 import { validateClubConfigJson } from './validateConfig';
 
@@ -12,7 +12,7 @@ export function loadSavedConfig(): ClubConfig {
     const result = validateClubConfigJson(raw);
     if (result.valid && result.config) return result.config;
     const parsed = JSON.parse(raw) as ClubConfig;
-    if (parsed && typeof parsed === 'object' && parsed.club && Array.isArray(parsed.events)) {
+    if (parsed && typeof parsed === 'object' && parsed.club && Array.isArray(parsed.ageEvents)) {
       return parsed;
     }
     return SAMPLE_CONFIG;

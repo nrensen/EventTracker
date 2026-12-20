@@ -1,10 +1,10 @@
-import { useMemo, useRef, useState } from 'react';
+﻿import { useMemo, useRef, useState } from 'react';
 import type {
   AgeGroup,
   ClubConfig,
   ClubRole,
-  EventCategory,
-  EventDefinition,
+  EventType,
+  AgeEvent,
   Person,
   Programme,
   Site,
@@ -26,8 +26,8 @@ type ConfigTab =
   | 'eventRoles'
   | 'ageGroups'
   | 'sites'
-  | 'eventCategories'
   | 'events'
+  | 'ageEvents'
   | 'programmes'
   | 'rules'
   | 'json';
@@ -36,11 +36,11 @@ const TABS: { id: ConfigTab; label: string }[] = [
   { id: 'club', label: 'Club' },
   { id: 'people', label: 'People' },
   { id: 'roles', label: 'Club Roles' },
-  { id: 'eventRoles', label: 'Event Roles' },
-  { id: 'ageGroups', label: 'Age Groups' },
+  { id: 'eventRoles', label: 'Venue Roles' },
   { id: 'sites', label: 'Sites' },
-  { id: 'eventCategories', label: 'Categories' },
+  { id: 'ageGroups', label: 'Age Groups' },
   { id: 'events', label: 'Events' },
+  { id: 'ageEvents', label: 'Age Events' },
   { id: 'programmes', label: 'Programmes' },
   { id: 'rules', label: 'Rules' },
   { id: 'json', label: 'JSON' },
@@ -165,7 +165,7 @@ export function ConfigMode({
   const [dragOverCategoryId, setDragOverCategoryId] = useState<string | null>(null);
   const [draggedItem, setDraggedItem] = useState<{ section: string; id: string } | null>(null);
   const [showResetConfirm, setShowResetConfirm] = useState(false);
-  const [duplicateSourceEvent, setDuplicateSourceEvent] = useState<EventDefinition | null>(null);
+  const [duplicateSourceEvent, setDuplicateSourceEvent] = useState<AgeEvent | null>(null);
   const [duplicateTargetAgIds, setDuplicateTargetAgIds] = useState<string[]>([]);
   const [eventGroupBy, setEventGroupBy] = useState<'category' | 'ageGroup'>('category');
   const [expandedEventGroups, setExpandedEventGroups] = useState<Record<string, boolean>>({});
@@ -874,12 +874,12 @@ export function ConfigMode({
 
           {tab === 'eventRoles' && (
             <div className="form-card">
-              <h2>Event Roles</h2>
+              <h2>Venue Roles</h2>
               <p className="field-hint">
                 Non-site roles filled on event day (e.g. Arena Manager, First Aid Officer, BBQ Cook).
               </p>
               <label style={{ display: 'flex', flexDirection: 'column', gap: '0.35rem' }}>
-                <span className="pane-label">Event Day Roles</span>
+                <span className="pane-label">Venue Roles</span>
                 <CommaListInput
                   placeholder="e.g. Arena Manager"
                   value={draft.eventRoles}
@@ -1416,12 +1416,12 @@ export function ConfigMode({
             </div>
           )}
 
-          {tab === 'eventCategories' && (
+          {tab === 'events' && (
             <div className="form-section" onDragOver={(e) => e.preventDefault()}>
               <div className="section-bar">
                 <div>
-                  <h2>Event Categories</h2>
-                  <p className="field-hint">Drag rows (⋮⋮) to change display order.</p>
+                  <h2>Events</h2>
+                  <p className="field-hint">Drag rows (⋮⋮) to reorder.</p>
                 </div>
                 <button
                   type="button"
@@ -1429,8 +1429,8 @@ export function ConfigMode({
                     const newId = generateId();
                     updateDraft((p) => ({
                       ...p,
-                      eventCategories: [
-                        ...p.eventCategories,
+                      events: [
+                        ...p.events,
                         {
                           id: newId,
                           name: '',
@@ -1440,31 +1440,31 @@ export function ConfigMode({
                         },
                       ],
                     }));
-                    setExpandedItemKey(`eventCategories:${newId}`);
+                    setExpandedItemKey(`events:${newId}`);
                   }}
                 >
-                  + Add Category
+                  + Add Event
                 </button>
               </div>
-              {draft.eventCategories.map((cat, idx) => {
-                const updateCat = (patch: Partial<EventCategory>) =>
+              {draft.events.map((cat, idx) => {
+                const updateCat = (patch: Partial<EventType>) =>
                   updateDraft((p) => ({
                     ...p,
-                    eventCategories: p.eventCategories.map((item, i) =>
+                    events: p.events.map((item, i) =>
                       i === idx ? { ...item, ...patch } : item,
                     ),
                   }));
-                const itemKey = `eventCategories:${cat.id}`;
+                const itemKey = `events:${cat.id}`;
                 const isExpanded = expandedItemKey === itemKey;
                 const hasError = Boolean(
-                  fieldError(`eventCategories[${idx}].name`) ||
-                    fieldError(`eventCategories[${idx}].abbreviation`),
+                  fieldError(`events[${idx}].name`) ||
+                    fieldError(`events[${idx}].abbreviation`),
                 );
                 const moveCategory = (fromId: string, toId: string) => {
                   if (fromId === toId) return;
                   updateDraft((p) => ({
                     ...p,
-                    eventCategories: moveById(p.eventCategories, fromId, toId),
+                    events: moveById(p.events, fromId, toId),
                   }));
                 };
                 return (
@@ -1473,7 +1473,7 @@ export function ConfigMode({
                     onDragOver={(e) => e.preventDefault()}
                     onDragEnter={() => {
                       if (draggedCategoryIdx !== null && draggedCategoryIdx !== idx) {
-                        const fromItem = draft.eventCategories[draggedCategoryIdx];
+                        const fromItem = draft.events[draggedCategoryIdx];
                         if (fromItem && fromItem.id !== cat.id) {
                           moveCategory(fromItem.id, cat.id);
                           setDraggedCategoryIdx(idx);
@@ -1509,14 +1509,14 @@ export function ConfigMode({
                       setDraggedCategoryIdx(null);
                     }}
                     errorLabel={
-                      fieldError(`eventCategories[${idx}].name`)?.toLowerCase().includes('duplicate')
+                      fieldError(`events[${idx}].name`)?.toLowerCase().includes('duplicate')
                         ? 'Duplicate'
                         : 'Incomplete'
                     }
                     onToggle={() => setExpandedItemKey(isExpanded ? null : itemKey)}
                   >
                     <div className="form-grid">
-                      <label className={fieldError(`eventCategories[${idx}].name`) ? 'has-error' : ''}>
+                      <label className={fieldError(`events[${idx}].name`) ? 'has-error' : ''}>
                         <span>Name *</span>
                         <input
                           type="text"
@@ -1524,15 +1524,15 @@ export function ConfigMode({
                           value={cat.name}
                           onChange={(e) => updateCat({ name: e.target.value })}
                         />
-                        {fieldError(`eventCategories[${idx}].name`) && (
+                        {fieldError(`events[${idx}].name`) && (
                           <span className="field-error">
-                            {fieldError(`eventCategories[${idx}].name`)?.toLowerCase().includes('duplicate')
+                            {fieldError(`events[${idx}].name`)?.toLowerCase().includes('duplicate')
                               ? 'Duplicate name'
                               : 'Required'}
                           </span>
                         )}
                       </label>
-                      <label className={fieldError(`eventCategories[${idx}].abbreviation`) ? 'has-error' : ''}>
+                      <label className={fieldError(`events[${idx}].abbreviation`) ? 'has-error' : ''}>
                         <span>Abbreviation *</span>
                         <input
                           type="text"
@@ -1540,7 +1540,7 @@ export function ConfigMode({
                           value={cat.abbreviation}
                           onChange={(e) => updateCat({ abbreviation: e.target.value })}
                         />
-                        {fieldError(`eventCategories[${idx}].abbreviation`) && (
+                        {fieldError(`events[${idx}].abbreviation`) && (
                           <span className="field-error">Required</span>
                         )}
                       </label>
@@ -1592,7 +1592,7 @@ export function ConfigMode({
                       <button
                         type="button"
                         className="danger small"
-                        onClick={() => handleCascadeRemove('eventCategories', cat.id)}
+                        onClick={() => handleCascadeRemove('events', cat.id)}
                       >
                         Remove
                       </button>
@@ -1604,13 +1604,13 @@ export function ConfigMode({
             </div>
           )}
 
-          {tab === 'events' && (
+          {tab === 'ageEvents' && (
             <div className="form-section">
               <div className="section-bar">
                 <div>
-                  <h2>Events (Age-Specific)</h2>
+                  <h2>Age Events</h2>
                   <p className="field-hint">
-                    Grouped and ordered automatically using your Categories and Age Groups order.
+                    Grouped and ordered automatically using your Events and Age Groups order.
                   </p>
                 </div>
                 <div style={{ display: 'flex', gap: '0.5rem', alignItems: 'center' }}>
@@ -1619,7 +1619,7 @@ export function ConfigMode({
                     className={`small${eventGroupBy === 'category' ? ' toolbar-active' : ''}`}
                     onClick={() => setEventGroupBy('category')}
                   >
-                    Group by Category
+                    Group by Event
                   </button>
                   <button
                     type="button"
@@ -1632,46 +1632,46 @@ export function ConfigMode({
                     type="button"
                     onClick={() => {
                       const newId = generateId();
-                      const defaultCat = draft.eventCategories[0];
+                      const defaultCat = draft.events[0];
                       const defaultSiteIds =
                         defaultCat && defaultCat.siteIds.length > 0
                           ? [defaultCat.siteIds[0]]
                           : undefined;
                       updateDraft((p) => ({
                         ...p,
-                        events: [
-                          ...p.events,
+                        ageEvents: [
+                          ...p.ageEvents,
                           {
                             id: newId,
-                            eventCategoryId: p.eventCategories[0]?.id ?? '',
+                            eventId: p.events[0]?.id ?? '',
                             ageGroupId: p.ageGroups[0]?.id ?? '',
                             estimatedMinutes: 15,
                             siteIds: defaultSiteIds,
                           },
                         ],
                       }));
-                      setExpandedItemKey(`events:${newId}`);
+                      setExpandedItemKey(`ageEvents:${newId}`);
                       const gKey =
                         eventGroupBy === 'category'
-                          ? (draft.eventCategories[0]?.id ?? '')
+                          ? (draft.events[0]?.id ?? '')
                           : (draft.ageGroups[0]?.id ?? '');
                       if (gKey) {
                         setExpandedEventGroups((prev) => ({ ...prev, [gKey]: true }));
                       }
                     }}
                   >
-                    + Add Event
+                    + Add Age Event
                   </button>
                 </div>
               </div>
               {(() => {
                 const groups =
                   eventGroupBy === 'category'
-                    ? draft.eventCategories.map((cat) => ({
+                    ? draft.events.map((cat) => ({
                         key: cat.id,
                         title: cat.name || '(Untitled category)',
-                        items: draft.events
-                          .filter((ev) => ev.eventCategoryId === cat.id)
+                        items: draft.ageEvents
+                          .filter((ev) => ev.eventId === cat.id)
                           .sort(
                             (a, b) =>
                               draft.ageGroups.findIndex((g) => g.id === a.ageGroupId) -
@@ -1681,12 +1681,12 @@ export function ConfigMode({
                     : draft.ageGroups.map((ag) => ({
                         key: ag.id,
                         title: ag.label || '(Untitled age group)',
-                        items: draft.events
+                        items: draft.ageEvents
                           .filter((ev) => ev.ageGroupId === ag.id)
                           .sort(
                             (a, b) =>
-                              draft.eventCategories.findIndex((c) => c.id === a.eventCategoryId) -
-                              draft.eventCategories.findIndex((c) => c.id === b.eventCategoryId),
+                              draft.events.findIndex((c) => c.id === a.eventId) -
+                              draft.events.findIndex((c) => c.id === b.eventId),
                           ),
                       }));
 
@@ -1716,11 +1716,11 @@ export function ConfigMode({
                         {groupOpen && (
                           <div style={{ display: 'flex', flexDirection: 'column', gap: '0.5rem', padding: '0.75rem' }}>
                             {group.items.map((ev) => {
-                              const idx = draft.events.findIndex((e) => e.id === ev.id);
-                              const updateEv = (patch: Partial<EventDefinition>) =>
+                              const idx = draft.ageEvents.findIndex((e) => e.id === ev.id);
+                              const updateEv = (patch: Partial<AgeEvent>) =>
                                 updateDraft((p) => ({
                                   ...p,
-                                  events: p.events.map((item, i) =>
+                                  ageEvents: p.ageEvents.map((item, i) =>
                                     i === idx ? { ...item, ...patch } : item,
                                   ),
                                 }));
@@ -1728,9 +1728,9 @@ export function ConfigMode({
                                 draft.ageGroups.find((a) => a.id === ev.ageGroupId)?.label ??
                                 ev.ageGroupId;
                               const catName =
-                                draft.eventCategories.find((c) => c.id === ev.eventCategoryId)
-                                  ?.name ?? ev.eventCategoryId;
-                              const itemKey = `events:${ev.id}`;
+                                draft.events.find((c) => c.id === ev.eventId)
+                                  ?.name ?? ev.eventId;
+                              const itemKey = `ageEvents:${ev.id}`;
                               const isExpanded = expandedItemKey === itemKey;
                               return (
                                 <CollapsibleCard
@@ -1757,18 +1757,18 @@ export function ConfigMode({
                       <label>
                         <span>Event Category</span>
                         <select
-                          value={ev.eventCategoryId}
+                          value={ev.eventId}
                           onChange={(e) => {
                             const nextCatId = e.target.value;
-                            const nextCat = draft.eventCategories.find((c) => c.id === nextCatId);
+                            const nextCat = draft.events.find((c) => c.id === nextCatId);
                             const nextSiteIds =
                               nextCat && nextCat.siteIds.length > 0
                                 ? [nextCat.siteIds[0]]
                                 : undefined;
-                            updateEv({ eventCategoryId: nextCatId, siteIds: nextSiteIds });
+                            updateEv({ eventId: nextCatId, siteIds: nextSiteIds });
                           }}
                         >
-                          {draft.eventCategories.map((cat) => (
+                          {draft.events.map((cat) => (
                             <option key={cat.id} value={cat.id}>
                               {cat.name} ({cat.abbreviation})
                             </option>
@@ -1785,7 +1785,7 @@ export function ConfigMode({
                         />
                       </label>
                       {(() => {
-                        const cat = draft.eventCategories.find((c) => c.id === ev.eventCategoryId);
+                        const cat = draft.events.find((c) => c.id === ev.eventId);
                         const candidateSites = draft.sites.filter((s) =>
                           cat ? cat.siteIds.includes(s.id) : true,
                         );
@@ -1922,7 +1922,7 @@ export function ConfigMode({
                         <button
                           type="button"
                           className="danger small"
-                          onClick={() => handleCascadeRemove('events', ev.id)}
+                          onClick={() => handleCascadeRemove('ageEvents', ev.id)}
                         >
                           Remove
                         </button>
@@ -1958,7 +1958,7 @@ export function ConfigMode({
                         {
                           id: newId,
                           name: '',
-                          eventIds: [],
+                          ageEventIds: [],
                         },
                       ],
                     }));
@@ -2000,7 +2000,7 @@ export function ConfigMode({
                   >
                   <CollapsibleCard
                     title={`⋮⋮ ${prog.name || '(Untitled programme)'}`}
-                    subtitle={`${prog.eventIds.length} event(s)`}
+                    subtitle={`${prog.ageEventIds.length} event(s)`}
                     isExpanded={isExpanded}
                     hasError={hasError}
                     headerDraggable
@@ -2052,9 +2052,9 @@ export function ConfigMode({
                     <div className="checklist">
                       <span className="pane-label">Included Events</span>
                       <div style={{ display: 'flex', flexDirection: 'column', gap: '0.5rem' }}>
-                        {draft.eventCategories.map((cat) => {
-                          const catEvents = draft.events
-                            .filter((ev) => ev.eventCategoryId === cat.id)
+                        {draft.events.map((cat) => {
+                          const catEvents = draft.ageEvents
+                            .filter((ev) => ev.eventId === cat.id)
                             .sort(
                               (a, b) =>
                                 draft.ageGroups.findIndex((g) => g.id === a.ageGroupId) -
@@ -2063,7 +2063,7 @@ export function ConfigMode({
                           if (catEvents.length === 0) return null;
                           const catEventIds = catEvents.map((ev) => ev.id);
                           const selectedCount = catEventIds.filter((id) =>
-                            prog.eventIds.includes(id),
+                            prog.ageEventIds.includes(id),
                           ).length;
                           return (
                             <div key={cat.id} className="sub-card" style={{ marginTop: 0 }}>
@@ -2077,9 +2077,9 @@ export function ConfigMode({
                                     className="small"
                                     onClick={() => {
                                       const merged = Array.from(
-                                        new Set([...prog.eventIds, ...catEventIds]),
+                                        new Set([...prog.ageEventIds, ...catEventIds]),
                                       );
-                                      updateProg({ eventIds: merged });
+                                      updateProg({ ageEventIds: merged });
                                     }}
                                   >
                                     All
@@ -2088,10 +2088,10 @@ export function ConfigMode({
                                     type="button"
                                     className="small"
                                     onClick={() => {
-                                      const nextIds = prog.eventIds.filter(
+                                      const nextIds = prog.ageEventIds.filter(
                                         (id) => !catEventIds.includes(id),
                                       );
-                                      updateProg({ eventIds: nextIds });
+                                      updateProg({ ageEventIds: nextIds });
                                     }}
                                   >
                                     None
@@ -2101,7 +2101,7 @@ export function ConfigMode({
                               <div className="checklist-grid">
                                 {catEvents.map((ev) => {
                                   const ag = draft.ageGroups.find((a) => a.id === ev.ageGroupId);
-                                  const checked = prog.eventIds.includes(ev.id);
+                                  const checked = prog.ageEventIds.includes(ev.id);
                                   return (
                                     <label key={ev.id} className="checkbox-row">
                                       <input
@@ -2109,9 +2109,9 @@ export function ConfigMode({
                                         checked={checked}
                                         onChange={(e) => {
                                           const nextIds = e.target.checked
-                                            ? [...prog.eventIds, ev.id]
-                                            : prog.eventIds.filter((id) => id !== ev.id);
-                                          updateProg({ eventIds: nextIds });
+                                            ? [...prog.ageEventIds, ev.id]
+                                            : prog.ageEventIds.filter((id) => id !== ev.id);
+                                          updateProg({ ageEventIds: nextIds });
                                         }}
                                       />
                                       <span>{ag?.label ?? ev.ageGroupId}</span>
@@ -2275,8 +2275,8 @@ export function ConfigMode({
               roles: 'Roles',
               ageGroups: 'Age Groups',
               sites: 'Sites',
-              eventCategories: 'Categories',
               events: 'Events',
+              ageEvents: 'Age Events',
               programmes: 'Programmes',
               schedulingRules: 'Rules',
             };
@@ -2311,11 +2311,11 @@ export function ConfigMode({
                 </div>
                 <div>
                   <dt>Event categories</dt>
-                  <dd>{config.eventCategories.length}</dd>
+                  <dd>{config.events.length}</dd>
                 </div>
                 <div>
                   <dt>Events</dt>
-                  <dd>{config.events.length}</dd>
+                  <dd>{config.ageEvents.length}</dd>
                 </div>
                 <div>
                   <dt>Programmes</dt>
@@ -2336,21 +2336,21 @@ export function ConfigMode({
       </div>
 
       {duplicateSourceEvent && (() => {
-        const cat = draft.eventCategories.find(
-          (c) => c.id === duplicateSourceEvent.eventCategoryId,
+        const cat = draft.events.find(
+          (c) => c.id === duplicateSourceEvent.eventId,
         );
         const srcAg = draft.ageGroups.find((a) => a.id === duplicateSourceEvent.ageGroupId);
         const existingAgIds = new Set(
-          draft.events
-            .filter((e) => e.eventCategoryId === duplicateSourceEvent.eventCategoryId)
+          draft.ageEvents
+            .filter((e) => e.eventId === duplicateSourceEvent.eventId)
             .map((e) => e.ageGroupId),
         );
         const availableAgeGroups = draft.ageGroups.filter((ag) => !existingAgIds.has(ag.id));
 
         const handleCreateDuplicates = () => {
-          const newEvents: EventDefinition[] = duplicateTargetAgIds.map((agId) => ({
+          const newEvents: AgeEvent[] = duplicateTargetAgIds.map((agId) => ({
             id: generateId(),
-            eventCategoryId: duplicateSourceEvent.eventCategoryId,
+            eventId: duplicateSourceEvent.eventId,
             ageGroupId: agId,
             estimatedMinutes: duplicateSourceEvent.estimatedMinutes,
             cooldownMinutes: duplicateSourceEvent.cooldownMinutes,
@@ -2361,7 +2361,7 @@ export function ConfigMode({
           }));
           updateDraft((p) => ({
             ...p,
-            events: [...p.events, ...newEvents],
+            ageEvents: [...p.ageEvents, ...newEvents],
           }));
           setStatusMessage(
             `Created ${newEvents.length} duplicate ${cat?.name ?? 'event'}(s).`,

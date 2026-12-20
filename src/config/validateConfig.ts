@@ -1,4 +1,4 @@
-import type { ClubConfig, ValidationIssue, ValidationResult } from '../types/config';
+﻿import type { ClubConfig, ValidationIssue, ValidationResult } from '../types/config';
 
 function isRecord(value: unknown): value is Record<string, unknown> {
   return typeof value === 'object' && value !== null && !Array.isArray(value);
@@ -184,24 +184,24 @@ export function validateClubConfig(raw: unknown): ValidationResult {
     });
   }
 
-  // eventCategories
+  // events
   const categoryIds = new Set<string>();
   const categoryNames = new Set<string>();
-  if (!Array.isArray(raw.eventCategories)) {
-    issues.push({ path: 'eventCategories', message: 'Must be an array.' });
+  if (!Array.isArray(raw.events)) {
+    issues.push({ path: 'events', message: 'Must be an array.' });
   } else {
-    for (const id of checkUniqueIds(raw.eventCategories, 'eventCategories', issues)) {
+    for (const id of checkUniqueIds(raw.events, 'events', issues)) {
       categoryIds.add(id);
     }
-    raw.eventCategories.forEach((cat, i) => {
+    raw.events.forEach((cat, i) => {
       if (!isRecord(cat)) return;
       if (!isNonEmptyString(cat.name)) {
-        issues.push({ path: `eventCategories[${i}].name`, message: 'Must be a non-empty string.' });
+        issues.push({ path: `events[${i}].name`, message: 'Must be a non-empty string.' });
       } else {
         const key = cat.name.trim().toLowerCase();
         if (categoryNames.has(key)) {
           issues.push({
-            path: `eventCategories[${i}].name`,
+            path: `events[${i}].name`,
             message: `Event Category "${cat.name}": duplicate category name.`,
           });
         } else {
@@ -210,13 +210,13 @@ export function validateClubConfig(raw: unknown): ValidationResult {
       }
       if (!isNonEmptyString(cat.abbreviation)) {
         issues.push({
-          path: `eventCategories[${i}].abbreviation`,
+          path: `events[${i}].abbreviation`,
           message: 'Must be a non-empty string.',
         });
       }
       if (!isFiniteNumber(cat.priority)) {
         issues.push({
-          path: `eventCategories[${i}].priority`,
+          path: `events[${i}].priority`,
           message: 'Must be a finite number.',
         });
       }
@@ -226,20 +226,20 @@ export function validateClubConfig(raw: unknown): ValidationResult {
         cat.agePriorityDirection !== 'reverse'
       ) {
         issues.push({
-          path: `eventCategories[${i}].agePriorityDirection`,
+          path: `events[${i}].agePriorityDirection`,
           message: 'Must be "normal" or "reverse".',
         });
       }
       if (!Array.isArray(cat.siteIds)) {
         issues.push({
-          path: `eventCategories[${i}].siteIds`,
+          path: `events[${i}].siteIds`,
           message: 'Must be an array of site IDs.',
         });
       } else {
         cat.siteIds.forEach((sid, j) => {
           if (typeof sid !== 'string' || !siteIds.has(sid)) {
             issues.push({
-              path: `eventCategories[${i}].siteIds[${j}]`,
+              path: `events[${i}].siteIds[${j}]`,
               message: `Unknown siteId "${String(sid)}".`,
             });
           }
@@ -248,39 +248,39 @@ export function validateClubConfig(raw: unknown): ValidationResult {
     });
   }
 
-  // events
-  const eventIds = new Set<string>();
+  // ageEvents
+  const ageEventIds = new Set<string>();
   const eventPairKeys = new Map<string, number>();
-  if (!Array.isArray(raw.events)) {
-    issues.push({ path: 'events', message: 'Must be an array.' });
+  if (!Array.isArray(raw.ageEvents)) {
+    issues.push({ path: 'ageEvents', message: 'Must be an array.' });
   } else {
-    for (const id of checkUniqueIds(raw.events, 'events', issues)) {
-      eventIds.add(id);
+    for (const id of checkUniqueIds(raw.ageEvents, 'ageEvents', issues)) {
+      ageEventIds.add(id);
     }
-    raw.events.forEach((ev, i) => {
+    raw.ageEvents.forEach((ev, i) => {
       if (!isRecord(ev)) return;
-      if (!isNonEmptyString(ev.eventCategoryId) || !categoryIds.has(ev.eventCategoryId)) {
+      if (!isNonEmptyString(ev.eventId) || !categoryIds.has(ev.eventId)) {
         issues.push({
-          path: `events[${i}].eventCategoryId`,
-          message: `Unknown eventCategoryId "${String(ev.eventCategoryId)}".`,
+          path: `ageEvents[${i}].eventId`,
+          message: `Unknown eventId "${String(ev.eventId)}".`,
         });
       }
       if (!isNonEmptyString(ev.ageGroupId) || !ageGroupIds.has(ev.ageGroupId)) {
         issues.push({
-          path: `events[${i}].ageGroupId`,
+          path: `ageEvents[${i}].ageGroupId`,
           message: `Unknown ageGroupId "${String(ev.ageGroupId)}".`,
         });
       }
       if (
-        isNonEmptyString(ev.eventCategoryId) &&
+        isNonEmptyString(ev.eventId) &&
         isNonEmptyString(ev.ageGroupId) &&
-        categoryIds.has(ev.eventCategoryId) &&
+        categoryIds.has(ev.eventId) &&
         ageGroupIds.has(ev.ageGroupId)
       ) {
-        const pairKey = `${ev.ageGroupId}::${ev.eventCategoryId}`;
+        const pairKey = `${ev.ageGroupId}::${ev.eventId}`;
         if (eventPairKeys.has(pairKey)) {
           issues.push({
-            path: `events[${i}].eventCategoryId`,
+            path: `ageEvents[${i}].eventId`,
             message: 'Duplicate event: this age group and category combination already exists.',
           });
         } else {
@@ -289,25 +289,25 @@ export function validateClubConfig(raw: unknown): ValidationResult {
       }
       if (!isFiniteNumber(ev.estimatedMinutes) || ev.estimatedMinutes <= 0) {
         issues.push({
-          path: `events[${i}].estimatedMinutes`,
+          path: `ageEvents[${i}].estimatedMinutes`,
           message: 'Must be a positive number.',
         });
       }
       if (ev.isEndurance !== undefined && typeof ev.isEndurance !== 'boolean') {
         issues.push({
-          path: `events[${i}].isEndurance`,
+          path: `ageEvents[${i}].isEndurance`,
           message: 'Must be a boolean.',
         });
       }
       if (ev.siteIds !== undefined) {
         if (!Array.isArray(ev.siteIds)) {
           issues.push({
-            path: `events[${i}].siteIds`,
+            path: `ageEvents[${i}].siteIds`,
             message: 'Must be an array of site IDs.',
           });
         } else {
-          const parentCat = Array.isArray(raw.eventCategories)
-            ? raw.eventCategories.find((c) => isRecord(c) && c.id === ev.eventCategoryId)
+          const parentCat = Array.isArray(raw.events)
+            ? raw.events.find((c) => isRecord(c) && c.id === ev.eventId)
             : undefined;
           const catSiteIds =
             parentCat && isRecord(parentCat) && Array.isArray(parentCat.siteIds)
@@ -316,7 +316,7 @@ export function validateClubConfig(raw: unknown): ValidationResult {
           ev.siteIds.forEach((sid, j) => {
             if (typeof sid !== 'string' || !siteIds.has(sid)) {
               issues.push({
-                path: `events[${i}].siteIds[${j}]`,
+                path: `ageEvents[${i}].siteIds[${j}]`,
                 message: `Unknown siteId "${String(sid)}".`,
               });
             } else if (catSiteIds.length > 0 && !catSiteIds.includes(sid)) {
@@ -335,9 +335,9 @@ export function validateClubConfig(raw: unknown): ValidationResult {
               const catLabel =
                 parentCat && isRecord(parentCat) && isNonEmptyString(parentCat.name)
                   ? parentCat.name
-                  : String(ev.eventCategoryId);
+                  : String(ev.eventId);
               issues.push({
-                path: `events[${i}].siteIds[${j}]`,
+                path: `ageEvents[${i}].siteIds[${j}]`,
                 message: `Event "${agLabel} — ${catLabel}": site "${siteLabel}" is not a potential site for category "${catLabel}".`,
               });
             }
@@ -368,16 +368,16 @@ export function validateClubConfig(raw: unknown): ValidationResult {
           programmeNames.add(key);
         }
       }
-      if (!Array.isArray(prog.eventIds)) {
+      if (!Array.isArray(prog.ageEventIds)) {
         issues.push({
-          path: `programmes[${i}].eventIds`,
+          path: `programmes[${i}].ageEventIds`,
           message: 'Must be an array of event IDs.',
         });
       } else {
-        prog.eventIds.forEach((evId, j) => {
-          if (typeof evId !== 'string' || !eventIds.has(evId)) {
+        prog.ageEventIds.forEach((evId, j) => {
+          if (typeof evId !== 'string' || !ageEventIds.has(evId)) {
             issues.push({
-              path: `programmes[${i}].eventIds[${j}]`,
+              path: `programmes[${i}].ageEventIds[${j}]`,
               message: `Unknown eventId "${String(evId)}".`,
             });
           }

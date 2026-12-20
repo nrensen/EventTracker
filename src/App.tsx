@@ -22,6 +22,8 @@ export function App() {
   const [clubFolder, setClubFolder] = useState<OpenedClubFolder | null>(null);
   const [showRolesModal, setShowRolesModal] = useState(false);
   const [showEventRolesModal, setShowEventRolesModal] = useState(false);
+  const [showNewDayConfirm, setShowNewDayConfirm] = useState(false);
+  const [meetResetEpoch, setMeetResetEpoch] = useState(0);
   const [expandedRoleId, setExpandedRoleId] = useState<string | null>(null);
   const [eventRoleAssignments, setEventRoleAssignments] = useState<Record<string, string>>(() => {
     try {
@@ -39,6 +41,35 @@ export function App() {
     } catch {
       // ignore storage errors
     }
+  }
+
+  function confirmNewDayReset() {
+    handleResetEventRoles();
+    try {
+      const codePrefix = `:${config.club.code.toLowerCase()}:`;
+      const keysToRemove: string[] = [];
+      for (let i = 0; i < localStorage.length; i++) {
+        const key = localStorage.key(i);
+        if (!key) continue;
+        if (
+          (key.startsWith('eventtracker:meet:') ||
+            key.startsWith('eventtracker:pendingOrder:') ||
+            key.startsWith('eventtracker:officials:') ||
+            key.startsWith('eventtracker:addedEvents:') ||
+            key.startsWith('eventtracker:removedEvents:')) &&
+          key.includes(codePrefix)
+        ) {
+          keysToRemove.push(key);
+        }
+      }
+      for (const k of keysToRemove) {
+        localStorage.removeItem(k);
+      }
+    } catch {
+      // ignore storage errors
+    }
+    setMeetResetEpoch((n) => n + 1);
+    setShowNewDayConfirm(false);
   }
 
   function updateEventRoleAssignment(roleName: string, personName: string) {
@@ -149,7 +180,14 @@ export function App() {
             Club Roles
           </button>
           <button type="button" onClick={() => setShowEventRolesModal(true)}>
-            Event Roles
+            Venue Roles
+          </button>
+          <button
+            type="button"
+            onClick={() => setShowNewDayConfirm(true)}
+            title="Clear all meet-day data, KOs, and venue roles for a new day"
+          >
+            New Day
           </button>
           <button
             type="button"
@@ -174,14 +212,51 @@ export function App() {
         )}
         {mode === 'grid' && (
           <GridMode
+            key={`grid-${meetResetEpoch}`}
             config={config}
             photoUrls={clubFolder?.photoUrls ?? {}}
             onSaveConfig={handleSaveConfig}
             onResetMeet={handleResetEventRoles}
           />
         )}
-        {mode === 'list' && <ListMode config={config} onResetMeet={handleResetEventRoles} />}
+        {mode === 'list' && (
+          <ListMode
+            key={`list-${meetResetEpoch}`}
+            config={config}
+            onResetMeet={handleResetEventRoles}
+          />
+        )}
       </main>
+
+      {showNewDayConfirm && (
+        <div
+          className="modal-backdrop"
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="new-day-confirm-title"
+          onMouseDown={(e) => {
+            if (e.target === e.currentTarget) setShowNewDayConfirm(false);
+          }}
+        >
+          <div className="modal-card" onClick={(e) => e.stopPropagation()}>
+            <h2 id="new-day-confirm-title">Start a New Day?</h2>
+            <p className="muted">
+              This clears all meet-day event statuses, timers, queue overrides, assigned KOs,
+              ephemeral added/removed events, and Venue Role assignments for{' '}
+              <strong>{config.club.name}</strong>. Your saved club configuration and programmes are
+              not affected.
+            </p>
+            <div className="modal-actions">
+              <button type="button" onClick={() => setShowNewDayConfirm(false)}>
+                Cancel
+              </button>
+              <button type="button" className="danger-solid" onClick={confirmNewDayReset}>
+                Reset for New Day
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
 
       {showEventRolesModal && (
         <div
@@ -194,13 +269,13 @@ export function App() {
           }}
         >
           <div className="modal-card" onClick={(e) => e.stopPropagation()}>
-            <h2 id="event-roles-dir-title">Event Roles (Today)</h2>
+            <h2 id="event-roles-dir-title">Venue Roles (Today)</h2>
             <p className="muted">
               Pick from your People directory or type any ad-hoc volunteer name for today.
             </p>
             {(config.eventRoles ?? []).length === 0 ? (
               <p className="field-hint">
-                No event roles configured yet. Add them in Config → Event Roles.
+                No venue roles configured yet. Add them in Config → Venue Roles.
               </p>
             ) : (
               <div className="form-grid" style={{ gridTemplateColumns: '1fr' }}>

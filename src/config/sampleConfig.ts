@@ -60,7 +60,7 @@ export const SAMPLE_CONFIG: ClubConfig = {
     },
     { id: 'discus_ring', name: 'Discus Ring (Open)', description: 'Open cageless ring' },
   ],
-  eventCategories: [
+  events: [
     {
       id: '100m',
       name: '100m',
@@ -83,29 +83,29 @@ export const SAMPLE_CONFIG: ClubConfig = {
       siteIds: ['discus_cage', 'discus_ring'],
     },
   ],
-  events: [
+  ageEvents: [
     {
       id: 'u7m_100m',
-      eventCategoryId: '100m',
+      eventId: '100m',
       ageGroupId: 'u7m',
       estimatedMinutes: 8,
     },
     {
       id: 'u7f_100m',
-      eventCategoryId: '100m',
+      eventId: '100m',
       ageGroupId: 'u7f',
       estimatedMinutes: 8,
     },
     {
       id: 'u7m_lj',
-      eventCategoryId: 'long_jump',
+      eventId: 'long_jump',
       ageGroupId: 'u7m',
       estimatedMinutes: 25,
       technicalNotes: 'Use 0.5m x 1m mat.',
     },
     {
       id: 'u11m_discus',
-      eventCategoryId: 'discus',
+      eventId: 'discus',
       ageGroupId: 'u11m',
       estimatedMinutes: 25,
       technicalNotes: '500g discus.',
@@ -116,7 +116,7 @@ export const SAMPLE_CONFIG: ClubConfig = {
     {
       id: 'prog_1',
       name: 'Programme 1',
-      eventIds: ['u7m_100m', 'u7f_100m', 'u7m_lj', 'u11m_discus'],
+      ageEventIds: ['u7m_100m', 'u7f_100m', 'u7m_lj', 'u11m_discus'],
     },
   ],
   schedulingRules: {

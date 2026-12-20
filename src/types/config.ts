@@ -52,7 +52,7 @@ export interface Site {
 
 export type AgePriorityDirection = 'normal' | 'reverse';
 
-export interface EventCategory {
+export interface EventType {
   id: string;
   name: string;
   abbreviation: string;
@@ -62,9 +62,9 @@ export interface EventCategory {
   siteIds: string[];
 }
 
-export interface EventDefinition {
+export interface AgeEvent {
   id: string;
-  eventCategoryId: string;
+  eventId: string;
   ageGroupId: string;
   estimatedMinutes: number;
   cooldownMinutes?: number;
@@ -81,13 +81,13 @@ export interface Programme {
   id: string;
   name: string;
   headerColor?: string;
-  eventIds: string[];
+  ageEventIds: string[];
   defaultLayout?: Record<string, ProgrammeLayoutEntry>;
   defaultRowOrder?: string[];
 }
 
 export interface SequencingHint {
-  eventCategoryId?: string;
+  eventId?: string;
   siteId?: string;
   order: 'youngest_to_oldest' | 'oldest_to_youngest';
 }
@@ -109,8 +109,8 @@ export interface ClubConfig {
   eventRoles?: string[];
   ageGroups: AgeGroup[];
   sites: Site[];
-  eventCategories: EventCategory[];
-  events: EventDefinition[];
+  events: EventType[];
+  ageEvents: AgeEvent[];
   programmes: Programme[];
   schedulingRules: SchedulingRules;
 }

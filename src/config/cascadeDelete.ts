@@ -1,6 +1,6 @@
-import type { ClubConfig } from '../types/config';
+﻿import type { ClubConfig } from '../types/config';
 
-export type DeletableSection = 'ageGroups' | 'eventCategories' | 'events' | 'sites';
+export type DeletableSection = 'ageGroups' | 'events' | 'ageEvents' | 'sites';
 
 export interface CascadeDeletePlan {
   targetLabel: string;
@@ -9,10 +9,10 @@ export interface CascadeDeletePlan {
 }
 
 function formatEventLabel(config: ClubConfig, eventId: string): string {
-  const ev = config.events.find((e) => e.id === eventId);
+  const ev = config.ageEvents.find((e) => e.id === eventId);
   if (!ev) return eventId;
   const ag = config.ageGroups.find((a) => a.id === ev.ageGroupId)?.label ?? ev.ageGroupId;
-  const cat = config.eventCategories.find((c) => c.id === ev.eventCategoryId)?.name ?? ev.eventCategoryId;
+  const cat = config.events.find((c) => c.id === ev.eventId)?.name ?? ev.eventId;
   return `${ag} — ${cat}`;
 }
 
@@ -26,14 +26,14 @@ export function planCascadeDelete(
   if (section === 'ageGroups') {
     const ag = config.ageGroups.find((a) => a.id === id);
     const targetLabel = ag ? `Age Group "${ag.label}"` : `Age Group "${id}"`;
-    const eventsToRemove = config.events.filter((ev) => ev.ageGroupId === id);
+    const eventsToRemove = config.ageEvents.filter((ev) => ev.ageGroupId === id);
     const removedEventIds = new Set(eventsToRemove.map((ev) => ev.id));
 
     for (const ev of eventsToRemove) {
       dependents.push(`Event: ${formatEventLabel(config, ev.id)}`);
     }
     for (const prog of config.programmes) {
-      const hits = prog.eventIds.filter((eid) => removedEventIds.has(eid));
+      const hits = prog.ageEventIds.filter((eid) => removedEventIds.has(eid));
       if (hits.length > 0) {
         dependents.push(
           `Programme "${prog.name}": removes ${hits.length} event reference(s)`,
@@ -47,26 +47,26 @@ export function planCascadeDelete(
       apply: (prev) => ({
         ...prev,
         ageGroups: prev.ageGroups.filter((a) => a.id !== id),
-        events: prev.events.filter((ev) => ev.ageGroupId !== id),
+        ageEvents: prev.ageEvents.filter((ev) => ev.ageGroupId !== id),
         programmes: prev.programmes.map((prog) => ({
           ...prog,
-          eventIds: prog.eventIds.filter((eid) => !removedEventIds.has(eid)),
+          ageEventIds: prog.ageEventIds.filter((eid) => !removedEventIds.has(eid)),
         })),
       }),
     };
   }
 
-  if (section === 'eventCategories') {
-    const cat = config.eventCategories.find((c) => c.id === id);
+  if (section === 'events') {
+    const cat = config.events.find((c) => c.id === id);
     const targetLabel = cat ? `Event Category "${cat.name}"` : `Event Category "${id}"`;
-    const eventsToRemove = config.events.filter((ev) => ev.eventCategoryId === id);
+    const eventsToRemove = config.ageEvents.filter((ev) => ev.eventId === id);
     const removedEventIds = new Set(eventsToRemove.map((ev) => ev.id));
 
     for (const ev of eventsToRemove) {
       dependents.push(`Event: ${formatEventLabel(config, ev.id)}`);
     }
     for (const prog of config.programmes) {
-      const hits = prog.eventIds.filter((eid) => removedEventIds.has(eid));
+      const hits = prog.ageEventIds.filter((eid) => removedEventIds.has(eid));
       if (hits.length > 0) {
         dependents.push(
           `Programme "${prog.name}": removes ${hits.length} event reference(s)`,
@@ -79,20 +79,20 @@ export function planCascadeDelete(
       dependentDescriptions: dependents,
       apply: (prev) => ({
         ...prev,
-        eventCategories: prev.eventCategories.filter((c) => c.id !== id),
-        events: prev.events.filter((ev) => ev.eventCategoryId !== id),
+        events: prev.events.filter((c) => c.id !== id),
+        ageEvents: prev.ageEvents.filter((ev) => ev.eventId !== id),
         programmes: prev.programmes.map((prog) => ({
           ...prog,
-          eventIds: prog.eventIds.filter((eid) => !removedEventIds.has(eid)),
+          ageEventIds: prog.ageEventIds.filter((eid) => !removedEventIds.has(eid)),
         })),
       }),
     };
   }
 
-  if (section === 'events') {
+  if (section === 'ageEvents') {
     const targetLabel = `Event "${formatEventLabel(config, id)}"`;
     for (const prog of config.programmes) {
-      if (prog.eventIds.includes(id)) {
+      if (prog.ageEventIds.includes(id)) {
         dependents.push(`Programme "${prog.name}": removes this event`);
       }
     }
@@ -102,10 +102,10 @@ export function planCascadeDelete(
       dependentDescriptions: dependents,
       apply: (prev) => ({
         ...prev,
-        events: prev.events.filter((ev) => ev.id !== id),
+        ageEvents: prev.ageEvents.filter((ev) => ev.id !== id),
         programmes: prev.programmes.map((prog) => ({
           ...prog,
-          eventIds: prog.eventIds.filter((eid) => eid !== id),
+          ageEventIds: prog.ageEventIds.filter((eid) => eid !== id),
         })),
       }),
     };
@@ -115,12 +115,12 @@ export function planCascadeDelete(
   const site = config.sites.find((s) => s.id === id);
   const targetLabel = site ? `Site "${site.name}"` : `Site "${id}"`;
 
-  for (const cat of config.eventCategories) {
+  for (const cat of config.events) {
     if (cat.siteIds.includes(id)) {
       dependents.push(`Event Category "${cat.name}": removes this site`);
     }
   }
-  for (const ev of config.events) {
+  for (const ev of config.ageEvents) {
     if (ev.siteIds?.includes(id)) {
       dependents.push(`Event "${formatEventLabel(config, ev.id)}": removes this site override`);
     }
@@ -137,11 +137,11 @@ export function planCascadeDelete(
     apply: (prev) => ({
       ...prev,
       sites: prev.sites.filter((s) => s.id !== id),
-      eventCategories: prev.eventCategories.map((c) => ({
+      events: prev.events.map((c) => ({
         ...c,
         siteIds: c.siteIds.filter((sid) => sid !== id),
       })),
-      events: prev.events.map((ev) => ({
+      ageEvents: prev.ageEvents.map((ev) => ({
         ...ev,
         siteIds: ev.siteIds ? ev.siteIds.filter((sid) => sid !== id) : undefined,
       })),
