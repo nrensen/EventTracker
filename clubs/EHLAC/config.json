@@ -49,7 +49,7 @@
     {
       "id": "president",
       "title": "President",
-      "personId": "b4478b2d-96d4-40cf-817c-6d503b9e85cb",
+      "personId": "5d9701d5-e20c-4544-8c6a-6d9ea15bcacf",
       "responsibilities": [
         "Policy",
         "Dispute Resolution"
@@ -57,13 +57,49 @@
     },
     {
       "id": "registrar",
-      "title": "Arena Manager",
-      "personId": "b4478b2d-96d4-40cf-817c-6d503b9e85cb",
-      "responsibilities": [
-        "Event day coordination",
-        "Event dispute resolution"
-      ],
-      "notes": "Wears a purple vest"
+      "title": "Secretary",
+      "personId": "b5e6ae17-b843-4031-b4d5-489c05d90a28"
+    },
+    {
+      "id": "557f2424-136c-4bf7-a83f-30727f5afb24",
+      "title": "Treasurer",
+      "personId": "b4478b2d-96d4-40cf-817c-6d503b9e85cb"
+    },
+    {
+      "id": "65f461fd-0ff5-4fc3-8f58-d82c988caa54",
+      "title": "Equipment Officer"
+    },
+    {
+      "id": "3d9204a2-de1f-468a-b27b-9521dc148628",
+      "title": "Equal Opportunity Officer"
+    },
+    {
+      "id": "0222a588-2083-43ab-951d-edb7b3f33a93",
+      "title": "Tiny Tots Coordinator"
+    },
+    {
+      "id": "fdd3ee5a-8656-4ee0-ac97-33a9fa6c21f0",
+      "title": "Training Coordinator"
+    },
+    {
+      "id": "5526fe37-e764-4cc8-8930-08b26c00764f",
+      "title": "Role X"
+    },
+    {
+      "id": "0e0ccc16-b74b-4121-88e7-73aaf82c835d",
+      "title": "Role Y"
+    },
+    {
+      "id": "e3c038c8-6ee6-4240-b7c9-2f99777db5fa",
+      "title": "Role Z"
+    },
+    {
+      "id": "d69a30d8-6b2e-4303-883a-300826cc09ad",
+      "title": "Role P"
+    },
+    {
+      "id": "4a55b0b2-c078-4757-91c4-018e5a3289cc",
+      "title": "Role Q"
     }
   ],
   "eventRoles": [
@@ -71,8 +107,7 @@
     "First Aid Officer",
     "BBQ Cook",
     "Kitchen Manager",
-    "Kitchen Sales",
-    "Kitchen Hand"
+    "Kitchen Sales"
   ],
   "ageGroups": [
     {
@@ -581,7 +616,7 @@
     {
       "id": "long_jump",
       "name": "Long Jump",
-      "abbreviation": "L/J",
+      "abbreviation": "L J",
       "priority": 4,
       "siteIds": [
         "lj_pit_1",
@@ -591,7 +626,7 @@
     {
       "id": "a3c1718a-fe47-4031-99fe-4c054af6ed8b",
       "name": "Triple Jump",
-      "abbreviation": "T/J",
+      "abbreviation": "T J",
       "priority": 4,
       "siteIds": [
         "lj_pit_1",
@@ -601,7 +636,7 @@
     {
       "id": "20fdc5b1-6367-44af-bae3-8845c25a343a",
       "name": "High Jump",
-      "abbreviation": "H/J",
+      "abbreviation": "H J",
       "priority": 4,
       "siteIds": [
         "faf6b24c-7842-4d1b-9ca9-85c3c92d5c42",
@@ -611,7 +646,7 @@
     {
       "id": "20cc7a0a-2876-4969-982d-61f162621a6d",
       "name": "Shot Put",
-      "abbreviation": "SP",
+      "abbreviation": "S P",
       "priority": 5,
       "siteIds": [
         "7c117d82-f995-4458-b7c1-64baca091945"
@@ -2118,7 +2153,8 @@
       "siteIds": [
         "discus_ring",
         "discus_cage"
-      ]
+      ],
+      "technicalNotes": "350g"
     },
     {
       "id": "493834bd-63b1-4fcf-8b33-bb70cbe2058d",
@@ -2128,7 +2164,8 @@
       "siteIds": [
         "discus_ring",
         "discus_cage"
-      ]
+      ],
+      "technicalNotes": "350g"
     },
     {
       "id": "94f14260-96af-4938-9c4a-39d34e63f579",
@@ -2138,7 +2175,8 @@
       "siteIds": [
         "discus_ring",
         "discus_cage"
-      ]
+      ],
+      "technicalNotes": "350g"
     },
     {
       "id": "67efa64c-9463-4588-9ae5-39c4c8a74bb6",
@@ -2148,7 +2186,8 @@
       "siteIds": [
         "discus_ring",
         "discus_cage"
-      ]
+      ],
+      "technicalNotes": "350g"
     },
     {
       "id": "514e9c36-15ff-46ec-940d-5c4e23847f14",
@@ -2158,7 +2197,8 @@
       "siteIds": [
         "discus_ring",
         "discus_cage"
-      ]
+      ],
+      "technicalNotes": "500g"
     },
     {
       "id": "32deebb4-72ce-4a31-84d4-29a054ee21e4",
@@ -2168,7 +2208,8 @@
       "siteIds": [
         "discus_ring",
         "discus_cage"
-      ]
+      ],
+      "technicalNotes": "500g"
     },
     {
       "id": "7b0fa061-0ada-470e-b072-0c25532f32ef",
@@ -2178,7 +2219,8 @@
       "siteIds": [
         "discus_ring",
         "discus_cage"
-      ]
+      ],
+      "technicalNotes": "500g"
     },
     {
       "id": "dc584a28-0324-4294-aad3-ffd699158ee6",
@@ -2188,7 +2230,8 @@
       "siteIds": [
         "discus_ring",
         "discus_cage"
-      ]
+      ],
+      "technicalNotes": "500g"
     },
     {
       "id": "4d5688dc-a067-4008-8c85-7f954d554961",
@@ -2198,7 +2241,8 @@
       "siteIds": [
         "discus_ring",
         "discus_cage"
-      ]
+      ],
+      "technicalNotes": "500g"
     },
     {
       "id": "8f76d283-81d1-4eaf-9788-48f4bf6610c9",
@@ -2208,7 +2252,8 @@
       "siteIds": [
         "discus_ring",
         "discus_cage"
-      ]
+      ],
+      "technicalNotes": "500g"
     },
     {
       "id": "9eeab138-42f5-4771-a624-3f0ca55d30b0",
@@ -2218,7 +2263,8 @@
       "siteIds": [
         "discus_ring",
         "discus_cage"
-      ]
+      ],
+      "technicalNotes": "500g"
     },
     {
       "id": "66211bef-14a5-49fe-9586-7c6f93f6599a",
@@ -2228,7 +2274,8 @@
       "siteIds": [
         "discus_ring",
         "discus_cage"
-      ]
+      ],
+      "technicalNotes": "500g"
     },
     {
       "id": "5f805473-26f4-457b-b3cb-b96fceeee589",
@@ -2238,7 +2285,8 @@
       "siteIds": [
         "discus_ring",
         "discus_cage"
-      ]
+      ],
+      "technicalNotes": "500g"
     },
     {
       "id": "ade0024d-bc74-44aa-baf4-208532657418",
@@ -2248,7 +2296,8 @@
       "siteIds": [
         "discus_ring",
         "discus_cage"
-      ]
+      ],
+      "technicalNotes": "500g"
     },
     {
       "id": "451f415b-97df-4271-930f-2bd19350ae3d",
@@ -2258,7 +2307,8 @@
       "siteIds": [
         "discus_ring",
         "discus_cage"
-      ]
+      ],
+      "technicalNotes": "1kg"
     },
     {
       "id": "fa77aa9c-0ebe-43b7-85b4-af2fd5c696b4",
@@ -2268,7 +2318,8 @@
       "siteIds": [
         "discus_ring",
         "discus_cage"
-      ]
+      ],
+      "technicalNotes": "1kg"
     },
     {
       "id": "30d314ab-097c-41e2-ba54-54d02c540c08",
@@ -2277,7 +2328,8 @@
       "estimatedMinutes": 15,
       "siteIds": [
         "discus_cage"
-      ]
+      ],
+      "technicalNotes": "1kg"
     },
     {
       "id": "42e868e7-8118-40f1-babd-1a6007851cd6",
@@ -2286,7 +2338,8 @@
       "estimatedMinutes": 15,
       "siteIds": [
         "discus_cage"
-      ]
+      ],
+      "technicalNotes": "1kg"
     },
     {
       "id": "96c58d2d-095e-46d7-a5f0-3f4659f3e46c",
@@ -2295,7 +2348,8 @@
       "estimatedMinutes": 15,
       "siteIds": [
         "discus_cage"
-      ]
+      ],
+      "technicalNotes": "1kg"
     },
     {
       "id": "0f01b821-62b7-4544-b966-1e483c40b537",
@@ -2304,7 +2358,8 @@
       "estimatedMinutes": 15,
       "siteIds": [
         "discus_cage"
-      ]
+      ],
+      "technicalNotes": "1kg"
     },
     {
       "id": "36a2f965-c77a-4c8f-a8a0-0dd635e2fb5c",
@@ -2313,7 +2368,8 @@
       "estimatedMinutes": 15,
       "siteIds": [
         "discus_cage"
-      ]
+      ],
+      "technicalNotes": "1kg"
     },
     {
       "id": "ba3e6c92-8cce-44fa-8018-4c9189d87b5a",
@@ -2322,7 +2378,8 @@
       "estimatedMinutes": 15,
       "siteIds": [
         "discus_cage"
-      ]
+      ],
+      "technicalNotes": "1.5kg"
     },
     {
       "id": "7320337e-e619-4612-86e3-49c77e9a769a",
@@ -2331,7 +2388,8 @@
       "estimatedMinutes": 15,
       "siteIds": [
         "discus_cage"
-      ]
+      ],
+      "technicalNotes": "1kg"
     },
     {
       "id": "d168b95c-7f65-4137-8508-86a889f9124e",
@@ -2340,7 +2398,8 @@
       "estimatedMinutes": 15,
       "siteIds": [
         "discus_cage"
-      ]
+      ],
+      "technicalNotes": "1.5kg"
     },
     {
       "id": "3eebdcb0-7c21-4329-88bd-b2206e8e6b76",
@@ -2350,7 +2409,8 @@
       "siteIds": [
         "1639a2e8-aa35-49b8-bc28-d1d0ce39506f",
         "51c36219-099c-494e-b15c-12367de3b13c"
-      ]
+      ],
+      "technicalNotes": "300g"
     },
     {
       "id": "2468650f-7bf2-436a-a258-bc41056e362f",
@@ -2360,7 +2420,8 @@
       "siteIds": [
         "1639a2e8-aa35-49b8-bc28-d1d0ce39506f",
         "51c36219-099c-494e-b15c-12367de3b13c"
-      ]
+      ],
+      "technicalNotes": "300g"
     },
     {
       "id": "d5d4b67b-2dc8-46fd-958c-ed76024a7c92",
@@ -2370,7 +2431,8 @@
       "siteIds": [
         "1639a2e8-aa35-49b8-bc28-d1d0ce39506f",
         "51c36219-099c-494e-b15c-12367de3b13c"
-      ]
+      ],
+      "technicalNotes": "300g"
     },
     {
       "id": "978688ab-a187-465b-bafc-173981989b53",
@@ -2380,7 +2442,8 @@
       "siteIds": [
         "1639a2e8-aa35-49b8-bc28-d1d0ce39506f",
         "51c36219-099c-494e-b15c-12367de3b13c"
-      ]
+      ],
+      "technicalNotes": "300g"
     },
     {
       "id": "d8c5c1d9-252b-4b12-8804-73adde7181a3",
@@ -2390,7 +2453,8 @@
       "siteIds": [
         "1639a2e8-aa35-49b8-bc28-d1d0ce39506f",
         "51c36219-099c-494e-b15c-12367de3b13c"
-      ]
+      ],
+      "technicalNotes": "300g"
     },
     {
       "id": "d406ed15-b33f-48d2-90d3-4d01507ee790",
@@ -2400,7 +2464,8 @@
       "siteIds": [
         "1639a2e8-aa35-49b8-bc28-d1d0ce39506f",
         "51c36219-099c-494e-b15c-12367de3b13c"
-      ]
+      ],
+      "technicalNotes": "300g"
     },
     {
       "id": "71821946-48b1-4e09-966d-d06d7c51db6b",
@@ -2410,7 +2475,8 @@
       "siteIds": [
         "1639a2e8-aa35-49b8-bc28-d1d0ce39506f",
         "51c36219-099c-494e-b15c-12367de3b13c"
-      ]
+      ],
+      "technicalNotes": "300g"
     },
     {
       "id": "4bf3a716-6c19-4629-ba28-484cc36d00e9",
@@ -2420,7 +2486,8 @@
       "siteIds": [
         "1639a2e8-aa35-49b8-bc28-d1d0ce39506f",
         "51c36219-099c-494e-b15c-12367de3b13c"
-      ]
+      ],
+      "technicalNotes": "300g"
     },
     {
       "id": "e34594ac-8722-4802-9aca-69bd5ca24c61",
@@ -2430,7 +2497,8 @@
       "siteIds": [
         "51c36219-099c-494e-b15c-12367de3b13c",
         "1639a2e8-aa35-49b8-bc28-d1d0ce39506f"
-      ]
+      ],
+      "technicalNotes": "300g"
     },
     {
       "id": "67c1b9ab-daf5-44b1-b5a3-ee4e2f4f448a",
@@ -2440,7 +2508,8 @@
       "siteIds": [
         "51c36219-099c-494e-b15c-12367de3b13c",
         "1639a2e8-aa35-49b8-bc28-d1d0ce39506f"
-      ]
+      ],
+      "technicalNotes": "300g"
     },
     {
       "id": "d30568f0-22c4-49e2-9939-c66c33f18997",
@@ -2450,7 +2519,8 @@
       "siteIds": [
         "51c36219-099c-494e-b15c-12367de3b13c",
         "1639a2e8-aa35-49b8-bc28-d1d0ce39506f"
-      ]
+      ],
+      "technicalNotes": "300g"
     },
     {
       "id": "37a2712d-3a14-4752-8967-0ff293dcd4a6",
@@ -2460,7 +2530,8 @@
       "siteIds": [
         "51c36219-099c-494e-b15c-12367de3b13c",
         "1639a2e8-aa35-49b8-bc28-d1d0ce39506f"
-      ]
+      ],
+      "technicalNotes": "300g"
     },
     {
       "id": "651234f4-cd29-4ec3-8b35-82819f2e36b2",
@@ -2470,7 +2541,8 @@
       "siteIds": [
         "51c36219-099c-494e-b15c-12367de3b13c",
         "1639a2e8-aa35-49b8-bc28-d1d0ce39506f"
-      ]
+      ],
+      "technicalNotes": "300g"
     },
     {
       "id": "0c3e1b09-c8ff-4e79-8087-e2f69c9eeb1b",
@@ -2480,7 +2552,8 @@
       "siteIds": [
         "51c36219-099c-494e-b15c-12367de3b13c",
         "1639a2e8-aa35-49b8-bc28-d1d0ce39506f"
-      ]
+      ],
+      "technicalNotes": "300g"
     },
     {
       "id": "196af8e2-52f5-4da1-99dd-63bedd4dead7",
@@ -2648,85 +2721,99 @@
       "id": "bb491322-d152-41c8-b4b1-62be31e7a8f0",
       "eventId": "baea5695-8700-409a-ae58-2b6a34a21454",
       "ageGroupId": "e7723cec-78f9-427f-9a81-7e2047843de2",
-      "estimatedMinutes": 15
+      "estimatedMinutes": 15,
+      "technicalNotes": "400g"
     },
     {
       "id": "6709df40-e04a-48ef-aa19-17d7c1fad3bb",
       "eventId": "baea5695-8700-409a-ae58-2b6a34a21454",
       "ageGroupId": "6e7fe65b-16fd-4d24-a452-299ff3080e93",
-      "estimatedMinutes": 15
+      "estimatedMinutes": 15,
+      "technicalNotes": "400g"
     },
     {
       "id": "b03ede4d-abe4-418d-b804-8d4029f91525",
       "eventId": "baea5695-8700-409a-ae58-2b6a34a21454",
       "ageGroupId": "b2afd47a-61dc-439a-9108-bf10ce37bd90",
-      "estimatedMinutes": 15
+      "estimatedMinutes": 15,
+      "technicalNotes": "400g"
     },
     {
       "id": "803c85df-0b86-484b-885a-08a34c30b957",
       "eventId": "baea5695-8700-409a-ae58-2b6a34a21454",
       "ageGroupId": "43bb5072-e6ed-423d-98f6-a49ba8d35e36",
-      "estimatedMinutes": 15
+      "estimatedMinutes": 15,
+      "technicalNotes": "600g"
     },
     {
       "id": "05f7be9a-f3a6-4718-b91e-c27660836544",
       "eventId": "baea5695-8700-409a-ae58-2b6a34a21454",
       "ageGroupId": "f7b35975-15a1-4b53-ac9a-acce10ae4303",
-      "estimatedMinutes": 15
+      "estimatedMinutes": 15,
+      "technicalNotes": "400g"
     },
     {
       "id": "8c42b6e5-0893-4b46-8e59-58c92c142eac",
       "eventId": "baea5695-8700-409a-ae58-2b6a34a21454",
       "ageGroupId": "c467640f-62ce-49de-818e-f749fb764484",
-      "estimatedMinutes": 15
+      "estimatedMinutes": 15,
+      "technicalNotes": "600g"
     },
     {
       "id": "4e45ffff-4b3b-4ad5-9f72-523527df0887",
       "eventId": "baea5695-8700-409a-ae58-2b6a34a21454",
       "ageGroupId": "41c645c8-1b8d-4bae-842a-ccd82ceafc57",
-      "estimatedMinutes": 15
+      "estimatedMinutes": 15,
+      "technicalNotes": "500g"
     },
     {
       "id": "38595e96-c81e-4e93-bbef-4109f1c68574",
       "eventId": "baea5695-8700-409a-ae58-2b6a34a21454",
       "ageGroupId": "47e5a992-782f-48b0-a0eb-6e2822f7409c",
-      "estimatedMinutes": 15
+      "estimatedMinutes": 15,
+      "technicalNotes": "700g"
     },
     {
       "id": "3dd7546e-bd45-485e-8041-3a94fd0c42dc",
       "eventId": "baea5695-8700-409a-ae58-2b6a34a21454",
       "ageGroupId": "577239bf-bce9-4cf5-97e6-3a1eb78f4c41",
-      "estimatedMinutes": 15
+      "estimatedMinutes": 15,
+      "technicalNotes": "500g"
     },
     {
       "id": "5608218c-f8e5-4bc4-b414-14b152f1a282",
       "eventId": "baea5695-8700-409a-ae58-2b6a34a21454",
       "ageGroupId": "b955fff0-aa02-48fb-834f-7ee51077ce63",
-      "estimatedMinutes": 15
+      "estimatedMinutes": 15,
+      "technicalNotes": "700g"
     },
     {
       "id": "fe57f66c-9077-46d6-8164-c8c41a5affa3",
       "eventId": "baea5695-8700-409a-ae58-2b6a34a21454",
       "ageGroupId": "c500d8fe-468b-4d22-bf81-47554a7d1e83",
-      "estimatedMinutes": 15
+      "estimatedMinutes": 15,
+      "technicalNotes": "500g"
     },
     {
       "id": "8cf1033c-3a06-475b-b9ba-cf23ee40d15d",
       "eventId": "baea5695-8700-409a-ae58-2b6a34a21454",
       "ageGroupId": "98b18666-e715-4338-9dd5-0424763583f4",
-      "estimatedMinutes": 15
+      "estimatedMinutes": 15,
+      "technicalNotes": "700g"
     },
     {
       "id": "30760013-3027-4e4a-91d9-7b54851901cc",
       "eventId": "baea5695-8700-409a-ae58-2b6a34a21454",
       "ageGroupId": "04f323b7-4aa0-400d-a990-a464ba04ac00",
-      "estimatedMinutes": 15
+      "estimatedMinutes": 15,
+      "technicalNotes": "500g"
     },
     {
       "id": "4f6eae5a-7556-464e-91c1-abfa195abd82",
       "eventId": "baea5695-8700-409a-ae58-2b6a34a21454",
       "ageGroupId": "9fc438ae-4a9f-42b9-a86d-4e0c7be7a45f",
-      "estimatedMinutes": 15
+      "estimatedMinutes": 15,
+      "technicalNotes": "700g"
     },
     {
       "id": "7a6cac6e-7994-4d2c-b238-df02f6051d36",

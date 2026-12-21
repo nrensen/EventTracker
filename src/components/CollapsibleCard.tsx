@@ -4,6 +4,7 @@ interface CollapsibleCardProps {
   title: string;
   subtitle?: string;
   isExpanded: boolean;
+  isDirty?: boolean;
   hasError?: boolean;
   errorLabel?: string;
   headerDraggable?: boolean;
@@ -17,6 +18,7 @@ export function CollapsibleCard({
   title,
   subtitle,
   isExpanded,
+  isDirty,
   hasError,
   errorLabel = 'Incomplete',
   headerDraggable,
@@ -26,7 +28,9 @@ export function CollapsibleCard({
   children,
 }: CollapsibleCardProps) {
   return (
-    <div className={`item-card collapsible${hasError ? ' card-error' : ''}`}>
+    <div
+      className={`item-card collapsible${hasError ? ' card-error' : isDirty ? ' card-dirty' : ''}`}
+    >
       <button
         type="button"
         className="collapse-header"
@@ -37,7 +41,10 @@ export function CollapsibleCard({
         onClick={onToggle}
       >
         <span className="collapse-title">
-          <strong>{title}</strong>
+          <strong>
+            {title}
+            {isDirty ? <span className="dirty-dot" title="Unsaved changes"> ●</span> : null}
+          </strong>
           {subtitle && <span className="collapse-sub">{subtitle}</span>}
           {hasError && <span className="badge err">{errorLabel}</span>}
         </span>

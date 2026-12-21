@@ -42,7 +42,7 @@ const TABS: { id: ConfigTab; label: string }[] = [
   { id: 'events', label: 'Events' },
   { id: 'ageEvents', label: 'Age Events' },
   { id: 'programmes', label: 'Programmes' },
-  { id: 'rules', label: 'Rules' },
+  { id: 'rules', label: 'Scheduling' },
   { id: 'json', label: 'JSON' },
 ];
 
@@ -51,6 +51,7 @@ interface ConfigModeProps {
   activeFolderName?: string;
   photoUrls?: Record<string, string>;
   onOpenFolder: () => Promise<OpenedClubFolder>;
+  onDraftChange?: (draft: ClubConfig) => void;
   onSave: (config: ClubConfig) => Promise<'folder' | 'localStorage'>;
   onReset: () => void;
 }
@@ -151,6 +152,7 @@ export function ConfigMode({
   activeFolderName,
   photoUrls = {},
   onOpenFolder,
+  onDraftChange,
   onSave,
   onReset,
 }: ConfigModeProps) {
@@ -192,6 +194,7 @@ export function ConfigMode({
     setDraft((prev) => {
       const next = updater(prev);
       setJsonText(JSON.stringify(next, null, 2));
+      onDraftChange?.(next);
       return next;
     });
     setStatusMessage(null);
@@ -314,6 +317,13 @@ export function ConfigMode({
     return next;
   }
 
+  function handleRevert() {
+    setDraft(config);
+    setJsonText(JSON.stringify(config, null, 2));
+    onDraftChange?.(config);
+    setStatusMessage('Reverted unsaved changes.');
+  }
+
   function handleReset() {
     setShowResetConfirm(true);
   }
@@ -328,6 +338,12 @@ export function ConfigMode({
 
   function fieldError(path: string): string | undefined {
     return validation.issues.find((issue) => issue.path === path)?.message;
+  }
+
+  function isItemDirty<T extends { id: string }>(savedList: T[] | undefined, item: T): boolean {
+    const saved = (savedList ?? []).find((s) => s.id === item.id);
+    if (!saved) return true;
+    return JSON.stringify(saved) !== JSON.stringify(item);
   }
 
   function handleCascadeRemove(section: DeletableSection, id: string) {
@@ -360,7 +376,6 @@ export function ConfigMode({
     <section className="config-mode">
       <header className="config-header">
         <div>
-          <h1>Config Mode</h1>
           <p className="muted">
             Edit club settings with forms below, or switch to the JSON tab for direct editing.
           </p>
@@ -389,8 +404,12 @@ export function ConfigMode({
               Format
             </button>
           )}
-          <button type="button" className="danger" onClick={handleReset}>
-            Reset
+          <button
+            type="button"
+            disabled={!isDirty}
+            onClick={handleRevert}
+          >
+            Revert
           </button>
           <button
             type="button"
@@ -403,18 +422,26 @@ export function ConfigMode({
       </header>
 
       <div className="config-tabs" role="tablist" aria-label="Config sections">
-        {TABS.map((t) => (
-          <button
-            key={t.id}
-            type="button"
-            role="tab"
-            aria-selected={tab === t.id}
-            className={tab === t.id ? 'active' : ''}
-            onClick={() => handleTabChange(t.id)}
-          >
-            {t.label}
-          </button>
-        ))}
+        {TABS.map((t) => {
+          const isTabDirty =
+            t.id !== 'json' &&
+            JSON.stringify(draft[t.id as keyof ClubConfig]) !==
+              JSON.stringify(config[t.id as keyof ClubConfig]);
+          return (
+            <button
+              key={t.id}
+              type="button"
+              role="tab"
+              aria-selected={tab === t.id}
+              className={tab === t.id ? 'active' : ''}
+              onClick={() => handleTabChange(t.id)}
+              title={isTabDirty ? `${t.label} (unsaved changes)` : t.label}
+            >
+              {t.label}
+              {isTabDirty ? ' ●' : ''}
+            </button>
+          );
+        })}
       </div>
 
       {statusMessage && <div className="status-banner">{statusMessage}</div>}
@@ -422,8 +449,15 @@ export function ConfigMode({
       <div className="config-layout">
         <div className="editor-pane">
           {tab === 'club' && (
-            <div className="form-card">
-              <h2>Club Details</h2>
+            <div className="form-section">
+              <div className="section-bar">
+                <p className="field-hint">Club details and app defaults.</p>
+              </div>
+              <div
+                className={`form-card${
+                  JSON.stringify(draft.club) !== JSON.stringify(config.club) ? ' card-dirty' : ''
+                }`}
+              >
               <div className="form-grid">
                 <label>
                   <span>Club Name</span>
@@ -681,18 +715,16 @@ export function ConfigMode({
                         <span>Wrap grid cell labels at spaces (e.g. &quot;200 P&quot; on 2 lines)</span>
                       </label>
               </div>
+              </div>
             </div>
           )}
 
           {tab === 'people' && (
             <div className="form-section" onDragOver={(e) => e.preventDefault()}>
               <div className="section-bar">
-                <div>
-                  <h2>People</h2>
-                  <p className="field-hint">
-                    Central directory of club volunteers &amp; officials. Drag rows (⋮⋮) to reorder.
-                  </p>
-                </div>
+                <p className="field-hint">
+                  Central directory of club volunteers &amp; officials. Drag rows (⋮⋮) to reorder.
+                </p>
                 <button
                   type="button"
                   onClick={() => {
@@ -740,6 +772,7 @@ export function ConfigMode({
                     <CollapsibleCard
                       title={`⋮⋮ ${person.name || '(Unnamed person)'}`}
                       isExpanded={isExpanded}
+                      isDirty={isItemDirty(config.people, person)}
                       hasError={hasError}
                       headerDraggable
                       onHeaderDragStart={() => setDraggedItem({ section: 'people', id: person.id })}
@@ -747,7 +780,22 @@ export function ConfigMode({
                       onToggle={() => setExpandedItemKey(isExpanded ? null : itemKey)}
                     >
                       <div className="form-grid" style={{ gridTemplateColumns: '1fr' }}>
-                        <div style={{ display: 'flex', gap: '1rem', alignItems: 'stretch' }}>
+                        <div style={{ display: 'flex', gap: '1rem', alignItems: 'flex-end' }}>
+                          {person.photoFile && photoUrls[person.photoFile] ? (
+                            <img
+                              src={photoUrls[person.photoFile]}
+                              alt={person.name}
+                              className="role-photo-preview"
+                              style={{ marginTop: 0, width: '128px', height: '128px', flexShrink: 0 }}
+                            />
+                          ) : (
+                            <div
+                              className="role-dir-photo placeholder"
+                              style={{ width: '128px', height: '128px', flexShrink: 0 }}
+                            >
+                              {(person.name || '?').slice(0, 1).toUpperCase()}
+                            </div>
+                          )}
                           <div style={{ flex: 1, display: 'flex', flexDirection: 'column', gap: '0.75rem' }}>
                             <label className={fieldError(`people[${idx}].name`) ? 'has-error' : ''}>
                               <span>Name *</span>
@@ -773,14 +821,6 @@ export function ConfigMode({
                               />
                             </label>
                           </div>
-                          {person.photoFile && photoUrls[person.photoFile] && (
-                            <img
-                              src={photoUrls[person.photoFile]}
-                              alt={person.name}
-                              className="role-photo-preview"
-                              style={{ marginTop: 0, width: 'auto', maxWidth: '140px', height: 'auto', maxHeight: '130px', alignSelf: 'stretch' }}
-                            />
-                          )}
                         </div>
                         <label>
                           <span>Notes (optional)</span>
@@ -873,11 +913,13 @@ export function ConfigMode({
           )}
 
           {tab === 'eventRoles' && (
-            <div className="form-card">
-              <h2>Venue Roles</h2>
-              <p className="field-hint">
-                Non-site roles filled on event day (e.g. Arena Manager, First Aid Officer, BBQ Cook).
-              </p>
+            <div className="form-section">
+              <div className="section-bar">
+                <p className="field-hint">
+                  Non-site roles filled on event day (e.g. Arena Manager, First Aid Officer, BBQ Cook).
+                </p>
+              </div>
+              <div className="form-card">
               <label style={{ display: 'flex', flexDirection: 'column', gap: '0.35rem' }}>
                 <span className="pane-label">Venue Roles</span>
                 <CommaListInput
@@ -891,16 +933,14 @@ export function ConfigMode({
                   }
                 />
               </label>
+              </div>
             </div>
           )}
 
           {tab === 'roles' && (
             <div className="form-section" onDragOver={(e) => e.preventDefault()}>
               <div className="section-bar">
-                <div>
-                  <h2>Club Roles</h2>
-                  <p className="field-hint">Drag rows (⋮⋮) to reorder.</p>
-                </div>
+                <p className="field-hint">Drag rows (⋮⋮) to reorder.</p>
                 <button
                   type="button"
                   onClick={() => {
@@ -959,6 +999,7 @@ export function ConfigMode({
                     title={`⋮⋮ ${pos.title || '(Untitled role)'}`}
                     subtitle={assignedPerson?.name || 'No person assigned'}
                     isExpanded={isExpanded}
+                    isDirty={isItemDirty(config.roles, pos)}
                     hasError={hasPosError}
                     headerDraggable
                     onHeaderDragStart={() => setDraggedItem({ section: 'roles', id: pos.id })}
@@ -966,21 +1007,26 @@ export function ConfigMode({
                     onToggle={() => setExpandedItemKey(isExpanded ? null : itemKey)}
                   >
                         <div className="form-grid" style={{ gridTemplateColumns: '1fr' }}>
-                      <div style={{ display: 'flex', gap: '1rem', alignItems: 'stretch' }}>
-                        {assignedPerson?.photoFile && photoUrls[assignedPerson.photoFile] && (
+                      <div style={{ display: 'flex', gap: '1rem', alignItems: 'flex-end' }}>
+                        {assignedPerson?.photoFile && photoUrls[assignedPerson.photoFile] ? (
                           <img
                             src={photoUrls[assignedPerson.photoFile]}
                             alt={assignedPerson.name}
                             className="role-photo-preview"
                             style={{
                               marginTop: 0,
-                              width: 'auto',
-                              maxWidth: '140px',
-                              height: 'auto',
-                              maxHeight: '130px',
-                              alignSelf: 'stretch',
+                              width: '128px',
+                              height: '128px',
+                              flexShrink: 0,
                             }}
                           />
+                        ) : (
+                          <div
+                            className="role-dir-photo placeholder"
+                            style={{ width: '128px', height: '128px', flexShrink: 0 }}
+                          >
+                            {(assignedPerson?.name || pos.title || '?').slice(0, 1).toUpperCase()}
+                          </div>
                         )}
                         <div style={{ flex: 1, display: 'flex', flexDirection: 'column', gap: '0.75rem' }}>
                           <label className={fieldError(`roles[${idx}].title`) ? 'has-error' : ''}>
@@ -1058,10 +1104,7 @@ export function ConfigMode({
           {tab === 'ageGroups' && (
             <div className="form-section" onDragOver={(e) => e.preventDefault()}>
               <div className="section-bar">
-                <div>
-                  <h2>Age Groups</h2>
-                  <p className="field-hint">Drag rows (⋮⋮) to change display order.</p>
-                </div>
+                <p className="field-hint">Drag rows (⋮⋮) to change display order.</p>
                 <button
                   type="button"
                   onClick={() => {
@@ -1126,6 +1169,7 @@ export function ConfigMode({
                     title={`⋮⋮ ${ag.label || '(Untitled age group)'}`}
                     subtitle={`Priority ${ag.priority}`}
                     isExpanded={isExpanded}
+                    isDirty={isItemDirty(config.ageGroups, ag)}
                     hasError={hasError}
                     headerDraggable
                     onHeaderDragStart={() => {
@@ -1191,10 +1235,7 @@ export function ConfigMode({
           {tab === 'sites' && (
             <div className="form-section" onDragOver={(e) => e.preventDefault()}>
               <div className="section-bar">
-                <div>
-                  <h2>Sites / Resources</h2>
-                  <p className="field-hint">Drag rows (⋮⋮) to set the default grid row order.</p>
-                </div>
+                <p className="field-hint">Drag rows (⋮⋮) to set the default grid row order.</p>
                 <button
                   type="button"
                   onClick={() => {
@@ -1247,6 +1288,7 @@ export function ConfigMode({
                     title={`⋮⋮ ${site.name || '(Untitled site)'}`}
                     subtitle={site.description || undefined}
                     isExpanded={isExpanded}
+                    isDirty={isItemDirty(config.sites, site)}
                     hasError={hasError}
                     headerDraggable
                     onHeaderDragStart={() => setDraggedItem({ section: 'sites', id: site.id })}
@@ -1419,10 +1461,7 @@ export function ConfigMode({
           {tab === 'events' && (
             <div className="form-section" onDragOver={(e) => e.preventDefault()}>
               <div className="section-bar">
-                <div>
-                  <h2>Events</h2>
-                  <p className="field-hint">Drag rows (⋮⋮) to reorder.</p>
-                </div>
+                <p className="field-hint">Drag rows (⋮⋮) to reorder.</p>
                 <button
                   type="button"
                   onClick={() => {
@@ -1498,6 +1537,7 @@ export function ConfigMode({
                     }`}
                     subtitle={`Priority ${cat.priority}${cat.agePriorityDirection === 'reverse' ? ' (reverse age)' : ''} · ${cat.siteIds.length} site(s)`}
                     isExpanded={isExpanded}
+                    isDirty={isItemDirty(config.events, cat)}
                     hasError={hasError}
                     headerDraggable
                     onHeaderDragStart={() => {
@@ -1607,12 +1647,9 @@ export function ConfigMode({
           {tab === 'ageEvents' && (
             <div className="form-section">
               <div className="section-bar">
-                <div>
-                  <h2>Age Events</h2>
-                  <p className="field-hint">
-                    Grouped and ordered automatically using your Events and Age Groups order.
-                  </p>
-                </div>
+                <p className="field-hint">
+                  Grouped and ordered automatically using your Events and Age Groups order.
+                </p>
                 <div style={{ display: 'flex', gap: '0.5rem', alignItems: 'center' }}>
                   <button
                     type="button"
@@ -1738,6 +1775,7 @@ export function ConfigMode({
                                   title={`${agLabel || '?'} — ${catName || '?'}`}
                                   subtitle={`${ev.estimatedMinutes} min`}
                                   isExpanded={isExpanded}
+                                  isDirty={isItemDirty(config.ageEvents, ev)}
                                   onToggle={() => setExpandedItemKey(isExpanded ? null : itemKey)}
                                 >
                     <div className="form-grid">
@@ -1943,10 +1981,7 @@ export function ConfigMode({
           {tab === 'programmes' && (
             <div className="form-section" onDragOver={(e) => e.preventDefault()}>
               <div className="section-bar">
-                <div>
-                  <h2>Programmes</h2>
-                  <p className="field-hint">Drag rows (⋮⋮) to reorder.</p>
-                </div>
+                <p className="field-hint">Drag rows (⋮⋮) to reorder.</p>
                 <button
                   type="button"
                   onClick={() => {
@@ -2002,6 +2037,7 @@ export function ConfigMode({
                     title={`⋮⋮ ${prog.name || '(Untitled programme)'}`}
                     subtitle={`${prog.ageEventIds.length} event(s)`}
                     isExpanded={isExpanded}
+                    isDirty={isItemDirty(config.programmes, prog)}
                     hasError={hasError}
                     headerDraggable
                     onHeaderDragStart={() => setDraggedItem({ section: 'programmes', id: prog.id })}
@@ -2149,8 +2185,19 @@ export function ConfigMode({
           )}
 
           {tab === 'rules' && (
-            <div className="form-card">
-              <h2>Scheduling Rules</h2>
+            <div className="form-section">
+              <div className="section-bar">
+                <p className="field-hint">
+                  Timers and scheduling rules that drive the hint system.
+                </p>
+              </div>
+              <div
+                className={`form-card${
+                  JSON.stringify(draft.schedulingRules) !== JSON.stringify(config.schedulingRules)
+                    ? ' card-dirty'
+                    : ''
+                }`}
+              >
               <div className="form-grid">
                 <label>
                   <span>1st → 2nd Call Timer (seconds)</span>
@@ -2238,6 +2285,7 @@ export function ConfigMode({
                   />
                 </label>
               </div>
+              </div>
             </div>
           )}
 
@@ -2278,7 +2326,7 @@ export function ConfigMode({
               events: 'Events',
               ageEvents: 'Age Events',
               programmes: 'Programmes',
-              schedulingRules: 'Rules',
+              schedulingRules: 'Scheduling',
             };
             const sectionKey = firstPath.split(/[.[]/)[0] ?? '';
             const sectionName = sectionLabels[sectionKey] ?? 'changes';
@@ -2449,31 +2497,6 @@ export function ConfigMode({
           </div>
         );
       })()}
-
-      {showResetConfirm && (
-        <div
-          className="modal-backdrop"
-          role="dialog"
-          aria-modal="true"
-          aria-labelledby="reset-config-title"
-          onClick={() => setShowResetConfirm(false)}
-        >
-          <div className="modal-card" onClick={(e) => e.stopPropagation()}>
-            <h2 id="reset-config-title">Reset configuration?</h2>
-            <p className="muted">
-              This will reset the configuration back to the built-in sample config.
-            </p>
-            <div className="modal-actions">
-              <button type="button" onClick={() => setShowResetConfirm(false)}>
-                Cancel
-              </button>
-              <button type="button" className="danger-solid" onClick={confirmReset}>
-                Reset Config
-              </button>
-            </div>
-          </div>
-        </div>
-      )}
 
       {pendingDelete && (
         <div

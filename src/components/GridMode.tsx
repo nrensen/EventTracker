@@ -105,6 +105,26 @@ export function GridMode({ config, photoUrls = {}, onSaveConfig, onResetMeet }: 
   );
   const [showResetMeetConfirm, setShowResetMeetConfirm] = useState(false);
   const [showSaveModal, setShowSaveModal] = useState(false);
+  const [showHelpModal, setShowHelpModal] = useState(false);
+  const [isGridLocked, setIsGridLocked] = useState<boolean>(() => {
+    try {
+      return localStorage.getItem('eventtracker:gridLocked') === 'true';
+    } catch {
+      return false;
+    }
+  });
+
+  function toggleGridLock() {
+    setIsGridLocked((prev) => {
+      const next = !prev;
+      try {
+        localStorage.setItem('eventtracker:gridLocked', String(next));
+      } catch {
+        // ignore storage errors
+      }
+      return next;
+    });
+  }
   const [saveMode, setSaveMode] = useState<'layout' | 'replace' | 'new'>('layout');
   const [newProgrammeName, setNewProgrammeName] = useState('');
   const [ephemeralAddedIds, setEphemeralAddedIds] = useState<string[]>(() => {
@@ -129,6 +149,7 @@ export function GridMode({ config, photoUrls = {}, onSaveConfig, onResetMeet }: 
   });
   const [showAddRowModal, setShowAddRowModal] = useState(false);
   const [editingOfficialSiteId, setEditingOfficialSiteId] = useState<string | null>(null);
+  const [focusedOfficialIdx, setFocusedOfficialIdx] = useState<number>(0);
   const [addEventSlot, setAddEventSlot] = useState<{
     siteId: string;
     row: number;
@@ -898,17 +919,39 @@ export function GridMode({ config, photoUrls = {}, onSaveConfig, onResetMeet }: 
           <button
             type="button"
             className={showHints ? 'toolbar-active amber' : ''}
-            title={`Highlight the top ${maxHints} suggested pending ageEvents`}
+            title={`Highlight the top ${maxHints} suggested pending events`}
             onClick={() => setShowHints((v) => !v)}
           >
             Hints: {showHints ? 'On' : 'Off'}
           </button>
           <button
             type="button"
+            className={isGridLocked ? 'toolbar-active' : ''}
+            onClick={toggleGridLock}
+            aria-label={isGridLocked ? 'Unlock grid' : 'Lock grid'}
+            title={
+              isGridLocked
+                ? 'Grid is locked — click to allow layout edits, adding/removing events, and dragging'
+                : 'Lock grid to prevent accidental edits, drags, and adding/removing events'
+            }
+          >
+            {isGridLocked ? '🔒' : '🔓'}
+          </button>
+          <button
+            type="button"
+            disabled={isGridLocked}
             onClick={handleSaveDefaultLayout}
-            title="Save layout (or full programme if ageEvents were added/removed)"
+            title="Save layout (or full programme if events were added/removed)"
           >
             Save
+          </button>
+          <button
+            type="button"
+            onClick={() => setShowHelpModal(true)}
+            title="Grid quick-reference guide"
+            aria-label="Grid help"
+          >
+            ?
           </button>
         </div>
       </div>
@@ -1006,13 +1049,13 @@ export function GridMode({ config, photoUrls = {}, onSaveConfig, onResetMeet }: 
                     }}
                   >
                     <th
-                      className={`row-header draggable-row${draggedRowKey === subRow.key ? ' dragging' : ''}${
+                      className={`row-header${!isGridLocked ? ' draggable-row' : ''}${draggedRowKey === subRow.key ? ' dragging' : ''}${
                         siteMissingKo ? ' site-missing-ko' : ''
                       }${hoveredCell?.rowKey === subRow.key ? ' header-crosshair' : ''}`}
                       title={`${site.description || site.name}${
-                        siteMissingKo ? ' — NO KO assigned (click to assign)' : ' — click to set KO, drag to reorder'
+                        siteMissingKo ? ' — NO KO assigned (click to assign)' : isGridLocked ? ' — click to set KO' : ' — click to set KO, drag to reorder'
                       }`}
-                      draggable
+                      draggable={!isGridLocked}
                       onClick={() => setEditingOfficialSiteId(site.id)}
                       onDragStart={(e) => {
                         e.stopPropagation();
@@ -1026,10 +1069,9 @@ export function GridMode({ config, photoUrls = {}, onSaveConfig, onResetMeet }: 
                       }}
                     >
                       <div className="row-header-inner">
-                        <span className="row-grip" aria-hidden="true">⋮⋮</span>
                         <div className="row-header-text">
                           {site.name}
-                          {subRow.cells.size === 0 && (
+                          {!isGridLocked && subRow.cells.size === 0 && (
                             <span className="row-header-actions">
                               <button
                                 type="button"
@@ -1055,15 +1097,25 @@ export function GridMode({ config, photoUrls = {}, onSaveConfig, onResetMeet }: 
                           <td
                             key={ag.id}
                             className={`grid-cell empty${canAcceptDrop ? ' drop-target' : ''}`}
-                            title={`Click to add an event for ${ag.label} at ${site.name}`}
+                            title={
+                              isGridLocked
+                                ? undefined
+                                : `Click to add an event for ${ag.label} at ${site.name}`
+                            }
                             onMouseEnter={() =>
                               setHoveredCell({ rowKey: subRow.key, ageGroupId: ag.id })
                             }
                             onMouseLeave={() => setHoveredCell(null)}
-                            onClick={() =>
-                              setAddEventSlot({ siteId: site.id, row: subRow.row, ageGroupId: ag.id })
-                            }
-                            style={{ cursor: 'pointer' }}
+                            onClick={() => {
+                              if (!isGridLocked) {
+                                setAddEventSlot({
+                                  siteId: site.id,
+                                  row: subRow.row,
+                                  ageGroupId: ag.id,
+                                });
+                              }
+                            }}
+                            style={{ cursor: isGridLocked ? 'default' : 'pointer' }}
                           />
                         );
                       }
@@ -1090,7 +1142,7 @@ export function GridMode({ config, photoUrls = {}, onSaveConfig, onResetMeet }: 
                       return (
                         <td
                           key={ag.id}
-                          draggable
+                          draggable={!isGridLocked}
                           onMouseEnter={() =>
                             setHoveredCell({ rowKey: subRow.key, ageGroupId: ag.id })
                           }
@@ -1140,7 +1192,7 @@ export function GridMode({ config, photoUrls = {}, onSaveConfig, onResetMeet }: 
                             )}
                             <span className="cell-abbr">
                               {config.club.theme?.wrapCellLabels
-                                ? (cat?.abbreviation ?? '?').split(/\s+/).map((part, i) => (
+                                ? (cat?.abbreviation ?? '?').split(/ +/).map((part, i) => (
                                     <span key={i} style={{ display: 'block' }}>
                                       {part}
                                     </span>
@@ -1174,20 +1226,22 @@ export function GridMode({ config, photoUrls = {}, onSaveConfig, onResetMeet }: 
                   </tr>
                 );
               })}
-              <tr>
-                <th className="corner-cell" style={{ padding: '0.2rem !important' }}>
-                  <button
-                    type="button"
-                    className="row-mini-btn"
-                    style={{ width: '100%', height: '1.8rem', fontSize: '1rem' }}
-                    title="Add a row for any site (including sites not yet in this programme)"
-                    aria-label="Add site row"
-                    onClick={() => setShowAddRowModal(true)}
-                  >
-                    +
-                  </button>
-                </th>
-              </tr>
+              {!isGridLocked && (
+                <tr>
+                  <th className="corner-cell" style={{ padding: '0.2rem !important' }}>
+                    <button
+                      type="button"
+                      className="row-mini-btn"
+                      style={{ width: '100%', height: '1.8rem', fontSize: '1rem' }}
+                      title="Add a row for any site (including sites not yet in this programme)"
+                      aria-label="Add site row"
+                      onClick={() => setShowAddRowModal(true)}
+                    >
+                      +
+                    </button>
+                  </th>
+                </tr>
+              )}
             </tbody>
           </table>
         )}
@@ -1218,9 +1272,20 @@ export function GridMode({ config, photoUrls = {}, onSaveConfig, onResetMeet }: 
             onClick={() => setInspectedEventId(null)}
           >
             <div className="modal-card" onClick={(e) => e.stopPropagation()}>
-              <h2 id="event-detail-title">
-                {ag?.label ?? ev.ageGroupId} — {cat?.name ?? ev.eventId}
-              </h2>
+              <div className="modal-header">
+                <h2 id="event-detail-title">
+                  {ag?.label ?? ev.ageGroupId} — {cat?.name ?? ev.eventId}
+                </h2>
+                <button
+                  type="button"
+                  className="modal-close-btn"
+                  aria-label="Close"
+                  onClick={() => setInspectedEventId(null)}
+                >
+                  ×
+                </button>
+              </div>
+              <div className="modal-body">
               <p className="muted">Status: {STATUS_LABELS[state.status]}</p>
               <div className="summary-card">
                 <dl>
@@ -1276,6 +1341,7 @@ export function GridMode({ config, photoUrls = {}, onSaveConfig, onResetMeet }: 
                   <strong>Notes:</strong> {ev.technicalNotes}
                 </p>
               )}
+              </div>
               <div className="modal-actions" style={{ gap: '0.45rem', flexWrap: 'wrap' }}>
                 {state.status !== 'pending' && (
                   <button
@@ -1313,12 +1379,6 @@ export function GridMode({ config, photoUrls = {}, onSaveConfig, onResetMeet }: 
                     Complete
                   </button>
                 )}
-                <button
-                  type="button"
-                  onClick={() => setInspectedEventId(null)}
-                >
-                  Close
-                </button>
               </div>
             </div>
           </div>
@@ -1342,15 +1402,26 @@ export function GridMode({ config, photoUrls = {}, onSaveConfig, onResetMeet }: 
             onClick={() => setAddEventSlot(null)}
           >
             <div className="modal-card" onClick={(e) => e.stopPropagation()}>
-              <h2 id="add-event-slot-title">
-                Add Event — {slotAg?.label ?? addEventSlot.ageGroupId}
-              </h2>
+              <div className="modal-header">
+                <h2 id="add-event-slot-title">
+                  Add Event — {slotAg?.label ?? addEventSlot.ageGroupId}
+                </h2>
+                <button
+                  type="button"
+                  className="modal-close-btn"
+                  aria-label="Close"
+                  onClick={() => setAddEventSlot(null)}
+                >
+                  ×
+                </button>
+              </div>
+              <div className="modal-body">
               <p className="muted">
-                Compatible ageEvents for <strong>{slotSite?.name ?? addEventSlot.siteId}</strong>:
+                Compatible events for <strong>{slotSite?.name ?? addEventSlot.siteId}</strong>:
               </p>
               {candidates.length === 0 ? (
                 <p className="field-hint">
-                  No configured ageEvents for this age group are allowed at this site.
+                  No configured events for this age group are allowed at this site.
                 </p>
               ) : (
                 <div className="checklist-grid">
@@ -1372,10 +1443,6 @@ export function GridMode({ config, photoUrls = {}, onSaveConfig, onResetMeet }: 
                   })}
                 </div>
               )}
-              <div className="modal-actions">
-                <button type="button" onClick={() => setAddEventSlot(null)}>
-                  Cancel
-                </button>
               </div>
             </div>
           </div>
@@ -1413,6 +1480,70 @@ export function GridMode({ config, photoUrls = {}, onSaveConfig, onResetMeet }: 
               <button type="button" onClick={() => setShowAddRowModal(false)}>
                 Cancel
               </button>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {showHelpModal && (
+        <div
+          className="modal-backdrop"
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="grid-help-modal-title"
+          onMouseDown={(e) => {
+            if (e.target === e.currentTarget) setShowHelpModal(false);
+          }}
+        >
+          <div className="modal-card" style={{ maxWidth: '520px' }} onClick={(e) => e.stopPropagation()}>
+            <div className="modal-header">
+              <h2 id="grid-help-modal-title">Grid Quick Reference</h2>
+              <button
+                type="button"
+                className="modal-close-btn"
+                aria-label="Close"
+                onClick={() => setShowHelpModal(false)}
+              >
+                ×
+              </button>
+            </div>
+            <div className="modal-body">
+              <ul className="modal-list" style={{ maxHeight: 'none', gap: '0.5rem' }}>
+                <li>
+                  <strong>Promote status:</strong> Click or tap a <em>Pending</em> cell for{' '}
+                  <em>1st Call</em>, and a <em>1st Call</em> cell for <em>Active</em>. Clicking an{' '}
+                  <em>Active</em> or <em>Complete</em> cell opens details.
+                </li>
+                <li>
+                  <strong>Event details:</strong> Press and hold (~½ second) on any cell to view
+                  times, notes, and officials, or to revert its status.
+                </li>
+                <li>
+                  <strong>Add an event:</strong> Click or tap any empty cell to add a compatible
+                  event for that site and age group (ephemeral for today).
+                </li>
+                <li>
+                  <strong>Move or remove an event:</strong> Drag a cell to another compatible site
+                  row, or drop it on <strong>🗑 Drop to Remove</strong> in the toolbar.
+                </li>
+                <li>
+                  <strong>Add a site row:</strong> Click <strong>+</strong> at the bottom of the{' '}
+                  <em>Site</em> column to split a site or pull in a site not yet in the programme.
+                </li>
+                <li>
+                  <strong>Reorder rows:</strong> Drag the <strong>⋮⋮</strong> grip on any site row
+                  header.
+                </li>
+                <li>
+                  <strong>Key Officials:</strong> Click any site name to assign today&apos;s
+                  officials (supports ad-hoc names). Red tint means one or more roles are missing.
+                </li>
+                <li>
+                  <strong>Save / New Day:</strong> <strong>Save</strong> stores layout changes (or
+                  full/new programme). <strong>New Day</strong> in the top bar clears all meet-day
+                  data without affecting saved configuration.
+                </li>
+              </ul>
             </div>
           </div>
         </div>
@@ -1554,13 +1685,69 @@ export function GridMode({ config, photoUrls = {}, onSaveConfig, onResetMeet }: 
               if (e.target === e.currentTarget) setEditingOfficialSiteId(null);
             }}
           >
-            <div className="modal-card" onClick={(e) => e.stopPropagation()}>
-              <h2 id="site-ko-modal-title">Key Officials — {site.name}</h2>
+            <div className="modal-card" style={{ maxWidth: '720px' }} onClick={(e) => e.stopPropagation()}>
+              <div className="modal-header">
+                <h2 id="site-ko-modal-title">Key Officials — {site.name}</h2>
+                <button
+                  type="button"
+                  className="modal-close-btn"
+                  aria-label="Close"
+                  onClick={() => setEditingOfficialSiteId(null)}
+                >
+                  ×
+                </button>
+              </div>
+              <div className="modal-body">
               <p className="muted">
                 Pick a configured official or type any ad-hoc name. Leaving a site with configured
-                officials blank deprioritises its ageEvents.
+                officials blank deprioritises its events.
               </p>
-              <div className="form-grid" style={{ gridTemplateColumns: '1fr' }}>
+              <div style={{ display: 'flex', gap: '1.25rem', alignItems: 'flex-start', flexWrap: 'wrap' }}>
+                {(() => {
+                  const activeIdx =
+                    configuredOfficials.length > 0
+                      ? Math.min(focusedOfficialIdx, configuredOfficials.length - 1)
+                      : 0;
+                  const activeRoleLabel = configuredOfficials[activeIdx]?.role ?? 'Official';
+                  const activeName =
+                    configuredOfficials.length > 0 ? (currentParts[activeIdx] ?? '') : currentRaw;
+                  const activePerson = (config.people ?? []).find(
+                    (pe) => pe.name.trim().toLowerCase() === activeName.trim().toLowerCase(),
+                  );
+                  const activePhotoUrl = activePerson?.photoFile
+                    ? photoUrls[activePerson.photoFile]
+                    : undefined;
+                  return (
+                    <div
+                      style={{
+                        width: '220px',
+                        flexShrink: 0,
+                        display: 'flex',
+                        flexDirection: 'column',
+                        gap: '0.4rem',
+                        alignItems: 'center',
+                        textAlign: 'center',
+                      }}
+                    >
+                      {activePhotoUrl ? (
+                        <img
+                          src={activePhotoUrl}
+                          alt={activePerson?.name || activeRoleLabel}
+                          className="role-dir-photo"
+                        />
+                      ) : (
+                        <div className="role-dir-photo placeholder">
+                          {(activeName || activeRoleLabel || '?').slice(0, 1).toUpperCase()}
+                        </div>
+                      )}
+                      <strong>{activeRoleLabel}</strong>
+                      <span className="muted" style={{ fontSize: '0.9rem' }}>
+                        {activeName || 'Unassigned'}
+                      </span>
+                    </div>
+                  );
+                })()}
+                <div className="form-grid" style={{ flex: 1, minWidth: '260px', gridTemplateColumns: '1fr' }}>
                 {configuredOfficials.length > 0 ? (
                   configuredOfficials.map((official, idx) => {
                     const listId = `site-officials-${site.id}-${idx}`;
@@ -1612,22 +1799,9 @@ export function GridMode({ config, photoUrls = {}, onSaveConfig, onResetMeet }: 
                       <div
                         key={idx}
                         className={`sub-card${slotMissing || conflictLocation ? ' card-error' : ''}`}
-                        style={{ marginTop: 0, display: 'flex', gap: '0.75rem', alignItems: 'stretch' }}
+                        onClick={() => setFocusedOfficialIdx(idx)}
+                        style={{ marginTop: 0, cursor: 'pointer' }}
                       >
-                        {matchedPhotoUrl && (
-                          <img
-                            src={matchedPhotoUrl}
-                            alt={matchedPerson?.name}
-                            className="role-photo-preview"
-                            style={{
-                              marginTop: 0,
-                              width: '76px',
-                              height: 'auto',
-                              objectFit: 'cover',
-                              flexShrink: 0,
-                            }}
-                          />
-                        )}
                         <label
                           className={slotMissing || conflictLocation ? 'has-error' : ''}
                           style={{ flex: 1, margin: 0 }}
@@ -1648,6 +1822,7 @@ export function GridMode({ config, photoUrls = {}, onSaveConfig, onResetMeet }: 
                                   : 'Pick or type name (blank = unavailable)'
                               }
                               value={slotValue}
+                              onFocus={() => setFocusedOfficialIdx(idx)}
                               onChange={(e) => {
                                 const nextParts = configuredOfficials.map((_, i) =>
                                   i === idx ? e.target.value : (currentParts[i] ?? ''),
@@ -1658,25 +1833,24 @@ export function GridMode({ config, photoUrls = {}, onSaveConfig, onResetMeet }: 
                                 );
                               }}
                             />
-                            {slotValue && (
-                              <button
-                                type="button"
-                                className="small"
-                                title="Clear to see full list"
-                                aria-label="Clear official"
-                                onClick={() => {
-                                  const nextParts = configuredOfficials.map((_, i) =>
-                                    i === idx ? '' : (currentParts[i] ?? ''),
-                                  );
-                                  updateAssignedOfficial(
-                                    site.id,
-                                    nextParts.map((s) => s.trim()).join(', '),
-                                  );
-                                }}
-                              >
-                                ×
-                              </button>
-                            )}
+                            <button
+                              type="button"
+                              className="small"
+                              disabled={!slotValue}
+                              title="Clear to see full list"
+                              aria-label="Clear official"
+                              onClick={() => {
+                                const nextParts = configuredOfficials.map((_, i) =>
+                                  i === idx ? '' : (currentParts[i] ?? ''),
+                                );
+                                updateAssignedOfficial(
+                                  site.id,
+                                  nextParts.map((s) => s.trim()).join(', '),
+                                );
+                              }}
+                            >
+                              ×
+                            </button>
                           </div>
                           {conflict && (
                             <div
@@ -1780,15 +1954,8 @@ export function GridMode({ config, photoUrls = {}, onSaveConfig, onResetMeet }: 
                     />
                   </label>
                 )}
+                </div>
               </div>
-              <div className="modal-actions">
-                <button
-                  type="button"
-                  className="primary"
-                  onClick={() => setEditingOfficialSiteId(null)}
-                >
-                  Done
-                </button>
               </div>
             </div>
           </div>
