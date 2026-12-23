@@ -5,6 +5,7 @@ import { SAMPLE_CONFIG } from './config/sampleConfig';
 import {
   clearPersistedFolderHandle,
   isLocalFileProtocol,
+  listHostedClubs,
   loadHostedClubConfig,
   openClubFolder,
   persistFolderHandle,
@@ -22,6 +23,8 @@ export function App() {
   const [draftConfig, setDraftConfig] = useState<ClubConfig>(() => config);
   const [mode, setMode] = useState<AppMode>('grid');
   const [clubFolder, setClubFolder] = useState<OpenedClubFolder | null>(null);
+  const [hostedClubs, setHostedClubs] = useState<string[]>([]);
+  const [showClubPicker, setShowClubPicker] = useState(false);
   const [showRolesModal, setShowRolesModal] = useState(false);
   const [showEventRolesModal, setShowEventRolesModal] = useState(false);
   const [focusedEventRole, setFocusedEventRole] = useState<string | null>(null);
@@ -132,12 +135,23 @@ export function App() {
         }
       }
       const restored = await restorePersistedClubFolder();
-      if (cancelled || !restored) return;
-      setClubFolder(restored);
-      if (restored.config) {
-        saveConfig(restored.config);
-        setConfig(restored.config);
-        setDraftConfig(restored.config);
+      if (cancelled) return;
+      if (restored) {
+        setClubFolder(restored);
+        if (restored.config) {
+          saveConfig(restored.config);
+          setConfig(restored.config);
+          setDraftConfig(restored.config);
+        }
+        return;
+      }
+      if (!isLocalFileProtocol()) {
+        const clubs = await listHostedClubs();
+        if (cancelled) return;
+        if (clubs.length > 0) {
+          setHostedClubs(clubs);
+          setShowClubPicker(true);
+        }
       }
     }
     void initClubFolder();
@@ -145,6 +159,26 @@ export function App() {
       cancelled = true;
     };
   }, []);
+
+  async function handleSelectHostedClub(slug: string): Promise<void> {
+    const loaded = await loadHostedClubConfig(slug);
+    if (!loaded) return;
+    revokeFolderAssetUrls(clubFolder);
+    setClubFolder(loaded);
+    if (loaded.config) {
+      saveConfig(loaded.config);
+      setConfig(loaded.config);
+      setDraftConfig(loaded.config);
+    }
+    try {
+      const url = new URL(window.location.href);
+      url.searchParams.set('club', slug);
+      window.history.replaceState({}, '', url.toString());
+    } catch {
+      // ignore
+    }
+    setShowClubPicker(false);
+  }
 
   async function handleOpenClubFolder(): Promise<OpenedClubFolder> {
     const nextFolder = await openClubFolder(config);
@@ -250,6 +284,61 @@ export function App() {
         )}
       </main>
 
+      {showClubPicker && (
+        <div
+          className="modal-backdrop"
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="club-picker-title"
+          onMouseDown={(e) => {
+            if (e.target === e.currentTarget) setShowClubPicker(false);
+          }}
+        >
+          <div
+            className="modal-card"
+            style={{ maxWidth: '420px' }}
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="modal-header">
+              <h2 id="club-picker-title">Select a Club</h2>
+              <button
+                type="button"
+                className="modal-close-btn"
+                aria-label="Close"
+                onClick={() => setShowClubPicker(false)}
+              >
+                ×
+              </button>
+            </div>
+            <div className="modal-body">
+              <p className="muted" style={{ marginTop: 0 }}>
+                Choose a hosted club configuration or open a local club folder.
+              </p>
+              <div style={{ display: 'flex', flexDirection: 'column', gap: '0.5rem' }}>
+                {hostedClubs.map((slug) => (
+                  <button
+                    key={slug}
+                    type="button"
+                    className="primary"
+                    onClick={() => void handleSelectHostedClub(slug)}
+                  >
+                    {slug}
+                  </button>
+                ))}
+                <button
+                  type="button"
+                  onClick={() => {
+                    setShowClubPicker(false);
+                    void handleOpenClubFolder();
+                  }}
+                >
+                  Open Local Folder…
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
       {showNewDayConfirm && (
         <div
           className="modal-backdrop"

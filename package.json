@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "tsc --noEmit && vite build && node -e \"import fs from 'node:fs'; if (fs.existsSync('clubs')) fs.cpSync('clubs', 'dist/clubs', { recursive: true });\"",
+    "build": "tsc --noEmit && vite build && node -e \"import fs from 'node:fs'; if (fs.existsSync('clubs')) { fs.cpSync('clubs', 'dist/clubs', { recursive: true }); const slugs = fs.readdirSync('clubs', { withFileTypes: true }).filter((d) => d.isDirectory()).map((d) => d.name).sort(); fs.writeFileSync('dist/clubs/index.json', JSON.stringify(slugs, null, 2)); }\"",
     "preview": "vite preview",
     "test": "vitest run",
     "test:watch": "vitest",

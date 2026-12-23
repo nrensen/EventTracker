@@ -119,6 +119,18 @@ export async function saveConfigToFolder(
   }
 }
 
+export async function listHostedClubs(): Promise<string[]> {
+  if (typeof window === 'undefined' || isLocalFileProtocol()) return [];
+  try {
+    const res = await fetch('clubs/index.json', { cache: 'no-cache' });
+    if (!res.ok) return [];
+    const data = (await res.json()) as unknown;
+    return Array.isArray(data) ? data.filter((s): s is string => typeof s === 'string' && s.trim().length > 0) : [];
+  } catch {
+    return [];
+  }
+}
+
 export async function loadHostedClubConfig(clubSlug?: string): Promise<OpenedClubFolder | null> {
   if (typeof window === 'undefined' || isLocalFileProtocol()) return null;
   const params = new URLSearchParams(window.location.search);
