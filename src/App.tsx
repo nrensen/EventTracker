@@ -256,6 +256,11 @@ export function App() {
       <main className="main-content">
         <div style={{ display: mode === 'config' ? 'flex' : 'none', flexDirection: 'column', flex: 1 }}>
           <ConfigMode
+            key={
+              clubFolder
+                ? `${clubFolder.isHosted ? 'hosted' : 'local'}:${clubFolder.folderName}`
+                : 'none'
+            }
             config={config}
             activeFolderName={clubFolder?.folderName}
             photoUrls={clubFolder?.photoUrls ?? {}}
