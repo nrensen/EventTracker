@@ -1,6 +1,28 @@
 ﻿import type { ClubConfig } from '../types/config';
-import { SAMPLE_CONFIG } from './sampleConfig';
 import { validateClubConfigJson } from './validateConfig';
+
+export const EMPTY_CONFIG: ClubConfig = {
+  schemaVersion: 2,
+  club: {
+    name: '',
+    code: '',
+  },
+  people: [],
+  roles: [],
+  eventRoles: [],
+  ageGroups: [],
+  sites: [],
+  events: [],
+  ageEvents: [],
+  programmes: [],
+  schedulingRules: {
+    firstToSecondCallSeconds: 300,
+    defaultEnduranceCooldownMinutes: 15,
+    agePriorityWeight: 1,
+    durationWeight: 1,
+    maxHints: 3,
+  },
+};
 
 const STORAGE_KEY = 'eventtracker:config:v2';
 const SELECTED_CLUB_KEY = 'eventtracker:selectedClubId';
@@ -8,16 +30,16 @@ const SELECTED_CLUB_KEY = 'eventtracker:selectedClubId';
 export function loadSavedConfig(): ClubConfig {
   try {
     const raw = localStorage.getItem(STORAGE_KEY);
-    if (!raw) return SAMPLE_CONFIG;
+    if (!raw) return EMPTY_CONFIG;
     const result = validateClubConfigJson(raw);
     if (result.valid && result.config) return result.config;
     const parsed = JSON.parse(raw) as ClubConfig;
     if (parsed && typeof parsed === 'object' && parsed.club && Array.isArray(parsed.ageEvents)) {
       return parsed;
     }
-    return SAMPLE_CONFIG;
+    return EMPTY_CONFIG;
   } catch {
-    return SAMPLE_CONFIG;
+    return EMPTY_CONFIG;
   }
 }
 

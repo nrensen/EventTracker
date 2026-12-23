@@ -1,7 +1,6 @@
 import { useEffect, useState } from 'react';
 import type { AppMode, ClubConfig } from './types/config';
-import { clearSavedConfig, loadSavedConfig, saveConfig } from './config/storage';
-import { SAMPLE_CONFIG } from './config/sampleConfig';
+import { EMPTY_CONFIG, clearSavedConfig, loadSavedConfig, saveConfig } from './config/storage';
 import {
   clearPersistedFolderHandle,
   isLocalFileProtocol,
@@ -200,8 +199,8 @@ export function App() {
     void clearPersistedFolderHandle();
     revokeFolderAssetUrls(clubFolder);
     setClubFolder(null);
-    setConfig(SAMPLE_CONFIG);
-    setDraftConfig(SAMPLE_CONFIG);
+    setConfig(EMPTY_CONFIG);
+    setDraftConfig(EMPTY_CONFIG);
   }
 
   return (
