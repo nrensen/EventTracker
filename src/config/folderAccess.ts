@@ -3,13 +3,14 @@ import { validateClubConfigJson } from './validateConfig';
 
 export interface OpenedClubFolder {
   folderName: string;
-  handle: FileSystemDirectoryHandle;
+  handle?: FileSystemDirectoryHandle;
   rawConfigJson: string;
   config?: ClubConfig;
   validationErrorCount: number;
   logoUrl?: string;
   photoUrls: Record<string, string>;
   isNewFolder: boolean;
+  isHosted?: boolean;
 }
 
 const LOGO_CANDIDATES = ['logo.png', 'logo.svg', 'logo.jpg', 'logo.jpeg', 'logo.webp'];
@@ -115,6 +116,42 @@ export async function saveConfigToFolder(
   } catch (err) {
     await writable.abort();
     throw err;
+  }
+}
+
+export async function loadHostedClubConfig(clubSlug?: string): Promise<OpenedClubFolder | null> {
+  if (typeof window === 'undefined' || isLocalFileProtocol()) return null;
+  const params = new URLSearchParams(window.location.search);
+  const slug = (clubSlug ?? params.get('club') ?? '').trim();
+  if (!slug) return null;
+
+  const base = `clubs/${encodeURIComponent(slug)}`;
+  try {
+    const res = await fetch(`${base}/config.json`, { cache: 'no-cache' });
+    if (!res.ok) return null;
+    const rawConfigJson = await res.text();
+    const validation = validateClubConfigJson(rawConfigJson);
+    const configuredLogo = validation.config?.club.logoFile?.trim();
+    const logoUrl = configuredLogo ? `${base}/${encodeURIComponent(configuredLogo)}` : undefined;
+    const photoUrls: Record<string, string> = {};
+    if (validation.config) {
+      for (const person of validation.config.people ?? []) {
+        if (!person.photoFile) continue;
+        photoUrls[person.photoFile] = `${base}/photos/${encodeURIComponent(person.photoFile)}`;
+      }
+    }
+    return {
+      folderName: slug,
+      rawConfigJson,
+      config: validation.config,
+      validationErrorCount: validation.issues.length,
+      logoUrl,
+      photoUrls,
+      isNewFolder: false,
+      isHosted: true,
+    };
+  } catch {
+    return null;
   }
 }
 

@@ -43,10 +43,18 @@ export interface KeyOfficial {
   notes?: string;
 }
 
+export interface SiteNotePage {
+  id: string;
+  title: string;
+  content: string;
+}
+
 export interface Site {
   id: string;
   name: string;
   description?: string;
+  notes?: string;
+  notePages?: SiteNotePage[];
   keyOfficials?: KeyOfficial[];
 }
 

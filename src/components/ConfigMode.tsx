@@ -10,7 +10,6 @@ import type {
   Site,
 } from '../types/config';
 import { validateClubConfig, validateClubConfigJson } from '../config/validateConfig';
-import { SAMPLE_CONFIG } from '../config/sampleConfig';
 import {
   supportsDirectoryPicker,
   type OpenedClubFolder,
@@ -18,6 +17,7 @@ import {
 import { planCascadeDelete, type DeletableSection } from '../config/cascadeDelete';
 import { CollapsibleCard } from './CollapsibleCard';
 import { SitePriorityList } from './SitePriorityList';
+import { SiteNotesEditor, getSiteNotePages } from './MarkdownNotes';
 
 type ConfigTab =
   | 'club'
@@ -61,17 +61,6 @@ function generateId(): string {
     return crypto.randomUUID();
   }
   return `id-${Date.now()}-${Math.random().toString(36).slice(2, 10)}`;
-}
-
-function splitList(text: string): string[] {
-  return text
-    .split(',')
-    .map((s) => s.trim())
-    .filter(Boolean);
-}
-
-function joinList(items?: string[]): string {
-  return (items ?? []).join(', ');
 }
 
 interface CommaListInputProps {
@@ -138,15 +127,6 @@ function CommaListInput({ value, placeholder, onChange }: CommaListInputProps) {
   );
 }
 
-function siteAttributesToString(attrs?: Site['attributes']): string {
-  if (!attrs) return '';
-  if (Array.isArray(attrs)) return attrs.join(', ');
-  return Object.entries(attrs)
-    .filter(([, v]) => Boolean(v))
-    .map(([k, v]) => (v === true ? k : `${k}=${String(v)}`))
-    .join(', ');
-}
-
 export function ConfigMode({
   config,
   activeFolderName,
@@ -154,7 +134,6 @@ export function ConfigMode({
   onOpenFolder,
   onDraftChange,
   onSave,
-  onReset,
 }: ConfigModeProps) {
   const [tab, setTab] = useState<ConfigTab>('club');
   const [draft, setDraft] = useState<ClubConfig>(config);
@@ -166,7 +145,6 @@ export function ConfigMode({
   const [draggedCategoryIdx, setDraggedCategoryIdx] = useState<number | null>(null);
   const [dragOverCategoryId, setDragOverCategoryId] = useState<string | null>(null);
   const [draggedItem, setDraggedItem] = useState<{ section: string; id: string } | null>(null);
-  const [showResetConfirm, setShowResetConfirm] = useState(false);
   const [duplicateSourceEvent, setDuplicateSourceEvent] = useState<AgeEvent | null>(null);
   const [duplicateTargetAgIds, setDuplicateTargetAgIds] = useState<string[]>([]);
   const [eventGroupBy, setEventGroupBy] = useState<'category' | 'ageGroup'>('category');
@@ -322,18 +300,6 @@ export function ConfigMode({
     setJsonText(JSON.stringify(config, null, 2));
     onDraftChange?.(config);
     setStatusMessage('Reverted unsaved changes.');
-  }
-
-  function handleReset() {
-    setShowResetConfirm(true);
-  }
-
-  function confirmReset() {
-    onReset();
-    setDraft(SAMPLE_CONFIG);
-    setJsonText(JSON.stringify(SAMPLE_CONFIG, null, 2));
-    setStatusMessage('Reset to sample config.');
-    setShowResetConfirm(false);
   }
 
   function fieldError(path: string): string | undefined {
@@ -1328,8 +1294,9 @@ export function ConfigMode({
                           }
                         />
                       </label>
-                      <div className="checklist span-2">
-                        <div className="section-bar">
+                      <div className="site-roles-notes-grid span-2">
+                        <div className="checklist">
+                          <div className="section-bar">
                           <span className="pane-label">Roles</span>
                           <button
                             type="button"
@@ -1338,7 +1305,7 @@ export function ConfigMode({
                               updateSite({
                                 keyOfficials: [
                                   ...(site.keyOfficials ?? []),
-                                  { role: '', personName: '', notes: '' },
+                                  { role: '', notes: '' },
                                 ],
                               })
                             }
@@ -1437,6 +1404,16 @@ export function ConfigMode({
                             </div>
                           </div>
                         ))}
+                        </div>
+                        <SiteNotesEditor
+                          pages={getSiteNotePages(site)}
+                          onChange={(pages) =>
+                            updateSite({
+                              notePages: pages.length > 0 ? pages : undefined,
+                              notes: undefined,
+                            })
+                          }
+                        />
                       </div>
                     </div>
                     <div className="item-actions">

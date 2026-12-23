@@ -134,11 +134,6 @@ export function ListMode({ config, onResetMeet }: ListModeProps) {
     return set;
   }, [config.events, unavailableSiteIds]);
 
-  function handleResetMeet() {
-    if (!activeProgramme) return;
-    setShowResetMeetConfirm(true);
-  }
-
   function confirmResetMeet() {
     if (!activeProgramme) return;
     setMeetState({});
@@ -171,13 +166,6 @@ export function ListMode({ config, onResetMeet }: ListModeProps) {
 
     firstCall.sort((a, b) => (meetState[a.id]?.firstCallAt ?? 0) - (meetState[b.id]?.firstCallAt ?? 0));
     active.sort((a, b) => (meetState[a.id]?.activatedAt ?? 0) - (meetState[b.id]?.activatedAt ?? 0));
-    const unavailableCategoryIds = new Set<string>();
-    for (const cat of config.events) {
-      if (cat.keyOfficials && cat.keyOfficials.length > 0 && !assignedOfficials[cat.id]?.trim()) {
-        unavailableCategoryIds.add(cat.id);
-      }
-    }
-
     const sortedPending = sortPendingEvents(
       pending,
       config.ageGroups,
@@ -223,9 +211,18 @@ export function ListMode({ config, onResetMeet }: ListModeProps) {
               saveSelectedProgrammeId(e.target.value);
             }}
             className="programme-select"
+            style={
+              activeProgramme.headerColor
+                ? { background: activeProgramme.headerColor }
+                : undefined
+            }
           >
             {config.programmes.map((p) => (
-              <option key={p.id} value={p.id}>
+              <option
+                key={p.id}
+                value={p.id}
+                style={{ background: '#ffffff', color: '#0f172a' }}
+              >
                 {p.name}
               </option>
             ))}

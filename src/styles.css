@@ -1379,3 +1379,324 @@ textarea::placeholder {
   background: rgba(255, 255, 255, 0.18);
   color: #ffffff;
 }
+
+.row-header.site-active {
+  background: #dcfce7;
+  color: #166534;
+}
+
+.row-header.site-waiting {
+  background: #ffedd5;
+  color: #9a3412;
+}
+
+.row-header.site-done {
+  background: var(--complete-bg, #f8fafc);
+  color: #94a3b8;
+}
+
+/* Endurance Cooldown */
+.programme-grid thead th.col-cooldown {
+  background: #e0f2fe;
+  color: #0c4a6e;
+}
+
+.cooldown-timer {
+  color: #0369a1;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.grid-cell.col-cooldown-cell {
+  background: #f0f9ff;
+}
+
+.programme-grid thead th.site-active {
+  background: #dcfce7;
+  color: #166534;
+}
+
+.programme-grid thead th.site-waiting {
+  background: #ffedd5;
+  color: #9a3412;
+}
+
+.programme-grid thead th.site-done {
+  background: var(--complete-bg, #f8fafc);
+  color: #94a3b8;
+}
+
+/* Site modal tabs & Markdown notes */
+.site-modal-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 0.5rem;
+  margin-top: -0.45rem;
+  margin-bottom: 0;
+}
+
+.site-modal-tab {
+  padding: 0.45rem 0.85rem;
+  font-size: 0.9rem;
+  border-color: transparent;
+  background: transparent;
+  color: var(--muted);
+  cursor: pointer;
+}
+
+.site-modal-tab:hover {
+  background: #e2e8f0;
+  color: var(--text);
+}
+
+.site-modal-tab.active {
+  background: var(--club-primary);
+  color: #ffffff;
+}
+
+.notes-editor {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.notes-editor-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.notes-editor-tabs {
+  display: inline-flex;
+  gap: 0.25rem;
+}
+
+.notes-editor-tabs button.active {
+  background: var(--club-primary, #1e3a8a);
+  color: #ffffff;
+  border-color: var(--club-primary, #1e3a8a);
+}
+
+.notes-textarea {
+  width: 100%;
+  min-height: 9rem;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 0.875rem;
+  line-height: 1.45;
+  resize: vertical;
+}
+
+.notes-preview-box {
+  min-height: 9rem;
+  padding: 0.75rem 0.9rem;
+  border: 1px solid var(--border, #cbd5e1);
+  border-radius: 6px;
+  background: #ffffff;
+}
+
+.markdown-notes {
+  font-size: 0.95rem;
+  line-height: 1.55;
+  color: var(--text, #0f172a);
+}
+
+.markdown-notes > :first-child {
+  margin-top: 0;
+}
+
+.markdown-notes > :last-child {
+  margin-bottom: 0;
+}
+
+.markdown-notes h1,
+.markdown-notes h2,
+.markdown-notes h3 {
+  margin: 0.9rem 0 0.4rem;
+  line-height: 1.25;
+}
+
+.markdown-notes h1 {
+  font-size: 1.25rem;
+}
+
+.markdown-notes h2 {
+  font-size: 1.1rem;
+}
+
+.markdown-notes h3 {
+  font-size: 1rem;
+}
+
+.markdown-notes ul,
+.markdown-notes ol {
+  margin: 0.4rem 0 0.75rem;
+  padding-left: 1.4rem;
+}
+
+.markdown-notes li + li {
+  margin-top: 0.2rem;
+}
+
+.markdown-notes code {
+  background: #f1f5f9;
+  padding: 0.1rem 0.3rem;
+  border-radius: 4px;
+  font-size: 0.875em;
+}
+
+.markdown-notes pre {
+  background: #f1f5f9;
+  padding: 0.65rem 0.8rem;
+  border-radius: 6px;
+  overflow-x: auto;
+}
+
+.markdown-notes pre code {
+  background: transparent;
+  padding: 0;
+}
+
+.markdown-notes blockquote {
+  margin: 0.6rem 0;
+  padding: 0.2rem 0.85rem;
+  border-left: 3px solid var(--club-secondary, #94a3b8);
+  color: var(--muted, #475569);
+}
+
+.markdown-notes table {
+  border-collapse: collapse;
+  width: 100%;
+  margin: 0.6rem 0;
+  font-size: 0.9rem;
+}
+
+.markdown-notes th,
+.markdown-notes td {
+  border: 1px solid var(--border, #cbd5e1);
+  padding: 0.35rem 0.55rem;
+  text-align: left;
+}
+
+.markdown-notes th {
+  background: #f1f5f9;
+}
+
+.markdown-notes hr {
+  border: none;
+  border-top: 1px solid var(--border, #cbd5e1);
+  margin: 0.85rem 0;
+}
+
+/* Site card two-column Roles (left) + Notes (right) layout */
+.site-roles-notes-grid {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 1rem;
+  align-items: stretch;
+}
+
+.site-roles-notes-grid > .checklist {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+.site-roles-notes-grid .sub-card {
+  margin-top: 0.5rem;
+}
+
+.site-roles-notes-grid .section-bar + .sub-card {
+  margin-top: 0;
+}
+
+.site-roles-notes-grid .section-bar,
+.site-roles-notes-grid .notes-editor-header {
+  min-height: 2.1rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 0.45rem;
+}
+
+.site-roles-notes-grid .notes-editor {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  height: 100%;
+}
+
+.site-roles-notes-grid .notes-textarea,
+.site-roles-notes-grid .notes-preview-box {
+  flex: 1;
+  min-height: 15em;
+  min-height: 15lh;
+}
+
+@media (max-width: 780px) {
+  .site-roles-notes-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Make clickable site row headers show pointer cursor */
+.row-header {
+  cursor: pointer;
+}
+
+/* Keep site modal height constant across tab switches (sized to larger panel, capped at 75vh) */
+.site-modal-panels {
+  display: grid;
+}
+
+.site-modal-panel {
+  grid-area: 1 / 1;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.site-modal-panel.active {
+  visibility: visible;
+  pointer-events: auto;
+}
+
+/* Multi-page site notes editor controls */
+.notes-pages-body {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  flex: 1;
+}
+
+.notes-page-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem;
+}
+
+.notes-page-tab.active {
+  background: var(--club-primary);
+  color: #ffffff;
+  border-color: var(--club-primary);
+}
+
+.notes-page-title-row {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.notes-page-title-row input[type='text'] {
+  flex: 1;
+  min-width: 0;
+}
+
+.notes-empty-state {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}

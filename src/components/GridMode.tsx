@@ -2,7 +2,6 @@
 import type { ClubConfig, AgeEvent, ProgrammeLayoutEntry } from '../types/config';
 import {
   clearPendingOrder,
-  deferEventPastTopN,
   loadAssignedOfficials,
   loadPendingOrder,
   saveAssignedOfficials,
@@ -10,6 +9,7 @@ import {
   sortPendingEvents,
 } from '../config/meetState';
 import { loadSelectedProgrammeId, saveSelectedProgrammeId } from '../config/storage';
+import { MarkdownNotes, getSiteNotePages } from './MarkdownNotes';
 
 type EventStatus = 'pending' | 'first_call' | 'active' | 'complete';
 type GridFilter = 'all' | 'remaining' | 'pending' | 'first_call' | 'active';
@@ -66,14 +66,6 @@ function formatElapsed(ms: number): string {
   const mins = Math.floor(totalSeconds / 60);
   const secs = totalSeconds % 60;
   return `${mins}:${secs.toString().padStart(2, '0')}`;
-}
-
-function formatCountdown(remainingMs: number): string {
-  const isOverdue = remainingMs < 0;
-  const totalSeconds = Math.floor(Math.abs(remainingMs) / 1000);
-  const mins = Math.floor(totalSeconds / 60);
-  const secs = totalSeconds % 60;
-  return `${isOverdue ? '-' : ''}${mins}:${secs.toString().padStart(2, '0')}`;
 }
 
 function formatClock(timestamp?: number): string {
@@ -149,6 +141,7 @@ export function GridMode({ config, photoUrls = {}, onSaveConfig, onResetMeet }: 
   });
   const [showAddRowModal, setShowAddRowModal] = useState(false);
   const [editingOfficialSiteId, setEditingOfficialSiteId] = useState<string | null>(null);
+  const [siteModalTab, setSiteModalTab] = useState<string>('officials');
   const [focusedOfficialIdx, setFocusedOfficialIdx] = useState<number>(0);
   const [addEventSlot, setAddEventSlot] = useState<{
     siteId: string;
@@ -240,14 +233,6 @@ export function GridMode({ config, photoUrls = {}, onSaveConfig, onResetMeet }: 
   }, [activeProgramme, config.ageEvents, ephemeralAddedIds, ephemeralRemovedIds]);
 
   const sortedAgeGroups = config.ageGroups;
-
-  const sortedCategories = useMemo(
-    () =>
-      config.events
-        .slice()
-        .sort((a, b) => a.sortOrder - b.sortOrder || a.name.localeCompare(b.name)),
-    [config.events],
-  );
 
   const getStatus = (eventId: string): EventStatus => meetState[eventId]?.status ?? 'pending';
 
@@ -673,11 +658,6 @@ export function GridMode({ config, photoUrls = {}, onSaveConfig, onResetMeet }: 
     window.setTimeout(() => setLayoutSavedMessage(null), 2500);
   }
 
-  function handleResetMeet() {
-    if (!activeProgramme) return;
-    setShowResetMeetConfirm(true);
-  }
-
   function confirmResetMeet() {
     if (!activeProgramme) return;
     setMeetState({});
@@ -727,6 +707,33 @@ export function GridMode({ config, photoUrls = {}, onSaveConfig, onResetMeet }: 
     }
     return set;
   }, [config.events, unavailableSiteIds]);
+
+  // Track active endurance cooldown end timestamp per ageGroupId
+  const cooldownUntilByAgeGroup = useMemo(() => {
+    const map = new Map<string, number>();
+    const defaultCooldownMin = config.schedulingRules.defaultEnduranceCooldownMinutes;
+    for (const ev of programmeEventMap.values()) {
+      const state = meetState[ev.id];
+      if (state?.status !== 'complete' || !state.completedAt) continue;
+      const cat = config.events.find((c) => c.id === ev.eventId);
+      const isEndurance = Boolean(cat?.isEndurance || ev.cooldownMinutes !== undefined);
+      if (!isEndurance) continue;
+      const cooldownMin = ev.cooldownMinutes ?? defaultCooldownMin;
+      if (cooldownMin <= 0) continue;
+      const until = state.completedAt + cooldownMin * 60 * 1000;
+      if (until > now) {
+        const prev = map.get(ev.ageGroupId) ?? 0;
+        if (until > prev) map.set(ev.ageGroupId, until);
+      }
+    }
+    return map;
+  }, [
+    programmeEventMap,
+    meetState,
+    config.events,
+    config.schedulingRules.defaultEnduranceCooldownMinutes,
+    now,
+  ]);
 
   const orderedPending = useMemo(() => {
     const pendingList: AgeEvent[] = [];
@@ -792,18 +799,30 @@ export function GridMode({ config, photoUrls = {}, onSaveConfig, onResetMeet }: 
       const sid = getEventSiteId(ev);
       if (sid && busySiteIds.has(sid)) continue;
       if (busyAgeGroupIds.has(ev.ageGroupId)) continue;
+      if (cooldownUntilByAgeGroup.has(ev.ageGroupId)) continue;
       map.set(ev.id, rank);
       if (sid) busySiteIds.add(sid);
       busyAgeGroupIds.add(ev.ageGroupId);
       rank += 1;
     }
     return map;
-  }, [showHints, orderedPending, maxHints, programmeEventMap, meetState]);
+  }, [showHints, orderedPending, maxHints, programmeEventMap, meetState, cooldownUntilByAgeGroup]);
 
   function skipHint(eventId: string) {
     if (!activeProgramme) return;
     const currentIds = orderedPending.map((ev) => ev.id);
-    const nextOrder = deferEventPastTopN(currentIds, eventId, maxHints);
+    // Find the last currently-hinted event in orderedPending so skipping
+    // always moves past all visible hints (even when earlier items are on busy sites/age groups).
+    let lastHintIdx = -1;
+    currentIds.forEach((id, idx) => {
+      if (hintRankMap.has(id) && idx > lastHintIdx) {
+        lastHintIdx = idx;
+      }
+    });
+    const without = currentIds.filter((id) => id !== eventId);
+    const insertAt = Math.min(Math.max(lastHintIdx, maxHints), without.length);
+    const nextOrder = without.slice();
+    nextOrder.splice(insertAt, 0, eventId);
     setPendingOrder(nextOrder);
     savePendingOrder(config.club.code, activeProgramme.id, nextOrder);
   }
@@ -846,9 +865,18 @@ export function GridMode({ config, photoUrls = {}, onSaveConfig, onResetMeet }: 
               saveSelectedProgrammeId(e.target.value);
             }}
             className="programme-select"
+            style={
+              activeProgramme.headerColor
+                ? { background: activeProgramme.headerColor }
+                : undefined
+            }
           >
             {config.programmes.map((p) => (
-              <option key={p.id} value={p.id}>
+              <option
+                key={p.id}
+                value={p.id}
+                style={{ background: '#ffffff', color: '#0f172a' }}
+              >
                 {p.name}
               </option>
             ))}
@@ -983,31 +1011,50 @@ export function GridMode({ config, photoUrls = {}, onSaveConfig, onResetMeet }: 
             </colgroup>
             <thead>
               <tr>
-                <th
-                  className="corner-cell"
-                  style={
-                    activeProgramme.headerColor
-                      ? { background: activeProgramme.headerColor }
-                      : undefined
-                  }
-                >
+                <th className="corner-cell">
                   Site
                 </th>
-                {visibleAgeGroups.map((ag) => (
-                  <th
-                    key={ag.id}
-                    className={
-                      hoveredCell?.ageGroupId === ag.id ? 'header-crosshair' : undefined
-                    }
-                    style={
-                      activeProgramme.headerColor
-                        ? { background: activeProgramme.headerColor }
-                        : undefined
-                    }
-                  >
-                    {ag.label}
-                  </th>
-                ))}
+                {visibleAgeGroups.map((ag) => {
+                  const cooldownUntil = cooldownUntilByAgeGroup.get(ag.id);
+                  const agEvents = Array.from(programmeEventMap.values()).filter(
+                    (ev) => ev.ageGroupId === ag.id,
+                  );
+                  const agHasActive = agEvents.some((ev) => getStatus(ev.id) === 'active');
+                  const agHasFirstCall = agEvents.some((ev) => getStatus(ev.id) === 'first_call');
+                  const agHasPending = agEvents.some((ev) => getStatus(ev.id) === 'pending');
+                  const showCooldownHeader = Boolean(cooldownUntil && !agHasActive);
+                  const cooldownRemainingMs = cooldownUntil ? cooldownUntil - now : 0;
+                  const agStatusClass = agHasActive
+                    ? 'site-active'
+                    : showCooldownHeader
+                      ? 'col-cooldown'
+                      : agHasFirstCall
+                        ? 'site-waiting'
+                        : !agHasPending
+                          ? 'site-done'
+                          : '';
+                  return (
+                    <th
+                      key={ag.id}
+                      className={`${hoveredCell?.ageGroupId === ag.id ? 'header-crosshair ' : ''}${agStatusClass}`.trim() || undefined}
+                      title={
+                        showCooldownHeader
+                          ? `${ag.label} on endurance cooldown (${formatElapsed(cooldownRemainingMs)} remaining)`
+                          : ag.label
+                      }
+                    >
+                      {ag.label}
+                      {showCooldownHeader && (
+                        <div className="th-sub cooldown-timer">
+                          {formatElapsed(cooldownRemainingMs)}
+                        </div>
+                      )}
+                      {agStatusClass === 'site-done' && (
+                        <span className="cell-x" aria-hidden="true" />
+                      )}
+                    </th>
+                  );
+                })}
               </tr>
             </thead>
             <tbody>
@@ -1021,6 +1068,20 @@ export function GridMode({ config, photoUrls = {}, onSaveConfig, onResetMeet }: 
                 const canAcceptDrop = Boolean(
                   draggedEv && getAllowedSiteIds(draggedEv).includes(site.id),
                 );
+                const rowEvents = Array.from(subRow.cells.values());
+                const hasActive = rowEvents.some((ev) => getStatus(ev.id) === 'active');
+                const hasFirstCall = rowEvents.some((ev) => getStatus(ev.id) === 'first_call');
+                const hasPending = rowEvents.some((ev) => getStatus(ev.id) === 'pending');
+                const siteStatusClass =
+                  !isGridLocked && siteMissingKo
+                    ? 'site-missing-ko'
+                    : hasActive
+                      ? 'site-active'
+                      : hasFirstCall
+                        ? 'site-waiting'
+                        : !hasPending
+                          ? 'site-done'
+                          : '';
                 return (
                   <tr
                     key={subRow.key}
@@ -1049,14 +1110,16 @@ export function GridMode({ config, photoUrls = {}, onSaveConfig, onResetMeet }: 
                     }}
                   >
                     <th
-                      className={`row-header${!isGridLocked ? ' draggable-row' : ''}${draggedRowKey === subRow.key ? ' dragging' : ''}${
-                        siteMissingKo ? ' site-missing-ko' : ''
-                      }${hoveredCell?.rowKey === subRow.key ? ' header-crosshair' : ''}`}
+                      className={`row-header${siteStatusClass ? ` ${siteStatusClass}` : ''}${!isGridLocked ? ' draggable-row' : ''}${draggedRowKey === subRow.key ? ' dragging' : ''}${hoveredCell?.rowKey === subRow.key ? ' header-crosshair' : ''}`}
                       title={`${site.description || site.name}${
                         siteMissingKo ? ' — NO KO assigned (click to assign)' : isGridLocked ? ' — click to set KO' : ' — click to set KO, drag to reorder'
                       }`}
                       draggable={!isGridLocked}
-                      onClick={() => setEditingOfficialSiteId(site.id)}
+                      onClick={() => {
+                        setSiteModalTab('officials');
+                        setFocusedOfficialIdx(0);
+                        setEditingOfficialSiteId(site.id);
+                      }}
                       onDragStart={(e) => {
                         e.stopPropagation();
                         setDragOverRowKey(null);
@@ -1089,14 +1152,26 @@ export function GridMode({ config, photoUrls = {}, onSaveConfig, onResetMeet }: 
                           )}
                         </div>
                       </div>
+                      {siteStatusClass === 'site-done' && (
+                        <span className="cell-x" aria-hidden="true" />
+                      )}
                     </th>
                     {visibleAgeGroups.map((ag) => {
                       const ev = subRow.cells.get(ag.id);
+                      const isColCooldown = cooldownUntilByAgeGroup.has(ag.id);
+                      const isAgAlreadyActive = Array.from(programmeEventMap.values()).some(
+                        (other) =>
+                          other.ageGroupId === ag.id &&
+                          other.id !== ev?.id &&
+                          getStatus(other.id) === 'active',
+                      );
                       if (!ev) {
                         return (
                           <td
                             key={ag.id}
-                            className={`grid-cell empty${canAcceptDrop ? ' drop-target' : ''}`}
+                            className={`grid-cell empty${canAcceptDrop ? ' drop-target' : ''}${
+                              isColCooldown ? ' col-cooldown-cell' : ''
+                            }`}
                             title={
                               isGridLocked
                                 ? undefined
@@ -1149,7 +1224,9 @@ export function GridMode({ config, photoUrls = {}, onSaveConfig, onResetMeet }: 
                           onMouseLeave={() => setHoveredCell(null)}
                           onDragStart={() => setDraggedEventId(ev.id)}
                           onDragEnd={() => setDraggedEventId(null)}
-                          className={`grid-cell status-${state.status}${isDimmed ? ' dimmed' : ''}${isOverdue ? ' overdue' : ''}${hintRank ? ' hinted' : ''}`}
+                          className={`grid-cell status-${state.status}${isDimmed ? ' dimmed' : ''}${isOverdue ? ' overdue' : ''}${hintRank ? ' hinted' : ''}${
+                            isColCooldown && state.status === 'pending' ? ' col-cooldown-cell' : ''
+                          }`}
                         >
                           <button
                             type="button"
@@ -1174,9 +1251,19 @@ export function GridMode({ config, photoUrls = {}, onSaveConfig, onResetMeet }: 
                                 return;
                               }
                               if (state.status === 'pending') {
-                                transitionEvent(ev, 'first_call');
+                                if (isColCooldown || isAgAlreadyActive) {
+                                  setInspectedEventId(ev.id);
+                                } else {
+                                  transitionEvent(ev, 'first_call');
+                                }
                               } else if (state.status === 'first_call') {
-                                transitionEvent(ev, 'active');
+                                if (isColCooldown || isAgAlreadyActive) {
+                                  setInspectedEventId(ev.id);
+                                } else {
+                                  transitionEvent(ev, 'active');
+                                }
+                              } else if (state.status === 'active') {
+                                transitionEvent(ev, 'complete');
                               } else {
                                 setInspectedEventId(ev.id);
                               }
@@ -1210,7 +1297,7 @@ export function GridMode({ config, photoUrls = {}, onSaveConfig, onResetMeet }: 
                             <button
                               type="button"
                               className="hint-skip-btn"
-                              title="Skip this suggestion (moves to #4)"
+                              title={`Skip this suggestion (moves to #${maxHints + 1})`}
                               aria-label={`Skip ${ag.label} ${cat?.name ?? ev.eventId} suggestion`}
                               onClick={(e) => {
                                 e.stopPropagation();
@@ -1286,7 +1373,34 @@ export function GridMode({ config, photoUrls = {}, onSaveConfig, onResetMeet }: 
                 </button>
               </div>
               <div className="modal-body">
-              <p className="muted">Status: {STATUS_LABELS[state.status]}</p>
+              <p className="muted">
+                Status:{' '}
+                {STATUS_LABELS[state.status]}
+              </p>
+              {cooldownUntilByAgeGroup.has(ev.ageGroupId) && state.status !== 'complete' && (
+                <p className="field-error" style={{ margin: 0 }}>
+                  {ag?.label ?? ev.ageGroupId} is currently on cooldown for{' '}
+                  {formatElapsed((cooldownUntilByAgeGroup.get(ev.ageGroupId) ?? now) - now)}.
+                </p>
+              )}
+              {(() => {
+                const otherActive = Array.from(programmeEventMap.values()).find(
+                  (other) =>
+                    other.ageGroupId === ev.ageGroupId &&
+                    other.id !== ev.id &&
+                    getStatus(other.id) === 'active',
+                );
+                if (!otherActive) return null;
+                const otherCat = config.events.find((c) => c.id === otherActive.eventId);
+                const otherSite = config.sites.find((s) => s.id === getEventSiteId(otherActive));
+                return (
+                  <p className="field-error" style={{ margin: 0 }}>
+                    {ag?.label ?? ev.ageGroupId} is already active
+                    {otherSite ? ` at ${otherSite.name}` : ''}
+                    {otherCat ? ` (${otherCat.name})` : ''}.
+                  </p>
+                );
+              })()}
               <div className="summary-card">
                 <dl>
                   <div>
@@ -1349,7 +1463,7 @@ export function GridMode({ config, photoUrls = {}, onSaveConfig, onResetMeet }: 
                     className="danger small"
                     onClick={() => transitionEvent(ev, 'pending')}
                   >
-                    Pending
+                    {cooldownUntilByAgeGroup.has(ev.ageGroupId) ? 'Cooldown' : 'Pending'}
                   </button>
                 )}
                 {(state.status === 'pending' || state.status === 'active') && (
@@ -1458,28 +1572,35 @@ export function GridMode({ config, photoUrls = {}, onSaveConfig, onResetMeet }: 
           onClick={() => setShowAddRowModal(false)}
         >
           <div className="modal-card" onClick={(e) => e.stopPropagation()}>
-            <h2 id="add-row-modal-title">Add Site Row</h2>
-            <p className="muted">
-              Pick any site to add a blank row—including sites not currently in this programme.
-            </p>
-            <div className="checklist-grid">
-              {config.sites.map((site) => (
-                <button
-                  key={site.id}
-                  type="button"
-                  onClick={() => {
-                    splitSiteRow(site.id);
-                    setShowAddRowModal(false);
-                  }}
-                >
-                  {site.name}
-                </button>
-              ))}
-            </div>
-            <div className="modal-actions">
-              <button type="button" onClick={() => setShowAddRowModal(false)}>
-                Cancel
+            <div className="modal-header">
+              <h2 id="add-row-modal-title">Add Site Row</h2>
+              <button
+                type="button"
+                className="modal-close-btn"
+                aria-label="Close"
+                onClick={() => setShowAddRowModal(false)}
+              >
+                ×
               </button>
+            </div>
+            <div className="modal-body">
+              <p className="muted">
+                Pick any site to add a blank row—including sites not currently in this programme.
+              </p>
+              <div className="checklist-grid">
+                {config.sites.map((site) => (
+                  <button
+                    key={site.id}
+                    type="button"
+                    onClick={() => {
+                      splitSiteRow(site.id);
+                      setShowAddRowModal(false);
+                    }}
+                  >
+                    {site.name}
+                  </button>
+                ))}
+              </div>
             </div>
           </div>
         </div>
@@ -1560,14 +1681,25 @@ export function GridMode({ config, photoUrls = {}, onSaveConfig, onResetMeet }: 
           }}
         >
           <div className="modal-card" onClick={(e) => e.stopPropagation()}>
-            <h2 id="save-grid-modal-title">Save {activeProgramme.name}</h2>
-            <p className="muted">
-              Today&apos;s grid has{' '}
-              <strong>{ephemeralAddedIds.length} added</strong> and{' '}
-              <strong>{ephemeralRemovedIds.length} removed</strong> event(s). What would you like
-              to save?
-            </p>
-            <div style={{ display: 'flex', flexDirection: 'column', gap: '0.65rem' }}>
+            <div className="modal-header">
+              <h2 id="save-grid-modal-title">Save {activeProgramme.name}</h2>
+              <button
+                type="button"
+                className="modal-close-btn"
+                aria-label="Close"
+                onClick={() => setShowSaveModal(false)}
+              >
+                ×
+              </button>
+            </div>
+            <div className="modal-body">
+              <p className="muted">
+                Today&apos;s grid has{' '}
+                <strong>{ephemeralAddedIds.length} added</strong> and{' '}
+                <strong>{ephemeralRemovedIds.length} removed</strong> event(s). What would you like
+                to save?
+              </p>
+              <div style={{ display: 'flex', flexDirection: 'column', gap: '0.65rem' }}>
               <label className="checkbox-row">
                 <input
                   type="radio"
@@ -1611,6 +1743,7 @@ export function GridMode({ config, photoUrls = {}, onSaveConfig, onResetMeet }: 
                   opacity: saveMode === 'new' ? 1 : 0.6,
                 }}
               />
+            </div>
             </div>
             <div className="modal-actions">
               <button type="button" onClick={() => setShowSaveModal(false)}>
@@ -1671,9 +1804,7 @@ export function GridMode({ config, photoUrls = {}, onSaveConfig, onResetMeet }: 
         if (!site) return null;
         const configuredOfficials = site.keyOfficials ?? [];
         const currentRaw = assignedOfficials[site.id] ?? '';
-        const currentParts = currentRaw
-          .split(',')
-          .map((s) => s.trim());
+        const currentParts = currentRaw.split(',').map((s) => s.replace(/^ +/, ''));
         const isMissing = unavailableSiteIds.has(site.id);
         return (
           <div
@@ -1685,9 +1816,9 @@ export function GridMode({ config, photoUrls = {}, onSaveConfig, onResetMeet }: 
               if (e.target === e.currentTarget) setEditingOfficialSiteId(null);
             }}
           >
-            <div className="modal-card" style={{ maxWidth: '720px' }} onClick={(e) => e.stopPropagation()}>
+            <div className="modal-card" style={{ maxWidth: '720px', maxHeight: '85vh' }} onClick={(e) => e.stopPropagation()}>
               <div className="modal-header">
-                <h2 id="site-ko-modal-title">Key Officials — {site.name}</h2>
+                <h2 id="site-ko-modal-title">{site.name}</h2>
                 <button
                   type="button"
                   className="modal-close-btn"
@@ -1698,7 +1829,86 @@ export function GridMode({ config, photoUrls = {}, onSaveConfig, onResetMeet }: 
                 </button>
               </div>
               <div className="modal-body">
-              <p className="muted">
+              {site.description && (
+                <p className="muted" style={{ marginTop: '-0.35rem', marginBottom: 0 }}>
+                  {site.description}
+                </p>
+              )}
+              <div className="site-modal-tabs" role="tablist" aria-label="Site details">
+                <button
+                  type="button"
+                  role="tab"
+                  aria-selected={siteModalTab === 'officials'}
+                  className={`site-modal-tab${siteModalTab === 'officials' ? ' active' : ''}`}
+                  onClick={() => setSiteModalTab('officials')}
+                >
+                  Key Officials
+                </button>
+                {(() => {
+                  const notePages = getSiteNotePages(site);
+                  if (notePages.length === 0) {
+                    return (
+                      <button
+                        type="button"
+                        role="tab"
+                        aria-selected={siteModalTab === 'notes'}
+                        className={`site-modal-tab${siteModalTab === 'notes' ? ' active' : ''}`}
+                        onClick={() => setSiteModalTab('notes')}
+                      >
+                        Notes
+                      </button>
+                    );
+                  }
+                  return notePages.map((page) => (
+                    <button
+                      key={page.id}
+                      type="button"
+                      role="tab"
+                      aria-selected={siteModalTab === page.id}
+                      className={`site-modal-tab${siteModalTab === page.id ? ' active' : ''}`}
+                      onClick={() => setSiteModalTab(page.id)}
+                    >
+                      {page.title || 'Notes'}
+                    </button>
+                  ));
+                })()}
+              </div>
+              <div className="site-modal-panels">
+                {(() => {
+                  const notePages = getSiteNotePages(site);
+                  if (notePages.length === 0) {
+                    return (
+                      <div
+                        className={`site-modal-panel${siteModalTab === 'notes' ? ' active' : ''}`}
+                        aria-hidden={siteModalTab !== 'notes'}
+                      >
+                        <p className="muted" style={{ margin: 0 }}>
+                          No notes added for this site yet. Add them in Config → Sites.
+                        </p>
+                      </div>
+                    );
+                  }
+                  return notePages.map((page) => (
+                    <div
+                      key={page.id}
+                      className={`site-modal-panel${siteModalTab === page.id ? ' active' : ''}`}
+                      aria-hidden={siteModalTab !== page.id}
+                    >
+                      {page.content.trim() ? (
+                        <MarkdownNotes content={page.content} />
+                      ) : (
+                        <p className="muted" style={{ margin: 0 }}>
+                          No notes added for this page yet. Add them in Config → Sites.
+                        </p>
+                      )}
+                    </div>
+                  ));
+                })()}
+                <div
+                  className={`site-modal-panel${siteModalTab === 'officials' ? ' active' : ''}`}
+                  aria-hidden={siteModalTab !== 'officials'}
+                >
+              <p className="muted" style={{ marginTop: 0, marginBottom: '1.1rem' }}>
                 Pick a configured official or type any ad-hoc name. Leaving a site with configured
                 officials blank deprioritises its events.
               </p>
@@ -1729,6 +1939,7 @@ export function GridMode({ config, photoUrls = {}, onSaveConfig, onResetMeet }: 
                         textAlign: 'center',
                       }}
                     >
+                      <strong>{activeRoleLabel}</strong>
                       {activePhotoUrl ? (
                         <img
                           src={activePhotoUrl}
@@ -1740,10 +1951,9 @@ export function GridMode({ config, photoUrls = {}, onSaveConfig, onResetMeet }: 
                           {(activeName || activeRoleLabel || '?').slice(0, 1).toUpperCase()}
                         </div>
                       )}
-                      <strong>{activeRoleLabel}</strong>
-                      <span className="muted" style={{ fontSize: '0.9rem' }}>
+                      <strong style={{ fontSize: '0.95rem' }}>
                         {activeName || 'Unassigned'}
-                      </span>
+                      </strong>
                     </div>
                   );
                 })()}
@@ -1762,12 +1972,6 @@ export function GridMode({ config, photoUrls = {}, onSaveConfig, onResetMeet }: 
                       .map((pe) => pe.name)
                       .filter(Boolean);
                     const pool = [...poolNames, ...otherNames];
-                    const matchedPerson = (config.people ?? []).find(
-                      (pe) => pe.name.trim().toLowerCase() === slotValue.trim().toLowerCase(),
-                    );
-                    const matchedPhotoUrl = matchedPerson?.photoFile
-                      ? photoUrls[matchedPerson.photoFile]
-                      : undefined;
                     // Check if this person is already assigned to another site/role
                     const normalizedSlot = slotValue.trim().toLowerCase();
                     let conflict:
@@ -1806,7 +2010,13 @@ export function GridMode({ config, photoUrls = {}, onSaveConfig, onResetMeet }: 
                           className={slotMissing || conflictLocation ? 'has-error' : ''}
                           style={{ flex: 1, margin: 0 }}
                         >
-                          <span>
+                          <span
+                            style={
+                              focusedOfficialIdx === idx
+                                ? { fontWeight: 700 }
+                                : undefined
+                            }
+                          >
                             {official.role}
                             {official.notes ? ` — ${official.notes}` : ''}
                           </span>
@@ -1827,10 +2037,7 @@ export function GridMode({ config, photoUrls = {}, onSaveConfig, onResetMeet }: 
                                 const nextParts = configuredOfficials.map((_, i) =>
                                   i === idx ? e.target.value : (currentParts[i] ?? ''),
                                 );
-                                updateAssignedOfficial(
-                                  site.id,
-                                  nextParts.map((s) => s.trim()).join(', '),
-                                );
+                                updateAssignedOfficial(site.id, nextParts.join(', '));
                               }}
                             />
                             <button
@@ -1954,6 +2161,8 @@ export function GridMode({ config, photoUrls = {}, onSaveConfig, onResetMeet }: 
                     />
                   </label>
                 )}
+                </div>
+              </div>
                 </div>
               </div>
               </div>

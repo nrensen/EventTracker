@@ -272,7 +272,24 @@
           "personIds": []
         }
       ],
-      "description": "110m 8 laned straight track on the Eastern side of oval"
+      "description": "8 lanes x 110m straight track on the Eastern side of oval",
+      "notePages": [
+        {
+          "id": "notes",
+          "title": "Gate Setup",
+          "content": "Short track uses multi-beam infrared aluminium frame gates with steel bases. Wind can cause false triggers if the connectivity is not rock solid.\n\n# Gate Frames\n\n1. Nine steel bases are placed along the track lines centred on the finish line. Place the stabilising arm on pavilion side.\n2. The aluminium frames are labelled Lane One (East / Arena side) to Lane Eight (West / Long track side).\n3. The aluminium frames connect into the base. One frame is missing its foot so the base has a permanently bolted plastic foot for that frame.\n4. There is a ninth frame used on the West most side (as if it was lane nine).\n5. Plug and unplug each gate cross-beam a few times to clean the electrical contacts.\n6. Ensure the locking tab for each cross-beam is engaged.\n7. Take care to not lose any feet when packing up.\n\n# Cabling\n\n1. Plug the green light module into West side of the gate 1 cross-beam.\n2. Plug the Cat-5 cable into the green light module.\n3. Plug the Cat-5 cable into the ATP module.\n4. Plug the ATP module USB cable into the laptop.\n5. Plug the printer USB cable into the laptop.\n"
+        },
+        {
+          "id": "note-mxzh6eri-bh5o",
+          "title": "Gate Operation",
+          "content": "Short track uses old Timing Solutions software.\n1. Gate operator arms the gates.\n2. The green light should come on unblinking.\n3. The race is started using the electronic starting gun.\n4. Starter call **On your marks**, **Set**, *BEEP*\n5. A hand timer must be used for all races for first finisher to corroborate records.\n6. Records to be ratified by the Arena Manager\n"
+        },
+        {
+          "id": "note-mxzhcgfa-2z2a",
+          "title": "Hurdles",
+          "content": "# Colour Coded Tape\n- The colour coded 100m hurdles tape is on the hurdles trailer.\n- Peg the 0m end of the tape at the East side of the 100m start line.\n- Run the tape from the 100m line to the finish line along the East side of the track.\n- Peg the tape body next to gate 1 so that the 100m mark aligns with the finish line.\n\n# Hurdle Setup\n- Laminated hurdle reference cards are in the red clipboard on the trailer.\n- Give one reference card to the timing desk and collect it at the end.\n- Position the hurdles by matching the colour on the reference card to the colour bands on the tape running down the East side of the lane.\n- Confirm hurdle heights using the measuring stick on the trailer.\n- Confirm number of flights on the reference card.\n- Hurdles should be placed so that if knocked by an athlete it collapses towards the finish line.\n- Ensure hurdles do not interfere with adjacent hurdles.\n- Newer hurdles rely only on friction for height adjustment, with a small detent.\n- Some of the older hurdles have a button to adjust height.\n\n# Run order\n- Short track runs from tiny tots up to U18 in age order.\n- Long track runs from U18 to U14 in reverse age order.\n"
+        }
+      ]
     },
     {
       "id": "d73f5445-2bb9-4b60-8e6a-6c09b09f9e01",
@@ -296,7 +313,24 @@
           "personIds": []
         }
       ],
-      "description": "400m 8 laned circular track running around the oval"
+      "description": "8 lanes x 400m circular track running around the oval",
+      "notePages": [
+        {
+          "id": "note-mxzywc7o-obhk",
+          "title": "Gates Setup",
+          "content": "Long track uses multibeam infrared aluminium Timing Solutions gates.\n\n# Setup\n* Place the nine circular bases at the intersection of the finish line and lane lines with the arrow pointing towards the sunny side (arrow points East for morning meets and West for twilight meets). This helps to shield the infrared receivers from direct sun. \n* There are nine aluminium poles labelled 6160 to 6168. The poles are placed in numerical order 0 to 8 from West to East (increasing towards the arena).\n* When placing the aluminium pole in a base, ensure the slot in the pole lines up with the nub in the base and push the pole right to the bottom.\n* Ensure the orientation of the arrow on the base points directly to the adjacent pole.\n* Standing off to the side of the track, look along the gates and adjust them so that they all align vertically. Stomping on the high side of the base and pushing the pole usually is enough. Ideally when looking from the side you should see just one pole, the others hidden neatly behind it.\n* Switch the gates on by pressing the red button. The gate should beep when switched on and the green LED should illuminate.\n\n# Packup\n* Switch each gate off by pressing and holding the red button until it emits a long beep and the green LED fades.\n* Remove the pole from the base and place back in the caddy\n* Place the bases back on the plastic poles at either end of the caddy."
+        },
+        {
+          "id": "note-mxzzbprj-7m2j",
+          "title": "Gate Operation",
+          "content": ""
+        },
+        {
+          "id": "note-mxzzbw1g-br6t",
+          "title": "Hurdles",
+          "content": "# Hurdle Setup\n\nHurdle positions are marked on the long track using black marks running across the middle of the track. These are distinct from start lines because they stop short of either side of the track.\n\nPosition the hurdles so that the hurdle cross beam aligns with the black marks and collapse in the direction the athletes run.\n\nEnsure adjacent hurdles do not interfere.\n\n# Running Order\nLong track hurdles run 300m U18 first down to 200m U14."
+        }
+      ]
     },
     {
       "id": "lj_pit_1",
@@ -306,6 +340,13 @@
         {
           "role": "KO",
           "personIds": []
+        }
+      ],
+      "notePages": [
+        {
+          "id": "note-my04h5ap-h1ku",
+          "title": "Setup",
+          "content": "# Measuring Tape\n\n1. Run a 40m tape with only the length of the long jump runups, with the 0m mark at the pit edge.\n\n2. Secure the tape at both ends using a pin.\n\n# Pit Preparation\n\n1. The pit should be raked flat and level with the runup surface.\n\n2. If the sand is dry then use the brown hose in the shed to apply water. This helps to prevent the sand from collapsing making it hard to identify the precise point of impact, and shortening the measured jump length.\n\n3. Attach the hose to the tap on the North side of the tank.\n\n4. Turn the tap on using the 4-way socket found on the shelf near the shed door.\n\n5. Concentrate water on an area extending 5m from the pit takeoff edge and about 500mm wider than the runup on each side.\n\n6. Apply enough water to moisten the sand so it leaves a clear imprint without collapsing.\n\n# Runup Preparation\n\nUse a broom or leaf blower to clear loose sand, leaves or other debris from the runup.\n\n# Cones\n\nPlace cones on each side of the pit about 5m from the takeoff edge to encourage younger athletes to exit the pit without walking back through their jump."
         }
       ]
     },
@@ -318,7 +359,14 @@
           "personIds": []
         }
       ],
-      "description": "Far side Western pit"
+      "description": "Far side Western pit",
+      "notePages": [
+        {
+          "id": "note-my04tdyf-5y5v",
+          "title": "Setup",
+          "content": "# Measuring Tape\n\n1. Run a 40m tape with only the length of the long jump runups, with the 0m mark at the pit edge.\n\n2. Secure the tape at both ends using a pin.\n\n# Pit Preparation\n\n1. The pit should be raked flat and level with the runup surface.\n\n2. If the sand is dry then use the brown hose in the shed to apply water. This helps to prevent the sand from collapsing making it hard to identify the precise point of impact, and shortening the measured jump length.\n\n3. Attach the hose to the tap on the North side of the tank.\n\n4. Turn the tap on using the 4-way socket found on the shelf near the shed door.\n\n5. Concentrate water on an area extending 5m from the pit takeoff edge and about 500mm wider than the runup on each side.\n\n6. Apply enough water to moisten the sand so it leaves a clear imprint without collapsing.\n\n# Runup Preparation\n\nUse a broom or leaf blower to clear loose sand, leaves or other debris from the runup.\n\n# Cones\n\nPlace cones on each side of the pit about 5m from the takeoff edge to encourage younger athletes to exit the pit without walking back through their jump."
+        }
+      ]
     },
     {
       "id": "discus_ring",
@@ -335,7 +383,7 @@
     },
     {
       "id": "discus_cage",
-      "name": "Discus Cage",
+      "name": "Discus Net",
       "description": "South East corner of the oval",
       "keyOfficials": [
         {
@@ -4562,6 +4610,10 @@
           "row": 0
         },
         "4ec24187-eb6e-459a-998f-48b4cbe3d08a": {
+          "siteId": "short_track",
+          "row": 0
+        },
+        "924e4f56-cbe8-4a43-b273-4eeb7ac83ea9": {
           "siteId": "short_track",
           "row": 0
         },

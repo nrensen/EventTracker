@@ -4,6 +4,8 @@ import { clearSavedConfig, loadSavedConfig, saveConfig } from './config/storage'
 import { SAMPLE_CONFIG } from './config/sampleConfig';
 import {
   clearPersistedFolderHandle,
+  isLocalFileProtocol,
+  loadHostedClubConfig,
   openClubFolder,
   persistFolderHandle,
   restorePersistedClubFolder,
@@ -12,7 +14,6 @@ import {
   type OpenedClubFolder,
 } from './config/folderAccess';
 import { ConfigMode } from './components/ConfigMode';
-import { CollapsibleCard } from './components/CollapsibleCard';
 import { GridMode } from './components/GridMode';
 import { ListMode } from './components/ListMode';
 
@@ -107,7 +108,7 @@ export function App() {
     saveConfig(next);
     setConfig(next);
     setDraftConfig(next);
-    if (clubFolder) {
+    if (clubFolder?.handle) {
       await saveConfigToFolder(clubFolder.handle, next);
       return 'folder';
     }
@@ -116,7 +117,21 @@ export function App() {
 
   useEffect(() => {
     let cancelled = false;
-    void restorePersistedClubFolder().then((restored) => {
+    async function initClubFolder() {
+      if (!isLocalFileProtocol()) {
+        const hosted = await loadHostedClubConfig();
+        if (cancelled) return;
+        if (hosted) {
+          setClubFolder(hosted);
+          if (hosted.config) {
+            saveConfig(hosted.config);
+            setConfig(hosted.config);
+            setDraftConfig(hosted.config);
+          }
+          return;
+        }
+      }
+      const restored = await restorePersistedClubFolder();
       if (cancelled || !restored) return;
       setClubFolder(restored);
       if (restored.config) {
@@ -124,7 +139,8 @@ export function App() {
         setConfig(restored.config);
         setDraftConfig(restored.config);
       }
-    });
+    }
+    void initClubFolder();
     return () => {
       cancelled = true;
     };
@@ -132,7 +148,9 @@ export function App() {
 
   async function handleOpenClubFolder(): Promise<OpenedClubFolder> {
     const nextFolder = await openClubFolder(config);
-    await persistFolderHandle(nextFolder.handle);
+    if (nextFolder.handle) {
+      await persistFolderHandle(nextFolder.handle);
+    }
     revokeFolderAssetUrls(clubFolder);
     setClubFolder(nextFolder);
     if (nextFolder.config) {
@@ -243,13 +261,25 @@ export function App() {
           }}
         >
           <div className="modal-card" onClick={(e) => e.stopPropagation()}>
-            <h2 id="new-day-confirm-title">Start a New Day?</h2>
-            <p className="muted">
-              This clears all meet-day event statuses, timers, queue overrides, assigned KOs,
-              ephemeral added/removed events, and Venue Role assignments for{' '}
-              <strong>{config.club.name}</strong>. Your saved club configuration and programmes are
-              not affected.
-            </p>
+            <div className="modal-header">
+              <h2 id="new-day-confirm-title">Start a New Day?</h2>
+              <button
+                type="button"
+                className="modal-close-btn"
+                aria-label="Close"
+                onClick={() => setShowNewDayConfirm(false)}
+              >
+                ×
+              </button>
+            </div>
+            <div className="modal-body">
+              <p className="muted">
+                This clears all meet-day event statuses, timers, queue overrides, assigned KOs,
+                ephemeral added/removed events, and Venue Role assignments for{' '}
+                <strong>{config.club.name}</strong>. Your saved club configuration and programmes are
+                not affected.
+              </p>
+            </div>
             <div className="modal-actions">
               <button type="button" onClick={() => setShowNewDayConfirm(false)}>
                 Cancel
@@ -319,6 +349,7 @@ export function App() {
                         textAlign: 'center',
                       }}
                     >
+                      <strong>{activeRole}</strong>
                       {activePhotoUrl ? (
                         <img
                           src={activePhotoUrl}
@@ -330,10 +361,9 @@ export function App() {
                           {(activeName || activeRole || '?').slice(0, 1).toUpperCase()}
                         </div>
                       )}
-                      <strong>{activeRole}</strong>
-                      <span className="muted" style={{ fontSize: '0.9rem' }}>
+                      <strong style={{ fontSize: '0.95rem' }}>
                         {activeName || 'Unassigned'}
-                      </span>
+                      </strong>
                     </div>
                     <div className="form-grid" style={{ flex: 1, minWidth: '240px', gridTemplateColumns: '1fr' }}>
                       {roles.map((roleName) => {
@@ -345,7 +375,13 @@ export function App() {
                             onClick={() => setFocusedEventRole(roleName)}
                             style={{ cursor: 'pointer' }}
                           >
-                            <span style={{ color: activeRole === roleName ? 'var(--club-primary)' : undefined }}>
+                            <span
+                              style={
+                                activeRole === roleName
+                                  ? { fontWeight: 700 }
+                                  : undefined
+                              }
+                            >
                               {roleName}
                             </span>
                             <div style={{ display: 'flex', gap: '0.4rem', alignItems: 'center' }}>
@@ -442,6 +478,7 @@ export function App() {
                         textAlign: 'center',
                       }}
                     >
+                      <strong>{activeRole.title}</strong>
                       {photoUrl ? (
                         <img
                           src={photoUrl}
@@ -457,10 +494,9 @@ export function App() {
                           {(personName || activeRole.title || '?').slice(0, 1).toUpperCase()}
                         </div>
                       )}
-                      <strong>{activeRole.title}</strong>
-                      <span className="muted" style={{ fontSize: '0.9rem' }}>
+                      <strong style={{ fontSize: '0.95rem' }}>
                         {personName}
-                      </span>
+                      </strong>
                       {activeRole.responsibilities && activeRole.responsibilities.length > 0 && (
                         <div className="chip-list" style={{ justifyContent: 'center' }}>
                           {activeRole.responsibilities.map((r, i) => (
